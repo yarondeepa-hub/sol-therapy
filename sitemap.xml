@@ -42,7 +42,7 @@
   </url>
   <url>
     <loc>https://sol-therapy.com/artists</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://sol-therapy.com/cloud-session-assaf-amdursky</loc>
@@ -314,7 +314,7 @@
   </url>
   <url>
     <loc>https://sol-therapy.com/artists/assaf-amdursky</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://sol-therapy.com/artists/astral-projection</loc>
@@ -511,5 +511,9 @@
   <url>
     <loc>https://sol-therapy.com/share/cloud-finale-dec.html</loc>
     <lastmod>2026-11-26</lastmod>
+  </url>
+  <url>
+    <loc>https://sol-therapy.com/share/amdursky-dec.html</loc>
+    <lastmod>2026-11-29</lastmod>
   </url>
 </urlset>

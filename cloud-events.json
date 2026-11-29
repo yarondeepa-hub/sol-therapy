@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29 11:04",
+ "generated": "2026-11-29 11:38",
  "source_asof": "2026-11-29 10:42",
  "events": {
   "amichai-matias": {
@@ -1677,6 +1677,22 @@
    "evening_open_slug": "fine-dec-early",
    "sib_slug": "fine-dec",
    "sib_time": "20:30"
+  },
+  "amdursky-dec": {
+   "event_status": "scheduled",
+   "sale_status": "open",
+   "visibility": "listed",
+   "unlisted_reason": "",
+   "name": "אסף אמדורסקי",
+   "date": "17.12",
+   "dow": "חמישי",
+   "time": "20:30",
+   "iso": "2026-12-17 20:30",
+   "state": "open",
+   "left": 125,
+   "eventer": "8gt4f",
+   "evening_sold": false,
+   "evening_open_slug": "amdursky-dec"
   }
  }
 }
