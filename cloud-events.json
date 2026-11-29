@@ -1,6 +1,6 @@
 {
- "generated": "2026-11-29 14:42",
- "source_asof": "2026-11-29 14:40",
+ "generated": "2026-11-29 17:34",
+ "source_asof": "2026-11-29 17:33",
  "events": {
   "amichai-matias": {
    "event_status": "past",
@@ -1239,7 +1239,7 @@
    "time": "20:30",
    "iso": "2026-12-02 20:30",
    "state": "open",
-   "left": 5,
+   "left": 3,
    "eventer": "r9p4f",
    "round_slug": "maya-belsitzman-dec-early",
    "round_state": "open",
@@ -1288,7 +1288,7 @@
   },
   "smadar-dec": {
    "event_status": "scheduled",
-   "sale_status": "open",
+   "sale_status": "sold",
    "visibility": "listed",
    "unlisted_reason": "",
    "name": "עמרי סמדר",
@@ -1296,14 +1296,13 @@
    "dow": "רביעי",
    "time": "20:30",
    "iso": "2026-12-09 20:30",
-   "state": "open",
-   "left": 1,
+   "state": "sold",
+   "left": 0,
    "eventer": "a9p4f",
    "round_slug": "smadar-dec-early",
-   "round_state": "open",
+   "round_state": "sold",
    "round_time": "18:30",
-   "evening_sold": false,
-   "evening_open_slug": "smadar-dec",
+   "evening_sold": true,
    "sib_slug": "smadar-dec-early",
    "sib_time": "18:30"
   },
@@ -1439,7 +1438,7 @@
    "time": "20:30",
    "iso": "2026-12-29 20:30",
    "state": "open",
-   "left": 34,
+   "left": 32,
    "eventer": "x9p4f",
    "evening_sold": false,
    "evening_open_slug": "eran-tzur-dec"
@@ -1455,7 +1454,7 @@
    "time": "20:30",
    "iso": "2026-12-30 20:30",
    "state": "open",
-   "left": 104,
+   "left": 102,
    "eventer": "d9p4f",
    "evening_sold": false,
    "evening_open_slug": "nitai-hershkovits-dec"
@@ -1478,7 +1477,7 @@
   },
   "smadar-dec-early": {
    "event_status": "scheduled",
-   "sale_status": "open",
+   "sale_status": "sold",
    "visibility": "listed",
    "unlisted_reason": "",
    "name": "עמרי סמדר סבב מוקדם",
@@ -1486,12 +1485,11 @@
    "dow": "רביעי",
    "time": "18:30",
    "iso": "2026-12-09 18:30",
-   "state": "open",
-   "left": 2,
+   "state": "sold",
+   "left": 0,
    "eventer": "1qq4f",
    "main_slug": "smadar-dec",
-   "evening_sold": false,
-   "evening_open_slug": "smadar-dec-early",
+   "evening_sold": true,
    "sib_slug": "smadar-dec",
    "sib_time": "20:30"
   },
@@ -1544,7 +1542,7 @@
    "time": "17:00",
    "iso": "2026-12-05 17:00",
    "state": "open",
-   "left": 433,
+   "left": 426,
    "eventer": "8jq4f",
    "evening_sold": false,
    "evening_open_slug": "rak-house-dec"
@@ -1689,7 +1687,7 @@
    "time": "20:30",
    "iso": "2026-12-17 20:30",
    "state": "open",
-   "left": 123,
+   "left": 122,
    "eventer": "8gt4f",
    "evening_sold": false,
    "evening_open_slug": "amdursky-dec"
