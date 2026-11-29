@@ -1463,8 +1463,8 @@
   "cloud-finale-dec": {
    "event_status": "scheduled",
    "sale_status": "open",
-   "visibility": "listed",
-   "unlisted_reason": "",
+   "visibility": "unlisted",
+   "unlisted_reason": "הוסר מהאתר 29.11 (ירון)",
    "name": "מסיבת הסיום של קלאוד ספייס",
    "date": "31.12",
    "dow": "חמישי",
