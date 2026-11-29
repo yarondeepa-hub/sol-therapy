@@ -1,6 +1,6 @@
 {
- "generated": "2026-11-29 12:58",
- "source_asof": "2026-11-29 12:38",
+ "generated": "2026-11-29 14:42",
+ "source_asof": "2026-11-29 14:40",
  "events": {
   "amichai-matias": {
    "event_status": "past",
@@ -1209,7 +1209,7 @@
   },
   "astral-dec": {
    "event_status": "scheduled",
-   "sale_status": "open",
+   "sale_status": "sold",
    "visibility": "listed",
    "unlisted_reason": "",
    "name": "אסטרל פרוג'קשן",
@@ -1217,14 +1217,14 @@
    "dow": "שלישי",
    "time": "20:30",
    "iso": "2026-12-01 20:30",
-   "state": "open",
-   "left": 4,
+   "state": "sold",
+   "left": 0,
    "eventer": "dhm4f",
    "round_slug": "astral-dec-early",
    "round_state": "open",
    "round_time": "18:30",
    "evening_sold": false,
-   "evening_open_slug": "astral-dec",
+   "evening_open_slug": "astral-dec-early",
    "sib_slug": "astral-dec-early",
    "sib_time": "18:30"
   },
@@ -1260,7 +1260,7 @@
    "time": "20:30",
    "iso": "2026-12-03 20:30",
    "state": "open",
-   "left": 60,
+   "left": 57,
    "eventer": "79p4f",
    "evening_sold": false,
    "evening_open_slug": "shai-ben-tzur-dec"
@@ -1439,7 +1439,7 @@
    "time": "20:30",
    "iso": "2026-12-29 20:30",
    "state": "open",
-   "left": 35,
+   "left": 34,
    "eventer": "x9p4f",
    "evening_sold": false,
    "evening_open_slug": "eran-tzur-dec"
@@ -1544,7 +1544,7 @@
    "time": "17:00",
    "iso": "2026-12-05 17:00",
    "state": "open",
-   "left": 439,
+   "left": 433,
    "eventer": "8jq4f",
    "evening_sold": false,
    "evening_open_slug": "rak-house-dec"
@@ -1560,7 +1560,7 @@
    "time": "18:30",
    "iso": "2026-12-01 18:30",
    "state": "open",
-   "left": 46,
+   "left": 45,
    "eventer": "0vs4f",
    "main_slug": "astral-dec",
    "evening_sold": false,
@@ -1617,7 +1617,7 @@
    "time": "18:30",
    "iso": "2026-12-15 18:30",
    "state": "open",
-   "left": 99,
+   "left": 98,
    "eventer": "cgn4f",
    "main_slug": "raz-dec",
    "evening_sold": false,
@@ -1689,7 +1689,7 @@
    "time": "20:30",
    "iso": "2026-12-17 20:30",
    "state": "open",
-   "left": 125,
+   "left": 123,
    "eventer": "8gt4f",
    "evening_sold": false,
    "evening_open_slug": "amdursky-dec"
