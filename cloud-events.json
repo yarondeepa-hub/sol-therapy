@@ -1691,6 +1691,22 @@
    "eventer": "8gt4f",
    "evening_sold": false,
    "evening_open_slug": "amdursky-dec"
+  },
+  "ben-aylon-dec": {
+   "event_status": "scheduled",
+   "sale_status": "open",
+   "visibility": "listed",
+   "unlisted_reason": "",
+   "name": "בן אילון",
+   "date": "25.12",
+   "dow": "שישי",
+   "time": "10:00",
+   "iso": "2026-12-25 10:00",
+   "state": "open",
+   "left": 125,
+   "eventer": "jjt4f",
+   "evening_sold": false,
+   "evening_open_slug": "ben-aylon-dec"
   }
  }
 }
