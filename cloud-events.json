@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-03 17:45",
- "source_asof": "2026-12-03 17:39",
+ "generated": "2026-12-03 18:45",
+ "source_asof": "2026-12-03 18:44",
  "events": {
   "amichai-matias": {
    "event_status": "past",
@@ -1501,7 +1501,7 @@
    "time": "18:30",
    "iso": "2026-12-10 18:30",
    "state": "open",
-   "left": 17,
+   "left": 16,
    "eventer": "j7q4f",
    "main_slug": "etnica-dec",
    "evening_sold": false,
@@ -1573,7 +1573,7 @@
    "time": "18:30",
    "iso": "2026-12-16 18:30",
    "state": "open",
-   "left": 5,
+   "left": 3,
    "eventer": "pvs4f",
    "main_slug": "freedom-fighters-dec",
    "evening_sold": false,
@@ -1673,7 +1673,7 @@
   },
   "amdursky-dec": {
    "event_status": "scheduled",
-   "sale_status": "open",
+   "sale_status": "sold",
    "visibility": "listed",
    "unlisted_reason": "",
    "name": "אסף אמדורסקי",
@@ -1681,14 +1681,14 @@
    "dow": "חמישי",
    "time": "20:30",
    "iso": "2026-12-17 20:30",
-   "state": "open",
-   "left": 2,
+   "state": "sold",
+   "left": 0,
    "eventer": "8gt4f",
    "round_slug": "amdursky-dec-early",
    "round_state": "open",
    "round_time": "18:30",
    "evening_sold": false,
-   "evening_open_slug": "amdursky-dec",
+   "evening_open_slug": "amdursky-dec-early",
    "sib_slug": "amdursky-dec-early",
    "sib_time": "18:30"
   },
