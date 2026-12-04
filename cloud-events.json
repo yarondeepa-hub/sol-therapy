@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-03 21:05",
- "source_asof": "2026-12-03 21:01",
+ "generated": "2026-12-04 08:41",
+ "source_asof": "2026-12-04 08:40",
  "events": {
   "amichai-matias": {
    "event_status": "past",
@@ -1248,8 +1248,8 @@
    "sib_time": "18:30"
   },
   "shai-ben-tzur-dec": {
-   "event_status": "scheduled",
-   "sale_status": "open",
+   "event_status": "past",
+   "sale_status": "ended",
    "visibility": "listed",
    "unlisted_reason": "",
    "name": "שי בן צור",
@@ -1257,11 +1257,10 @@
    "dow": "חמישי",
    "time": "20:30",
    "iso": "2026-12-03 20:30",
-   "state": "open",
+   "state": "past",
    "left": 19,
    "eventer": "79p4f",
-   "evening_sold": false,
-   "evening_open_slug": "shai-ben-tzur-dec"
+   "evening_sold": false
   },
   "fine-dec": {
    "event_status": "scheduled",
@@ -1360,10 +1359,9 @@
    "left": 0,
    "eventer": "69p4f",
    "round_slug": "freedom-fighters-dec-early",
-   "round_state": "open",
+   "round_state": "sold",
    "round_time": "18:30",
-   "evening_sold": false,
-   "evening_open_slug": "freedom-fighters-dec-early",
+   "evening_sold": true,
    "sib_slug": "freedom-fighters-dec-early",
    "sib_time": "18:30"
   },
@@ -1501,7 +1499,7 @@
    "time": "18:30",
    "iso": "2026-12-10 18:30",
    "state": "open",
-   "left": 16,
+   "left": 13,
    "eventer": "j7q4f",
    "main_slug": "etnica-dec",
    "evening_sold": false,
@@ -1538,7 +1536,7 @@
    "time": "17:00",
    "iso": "2026-12-05 17:00",
    "state": "open",
-   "left": 374,
+   "left": 369,
    "eventer": "8jq4f",
    "evening_sold": false,
    "evening_open_slug": "rak-house-dec"
@@ -1563,7 +1561,7 @@
   },
   "freedom-fighters-dec-early": {
    "event_status": "scheduled",
-   "sale_status": "open",
+   "sale_status": "sold",
    "visibility": "listed",
    "unlisted_reason": "",
    "name": "פרידום פייטרס סבב מוקדם",
@@ -1571,12 +1569,11 @@
    "dow": "רביעי",
    "time": "18:30",
    "iso": "2026-12-16 18:30",
-   "state": "open",
-   "left": 1,
+   "state": "sold",
+   "left": 0,
    "eventer": "pvs4f",
    "main_slug": "freedom-fighters-dec",
-   "evening_sold": false,
-   "evening_open_slug": "freedom-fighters-dec-early",
+   "evening_sold": true,
    "sib_slug": "freedom-fighters-dec",
    "sib_time": "20:30"
   },
@@ -1643,7 +1640,7 @@
    "time": "18:30",
    "iso": "2026-12-22 18:30",
    "state": "open",
-   "left": 90,
+   "left": 87,
    "eventer": "krt4f",
    "main_slug": "avishai-cohen-dec",
    "evening_sold": false,
@@ -1662,7 +1659,7 @@
    "time": "18:30",
    "iso": "2026-12-08 18:30",
    "state": "open",
-   "left": 101,
+   "left": 99,
    "eventer": "qct4f",
    "main_slug": "fine-dec",
    "evening_sold": false,
@@ -1702,7 +1699,7 @@
    "time": "10:00",
    "iso": "2026-12-25 10:00",
    "state": "open",
-   "left": 116,
+   "left": 115,
    "eventer": "jjt4f",
    "evening_sold": false,
    "evening_open_slug": "ben-aylon-dec"
@@ -1718,7 +1715,7 @@
    "time": "18:30",
    "iso": "2026-12-17 18:30",
    "state": "open",
-   "left": 83,
+   "left": 72,
    "eventer": "1zt4f",
    "main_slug": "amdursky-dec",
    "evening_sold": false,
