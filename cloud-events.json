@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-04 08:43",
- "source_asof": "2026-12-04 08:40",
+ "generated": "2026-12-04 08:48",
+ "source_asof": "2026-12-04 08:48",
  "events": {
   "amichai-matias": {
    "event_status": "past",
@@ -1435,8 +1435,13 @@
    "state": "open",
    "left": 10,
    "eventer": "x9p4f",
+   "round_slug": "eran-tzur-dec-early",
+   "round_state": "open",
+   "round_time": "18:30",
    "evening_sold": false,
-   "evening_open_slug": "eran-tzur-dec"
+   "evening_open_slug": "eran-tzur-dec",
+   "sib_slug": "eran-tzur-dec-early",
+   "sib_time": "18:30"
   },
   "nitai-hershkovits-dec": {
    "event_status": "scheduled",
@@ -1721,6 +1726,25 @@
    "evening_sold": false,
    "evening_open_slug": "amdursky-dec-early",
    "sib_slug": "amdursky-dec",
+   "sib_time": "20:30"
+  },
+  "eran-tzur-dec-early": {
+   "event_status": "scheduled",
+   "sale_status": "open",
+   "visibility": "listed",
+   "unlisted_reason": "",
+   "name": "ערן צור סבב מוקדם",
+   "date": "29.12",
+   "dow": "שלישי",
+   "time": "18:30",
+   "iso": "2026-12-29 18:30",
+   "state": "open",
+   "left": 125,
+   "eventer": "z4r4f",
+   "main_slug": "eran-tzur-dec",
+   "evening_sold": false,
+   "evening_open_slug": "eran-tzur-dec-early",
+   "sib_slug": "eran-tzur-dec",
    "sib_time": "20:30"
   }
  }
