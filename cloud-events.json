@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-06 20:08",
- "source_asof": "2026-12-06 20:07",
+ "generated": "2026-12-06 21:57",
+ "source_asof": "2026-12-06 21:56",
  "events": {
   "amichai-matias": {
    "event_status": "past",
@@ -1325,7 +1325,7 @@
   },
   "raz-dec": {
    "event_status": "scheduled",
-   "sale_status": "open",
+   "sale_status": "sold",
    "visibility": "listed",
    "unlisted_reason": "",
    "name": "יחזקאל רז",
@@ -1333,14 +1333,14 @@
    "dow": "שלישי",
    "time": "20:30",
    "iso": "2026-12-15 20:30",
-   "state": "open",
-   "left": 2,
+   "state": "sold",
+   "left": 0,
    "eventer": "y9p4f",
    "round_slug": "raz-dec-early",
    "round_state": "open",
    "round_time": "18:30",
    "evening_sold": false,
-   "evening_open_slug": "raz-dec",
+   "evening_open_slug": "raz-dec-early",
    "sib_slug": "raz-dec-early",
    "sib_time": "18:30"
   },
@@ -1453,7 +1453,7 @@
    "time": "20:30",
    "iso": "2026-12-30 20:30",
    "state": "open",
-   "left": 76,
+   "left": 72,
    "eventer": "d9p4f",
    "evening_sold": false,
    "evening_open_slug": "nitai-hershkovits-dec"
@@ -1503,7 +1503,7 @@
    "time": "18:30",
    "iso": "2026-12-10 18:30",
    "state": "open",
-   "left": 3,
+   "left": 1,
    "eventer": "j7q4f",
    "main_slug": "etnica-dec",
    "evening_sold": false,
@@ -1701,7 +1701,7 @@
    "time": "10:00",
    "iso": "2026-12-25 10:00",
    "state": "open",
-   "left": 103,
+   "left": 101,
    "eventer": "jjt4f",
    "evening_sold": false,
    "evening_open_slug": "ben-aylon-dec"
@@ -1735,7 +1735,7 @@
    "time": "18:30",
    "iso": "2026-12-29 18:30",
    "state": "open",
-   "left": 112,
+   "left": 110,
    "eventer": "z4r4f",
    "main_slug": "eran-tzur-dec",
    "evening_sold": false,
