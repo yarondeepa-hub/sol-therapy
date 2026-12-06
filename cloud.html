@@ -1629,6 +1629,7 @@
               "share   share"
               "cardstrip cardstrip"
               "tickets tickets"
+              "news news"
               "session session"
               "workshops workshops"
               "video   video"
@@ -1968,6 +1969,63 @@ a.lp-card__more{line-height:normal;text-align:center}a.lp-card__more:focus-visib
           <a class="lp-month-sep lp-past-entry" href="/cloud-archive" aria-label="אירועי עבר - הארכיון של קלאוד"><span>אירועי עבר ←</span></a>
         </div>
         </div>
+
+        <!-- CLOUD: כרטיס הצטרפות לרשימת התפוצה (cloud-news). הטופס = הטופס של עמוד הבית. ברשת של המחשב נוספה השורה "news news". -->
+        <style>
+        .cloud-news{grid-area:news;width:100%;max-width:1080px;margin:2.4rem auto 0}
+        .cloud-news__card{position:relative;display:grid;grid-template-columns:38% minmax(0,1fr);align-items:center;border:1px solid rgba(32,156,180,.55);border-radius:6px;background:rgba(242,234,211,.05);overflow:hidden}
+        .cloud-news__media{position:relative;align-self:stretch;aspect-ratio:4/5;overflow:hidden;background:var(--color-green-dark)}
+        .cloud-news__media img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+        .cloud-news__tag{position:absolute;top:8px;inset-inline-start:8px;z-index:2;background:rgba(239,231,210,.96);color:#08323d;border:1px solid #1898B7;border-radius:5px;padding:3px 9px;font-family:var(--font-body);font-size:12px;font-weight:600;letter-spacing:.01em;line-height:1.5;white-space:nowrap}
+        .cloud-news__body{padding:.5rem 1rem .5rem .9rem}
+        .cloud-news__title{margin:0;font-family:var(--font-display);font-weight:600;font-size:1.36rem;line-height:1.2;color:var(--color-washi)}
+        .cloud-news__sub{margin:.55rem 0 0;padding:0;font-family:var(--font-body);font-weight:400;font-size:.9rem;line-height:1.6;color:#cfc8b4;text-wrap:balance}
+        .cloud-news__nb{white-space:nowrap}
+        .cloud-news form{grid-column:1/-1;display:flex;flex-direction:column;gap:.6rem;padding:.9rem;border-top:1px solid rgba(242,234,211,.14)}
+        .cloud-news input[type="email"]{width:100%;min-height:52px;padding:0 1.3rem;border:1px solid rgba(242,234,211,.5);border-radius:999px;background:rgba(242,234,211,.06);color:var(--color-washi);font-family:var(--font-english);font-weight:400;font-size:1rem;direction:ltr;text-align:left;outline:none;-webkit-appearance:none;appearance:none;transition:border-color .2s ease,background .2s ease}
+        .cloud-news input[type="email"]::placeholder{color:rgba(242,234,211,.6)}
+        .cloud-news input[type="email"]:focus-visible{border-color:#209CB4;background:rgba(32,156,180,.1)}
+        .cloud-news button[type="submit"]{min-height:52px;padding:0 2rem;border:0;border-radius:999px;background:#209CB4;color:#1a1a1a;font-family:var(--font-body);font-weight:600;font-size:.95rem;white-space:nowrap;cursor:pointer;transition:background .25s ease;-webkit-tap-highlight-color:transparent}
+        .cloud-news button[type="submit"]:hover{background:#3BB3CB}
+        .cloud-news button[type="submit"]:focus-visible{outline:2px solid var(--color-washi);outline-offset:3px}
+        @media(max-width:350px){.cloud-news__title{font-size:1.2rem}.cloud-news__sub{font-size:.86rem}}
+        @media(min-width:561px){
+          .cloud-news__card{grid-template-columns:210px minmax(0,1fr)}
+          .cloud-news__media{aspect-ratio:1/1}
+          .cloud-news__tag{top:11px;inset-inline-start:11px;font-size:12.5px;padding:5px 12px;border-radius:6px}
+          .cloud-news__body{padding:1rem 1.6rem}
+          .cloud-news__title{font-size:1.6rem}
+          .cloud-news__sub{font-size:.95rem}
+          .cloud-news form{flex-direction:row;padding:1rem}
+          .cloud-news input[type="email"]{flex:1;min-width:0}
+        }
+        @media(min-width:980px){
+          .cloud-news__card{grid-template-columns:calc((100% - 3.6rem)/4) minmax(0,1fr) 340px}
+          .cloud-news__media{aspect-ratio:auto;min-height:232px}
+          .cloud-news__body{padding:1.6rem 2.4rem}
+          .cloud-news__title{font-size:1.9rem}
+          .cloud-news__sub{font-size:1rem;max-width:36ch}
+          .cloud-news form{grid-column:auto;flex-direction:column;gap:.7rem;padding:1.6rem 2rem;border-top:0;border-inline-start:1px solid rgba(242,234,211,.14)}
+          .cloud-news input[type="email"]{flex:none}
+        }
+        </style>
+        <section class="cloud-news" id="newsletter" aria-label="הצטרפות לרשימת התפוצה">
+            <div class="cloud-news__card">
+                <div class="cloud-news__media">
+                    <span class="cloud-news__tag">עדכונים</span>
+                    <img src="assets/cloud/news-cloud-art-640.webp" alt="איור העננים של קלאוד" width="640" height="800" loading="lazy" decoding="async">
+                </div>
+                <div class="cloud-news__body">
+                    <h2 class="cloud-news__title">הצטרפו <span class="cloud-news__nb">לרשימת התפוצה</span></h2>
+                    <p class="cloud-news__sub">ערבים חדשים, סבבים נוספים והקלטות&nbsp;- <span class="cloud-news__nb">ישירות אליכם.</span></p>
+                </div>
+                <form class="newsletter-cta__form" action="https://gmail.us10.list-manage.com/subscribe/post?u=e433f6c1a2c9ad09b483d8689&amp;id=e04026e07a&amp;f_id=003507e3f0" method="post" aria-label="הרשמה לעדכונים" target="_blank">
+                    <input type="email" name="EMAIL" class="newsletter-cta__input" placeholder="your@email.com" aria-label="כתובת אימייל" required>
+                    <div aria-hidden="true" style="position: absolute; left: -5000px;"><input type="text" name="b_e433f6c1a2c9ad09b483d8689_e04026e07a" tabindex="-1" value=""></div>
+                    <button type="submit" class="newsletter-cta__btn">הרשמה לעדכונים</button>
+                </form>
+            </div>
+        </section>
 
         <section class="cloud-session" aria-label="מה מחכה לכם בסשן">
             <h2 class="cloud-session__title">מה מחכה לכם בסשן?</h2>
