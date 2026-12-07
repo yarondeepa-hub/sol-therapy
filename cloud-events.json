@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-07 14:00",
- "source_asof": "2026-12-07 13:03",
+ "generated": "2026-12-07 17:08",
+ "source_asof": "2026-12-07 14:23",
  "events": {
   "amichai-matias": {
    "event_status": "past",
@@ -1526,7 +1526,7 @@
    "time": "18:30",
    "iso": "2026-12-10 18:30",
    "state": "open",
-   "left": 1,
+   "left": 2,
    "eventer": "j7q4f",
    "main_slug": "etnica-dec",
    "evening_sold": false,
@@ -1637,7 +1637,7 @@
    "time": "18:30",
    "iso": "2026-12-15 18:30",
    "state": "open",
-   "left": 44,
+   "left": 46,
    "eventer": "cgn4f",
    "main_slug": "raz-dec",
    "evening_sold": false,
@@ -1693,7 +1693,7 @@
    "time": "18:30",
    "iso": "2026-12-08 18:30",
    "state": "open",
-   "left": 89,
+   "left": 87,
    "eventer": "qct4f",
    "main_slug": "fine-dec",
    "evening_sold": false,
@@ -1784,6 +1784,22 @@
    "sib_slug": "eran-tzur-dec",
    "sib_time": "20:30",
    "name_en": "Eran Tzur"
+  },
+  "rak-house-dec-19": {
+   "event_status": "scheduled",
+   "sale_status": "open",
+   "visibility": "listed",
+   "unlisted_reason": "",
+   "name": "רק האוס - מסיבת לופט",
+   "date": "19.12",
+   "dow": "שבת",
+   "time": "17:00",
+   "iso": "2026-12-19 17:00",
+   "state": "open",
+   "left": 500,
+   "eventer": "gwr4f",
+   "evening_sold": false,
+   "evening_open_slug": "rak-house-dec-19"
   }
  }
 }
