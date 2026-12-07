@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-07 08:34",
- "source_asof": "2026-12-07 08:01",
+ "generated": "2026-12-07 09:04",
+ "source_asof": "2026-12-07 09:04",
  "events": {
   "amichai-matias": {
    "event_status": "past",
@@ -1305,7 +1305,7 @@
   },
   "etnica-dec": {
    "event_status": "scheduled",
-   "sale_status": "open",
+   "sale_status": "sold",
    "visibility": "listed",
    "unlisted_reason": "",
    "name": "אתניקה",
@@ -1313,14 +1313,14 @@
    "dow": "חמישי",
    "time": "20:30",
    "iso": "2026-12-10 20:30",
-   "state": "open",
-   "left": 2,
+   "state": "sold",
+   "left": 0,
    "eventer": "59p4f",
    "round_slug": "etnica-dec-early",
    "round_state": "open",
    "round_time": "18:30",
    "evening_sold": false,
-   "evening_open_slug": "etnica-dec",
+   "evening_open_slug": "etnica-dec-early",
    "sib_slug": "etnica-dec-early",
    "sib_time": "18:30"
   },
