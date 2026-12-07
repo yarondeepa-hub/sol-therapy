@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-07 17:08",
- "source_asof": "2026-12-07 14:23",
+ "generated": "2026-12-07 17:09",
+ "source_asof": "2026-12-07 17:08",
  "events": {
   "amichai-matias": {
    "event_status": "past",
@@ -1398,7 +1398,7 @@
   },
   "avishai-cohen-dec": {
    "event_status": "scheduled",
-   "sale_status": "open",
+   "sale_status": "sold",
    "visibility": "listed",
    "unlisted_reason": "",
    "name": "אבישי כהן",
@@ -1406,14 +1406,14 @@
    "dow": "שלישי",
    "time": "20:30",
    "iso": "2026-12-22 20:30",
-   "state": "open",
-   "left": 1,
+   "state": "sold",
+   "left": 0,
    "eventer": "19p4f",
    "round_slug": "avishai-cohen-dec-early",
    "round_state": "open",
    "round_time": "18:30",
    "evening_sold": false,
-   "evening_open_slug": "avishai-cohen-dec",
+   "evening_open_slug": "avishai-cohen-dec-early",
    "sib_slug": "avishai-cohen-dec-early",
    "sib_time": "18:30",
    "name_en": "Avishai Cohen"
@@ -1473,7 +1473,7 @@
    "time": "20:30",
    "iso": "2026-12-30 20:30",
    "state": "open",
-   "left": 70,
+   "left": 69,
    "eventer": "d9p4f",
    "evening_sold": false,
    "evening_open_slug": "nitai-hershkovits-dec",
@@ -1546,7 +1546,7 @@
    "time": "18:30",
    "iso": "2026-12-23 18:30",
    "state": "open",
-   "left": 1,
+   "left": 2,
    "eventer": "a7q4f",
    "main_slug": "eitan-reiter-dec",
    "evening_sold": false,
@@ -1637,7 +1637,7 @@
    "time": "18:30",
    "iso": "2026-12-15 18:30",
    "state": "open",
-   "left": 46,
+   "left": 45,
    "eventer": "cgn4f",
    "main_slug": "raz-dec",
    "evening_sold": false,
@@ -1673,7 +1673,7 @@
    "time": "18:30",
    "iso": "2026-12-22 18:30",
    "state": "open",
-   "left": 55,
+   "left": 47,
    "eventer": "krt4f",
    "main_slug": "avishai-cohen-dec",
    "evening_sold": false,
@@ -1776,7 +1776,7 @@
    "time": "18:30",
    "iso": "2026-12-29 18:30",
    "state": "open",
-   "left": 106,
+   "left": 104,
    "eventer": "z4r4f",
    "main_slug": "eran-tzur-dec",
    "evening_sold": false,
@@ -1799,7 +1799,8 @@
    "left": 500,
    "eventer": "gwr4f",
    "evening_sold": false,
-   "evening_open_slug": "rak-house-dec-19"
+   "evening_open_slug": "rak-house-dec-19",
+   "name_en": "Rak House - Loft Party"
   }
  }
 }
