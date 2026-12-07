@@ -29,6 +29,7 @@ fieldset{border:0;margin:0 0 1.1rem}
 legend{font-size:.9rem;color:rgba(242,234,211,.75);margin-bottom:.45rem;padding:0}
 .radio{display:flex;align-items:center;gap:.6rem;margin-bottom:.55rem;font-size:.97rem;color:var(--soft)}
 .radio input{width:1.1rem;height:1.1rem;accent-color:var(--turq);flex:none}
+.mailnote{font-size:.97rem;font-weight:400;line-height:1.7;color:var(--washi);margin:.2rem 0 1rem;text-wrap:pretty}
 button.submit{display:block;width:100%;background:var(--turq);color:var(--dark);border:0;border-radius:999px;padding:.95rem;font-family:'Heebo',Arial,sans-serif;font-size:1.05rem;font-weight:700;cursor:pointer;margin-top:.4rem}
 button.submit:disabled{opacity:.55;cursor:wait}
 .msg{margin-top:1rem;font-size:.92rem;text-align:center;color:#E8A28F;min-height:1.3em}
@@ -80,16 +81,16 @@ button.submit:disabled{opacity:.55;cursor:wait}
         <label class="radio"><input type="radio" name="rw" value="main"><span>רק הסבב של <span class="t-main"></span></span></label>
         <label class="radio"><input type="radio" name="rw" value="early"><span>רק הסבב של <span class="t-early"></span></span></label>
       </fieldset>
-      <label class="radio" style="margin:0 0 1rem"><input type="checkbox" id="mktOk"><span>אשמח להצטרף גם לעדכונים על אירועים נוספים של קלאוד</span></label>
-      <button type="submit" class="submit" id="submitBtn">הצטרפות לרשימת ההמתנה</button>
+      <p class="mailnote" id="mailNote">בהרשמה אתם מצטרפים גם לרשימת התפוצה שלנו, לעדכונים על ערבים נוספים. אפשר להסיר את עצמכם בכל עת.</p>
+      <button type="submit" class="submit" id="submitBtn" aria-describedby="mailNote">הצטרפות לרשימת ההמתנה</button>
       <div class="msg" id="msg" role="alert" aria-live="polite"></div>
-      <p class="privacy">מסירת הפרטים היא מרצון והם ישמשו אך ורק לעדכונים על הערב הזה. הרשימה נשמרת במערכת הדיוור שלנו ואינה רשימת תפוצה. אם סימנתם הצטרפות לעדכונים - נוסיף אתכם גם לרשימת התפוצה שלנו, ואפשר להסיר בכל עת. לבקשת עיון, תיקון או מחיקה: <a href="mailto:the.sol.therapy@gmail.com">the.sol.therapy@gmail.com</a></p>
+      <p class="privacy">מסירת הפרטים היא מרצון. נשתמש בהם כדי לעדכן אתכם על הערב הזה, ונצרף אתכם גם לרשימת התפוצה שלנו. אפשר להסיר את עצמכם בכל עת, בקישור שבתחתית כל מייל. לבקשת עיון, תיקון או מחיקה: <a href="mailto:the.sol.therapy@gmail.com">the.sol.therapy@gmail.com</a></p>
     </form>
   </div>
 
   <div class="done card" id="doneCard">
     <h2 id="doneTitle" tabindex="-1">ההרשמה התקבלה</h2>
-    <p>אם יתפנה מקום - נעדכן אותך במייל, לפי סדר ההרשמה.<br>בינתיים, שני ערבים קרובים ברוחם לערב שביקשת:</p>
+    <p>אם יתפנה מקום - נעדכן אותך במייל, לפי סדר ההרשמה.<span id="altsLead"><br>בינתיים, אלה שני הערבים הקרובים שעדיין יש בהם מקום:</span></p>
     <div class="alts" id="alts"></div>
     <p class="privacy" style="text-align:right">הסתדרת בינתיים? אפשר לבקש הסרה מרשימת ההמתנה במייל חוזר לכל עדכון, או בכתובת שלמעלה.</p>
   </div>
@@ -103,7 +104,7 @@ button.submit:disabled{opacity:.55;cursor:wait}
   <p class="footnote"><a href="https://sol-therapy.com/cloud">לכל ערבי קלאוד ספייס</a></p>
 
   <form id="mcPost" method="post" target="mc_sink" action="https://gmail.us10.list-manage.com/subscribe/post?u=e433f6c1a2c9ad09b483d8689&amp;id=abcfeea2b0&amp;f_id=00cb04e3f0" style="display:none">
-    <input name="EMAIL"><input name="FNAME"><input name="WAITEVENT"><input name="WAITQTY"><input name="WAITWANT"><input name="WAITOK" value="no"><input name="ARTIST"><input name="b_e433f6c1a2c9ad09b483d8689_abcfeea2b0" tabindex="-1" value="">
+    <input name="EMAIL"><input name="FNAME"><input name="WAITEVENT"><input name="WAITQTY"><input name="WAITWANT"><input name="WAITOK" value="yes"><input name="ARTIST"><input name="b_e433f6c1a2c9ad09b483d8689_abcfeea2b0" tabindex="-1" value="">
   </form>
   <iframe name="mc_sink" title="" style="display:none" aria-hidden="true"></iframe>
 </div>
@@ -120,11 +121,6 @@ function state(title, text, btnText, btnHref){
   if(btnText){b.textContent=btnText; b.href=btnHref;}
   document.getElementById("stateCard").style.display="block";
 }
-
-// הקפאת הרשימה - הוראת ירון 31.8.2026 ("אולי נשתמש בהמשך, כרגע להקפיא"). להחזרה: מחק את הבלוק הזה.
-document.getElementById("evTitle").textContent="רשימת ההמתנה מוקפאת";
-state("רשימת ההמתנה סגורה כרגע","ההרשמה לרשימת ההמתנה אינה פעילה כעת.<br>כל הערבים הפתוחים מחכים בתוכניה.");
-if(true){return;}
 
 fetch("cloud-events.json?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){
   DATA=d; EV=d.events[slug];
@@ -149,11 +145,20 @@ fetch("cloud-events.json?v="+Date.now(),{cache:"no-store"}).then(function(r){ret
     return;
   }
 
+  // רשימת ההמתנה פתוחה רק לערב שהייצוא סימן wait (3.12.2026: אזל כולו, סשן מדיטציה ציבורי, המתג דלוק) - אחרת מסך סגור
+  if(!EV.wait){
+    var M0=DATA.events[EV.main_slug||slug]||EV;
+    document.getElementById("evTitle").textContent=M0.name;
+    document.getElementById("evWhen").textContent=M0.dow+" "+M0.date;
+    state("רשימת ההמתנה סגורה כרגע","ההרשמה לרשימת ההמתנה אינה פעילה כעת.<br>כל הערבים הפתוחים מחכים בתוכניה.");
+    return;
+  }
+
   // הערב אזל לחלוטין - רשימת המתנה
   CANON = EV.main_slug || slug;                      // מפתח הערב = הסבב הראשי
   TWO = !!EV.sib_slug;                                // שני סבבים באותו ערב
   var main = DATA.events[CANON];
-  document.getElementById("evTitle").textContent="מדיטציית סאונד עם "+main.name+" - רשימת המתנה";
+  document.getElementById("evTitle").textContent="מדיטציית סאונד עם "+main.name+"\u00a0- רשימת המתנה";
   document.getElementById("evWhen").textContent=main.dow+" "+main.date+(TWO?" · שני הסבבים":" · "+main.time);
   var lead=document.getElementById("lead");
   if(TWO){
@@ -192,7 +197,7 @@ document.getElementById("waitForm").addEventListener("submit",function(e){
   f.elements.WAITEVENT.value=CANON;
   f.elements.WAITQTY.value=qty;
   f.elements.WAITWANT.value=want;
-  f.elements.WAITOK.value=document.getElementById("mktOk").checked?"yes":"no";
+  f.elements.WAITOK.value="yes";
   f.elements.ARTIST.value=main.name;
   var btn=document.getElementById("submitBtn");
   btn.disabled=true;btn.textContent="נרשמים...";
@@ -218,6 +223,10 @@ document.getElementById("waitForm").addEventListener("submit",function(e){
       el.innerHTML="<b>"+a.name+"</b><span>"+a.dow+" "+a.date+" · "+a.time+"</span><em>לכרטיסים</em>";
       box.appendChild(el);
     });
+    // שורת החלופות לפי מספר הכרטיסים שנוספו בפועל: אפס = מוסתרת, אחד = יחיד, שניים = הנוסח הקיים
+    var nAlt=box.children.length, aL=document.getElementById("altsLead");
+    if(!nAlt) aL.style.display="none";
+    else if(nAlt===1) aL.innerHTML="<br>בינתיים, זה הערב הקרוב שעדיין יש בו מקום:";
     document.getElementById("doneCard").style.display="block";
     var t=document.getElementById("doneTitle"); t.focus({preventScroll:true});
     window.scrollTo({top:0,behavior:"smooth"});
