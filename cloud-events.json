@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-06 21:57",
- "source_asof": "2026-12-06 21:56",
+ "generated": "2026-12-07 08:05",
+ "source_asof": "2026-12-07 08:01",
  "events": {
   "amichai-matias": {
    "event_status": "past",
@@ -1176,8 +1176,8 @@
    "sib_time": "20:30"
   },
   "brain-sister-dec": {
-   "event_status": "scheduled",
-   "sale_status": "sold",
+   "event_status": "past",
+   "sale_status": "ended",
    "visibility": "listed",
    "unlisted_reason": "",
    "name": "הבריין סיסטר 5.0",
@@ -1185,10 +1185,10 @@
    "dow": "ראשון",
    "time": "19:30",
    "iso": "2026-12-06 19:30",
-   "state": "sold",
+   "state": "past",
    "left": 0,
    "eventer": "llm4f",
-   "evening_sold": true
+   "evening_sold": false
   },
   "brain-sister-dec-28": {
    "event_status": "scheduled",
@@ -1316,10 +1316,9 @@
    "left": 0,
    "eventer": "59p4f",
    "round_slug": "etnica-dec-early",
-   "round_state": "open",
+   "round_state": "sold",
    "round_time": "18:30",
-   "evening_sold": false,
-   "evening_open_slug": "etnica-dec-early",
+   "evening_sold": true,
    "sib_slug": "etnica-dec-early",
    "sib_time": "18:30"
   },
@@ -1453,7 +1452,7 @@
    "time": "20:30",
    "iso": "2026-12-30 20:30",
    "state": "open",
-   "left": 72,
+   "left": 70,
    "eventer": "d9p4f",
    "evening_sold": false,
    "evening_open_slug": "nitai-hershkovits-dec"
@@ -1494,7 +1493,7 @@
   },
   "etnica-dec-early": {
    "event_status": "scheduled",
-   "sale_status": "open",
+   "sale_status": "sold",
    "visibility": "listed",
    "unlisted_reason": "",
    "name": "אתניקה סבב מוקדם",
@@ -1502,12 +1501,11 @@
    "dow": "חמישי",
    "time": "18:30",
    "iso": "2026-12-10 18:30",
-   "state": "open",
-   "left": 1,
+   "state": "sold",
+   "left": 0,
    "eventer": "j7q4f",
    "main_slug": "etnica-dec",
-   "evening_sold": false,
-   "evening_open_slug": "etnica-dec-early",
+   "evening_sold": true,
    "sib_slug": "etnica-dec",
    "sib_time": "20:30"
   },
@@ -1735,7 +1733,7 @@
    "time": "18:30",
    "iso": "2026-12-29 18:30",
    "state": "open",
-   "left": 110,
+   "left": 104,
    "eventer": "z4r4f",
    "main_slug": "eran-tzur-dec",
    "evening_sold": false,
