@@ -112,7 +112,7 @@ button.submit:disabled{opacity:.55;cursor:wait}
 <script>
 (function(){
 var slug=new URLSearchParams(location.search).get("e")||"";
-var DATA=null, EV=null, CANON=null, TWO=false;
+var DATA=null, EV=null, CANON=null, TWO=false, HALF=false, WANT="any";
 
 function state(title, text, btnText, btnHref){
   document.getElementById("stateTitle").textContent=title;
@@ -132,20 +132,28 @@ fetch("cloud-events.json?v="+Date.now(),{cache:"no-store"}).then(function(r){ret
     return;
   }
 
-  // יש סבב פתוח באותו ערב - אין רשימת המתנה, יש כרטיסים
+  // יש סבב פתוח באותו ערב - קודם כרטיסים; טופס המתנה רק לסבב שאזל
   if(EV.evening_open_slug){
     var open=DATA.events[EV.evening_open_slug];
-    document.getElementById("evTitle").textContent="מדיטציית סאונד עם "+EV.name;
+    document.getElementById("evTitle").textContent="מדיטציית סאונד עם "+(DATA.events[EV.main_slug||slug]||EV).name;
     document.getElementById("evWhen").textContent=EV.dow+" "+EV.date;
     var sameRound = EV.evening_open_slug===slug;
     state("יש כרטיסים לערב הזה",
       sameRound ? "הכרטיסים לסבב "+open.time+" עדיין זמינים - אפשר פשוט לרכוש."
                 : "הכרטיסים לסבב "+EV.time+" אזלו,<br>אבל הסבב של "+open.time+" באותו ערב פתוח עכשיו.",
       "לרכישת כרטיסים - "+open.time, "https://www.eventer.co.il/"+open.eventer);
+    if(sameRound || !EV.wait) return;
+    HALF=true; CANON=EV.main_slug||slug; WANT=EV.main_slug?"early":"main";
+    var sc=document.getElementById("stateCard"), ld=document.getElementById("lead");
+    ld.parentNode.insertBefore(sc, ld);
+    sc.style.marginBottom="2rem";
+    ld.innerHTML="מתאים לכם רק "+EV.time+"?<br>השאירו פרטים ונעדכן לפי סדר ההרשמה<br>אם יתפנה מקום.";
+    ld.style.display="block";
+    document.getElementById("formCard").style.display="block";
     return;
   }
 
-  // רשימת ההמתנה פתוחה רק לערב שהייצוא סימן wait (3.12.2026: אזל כולו, סשן מדיטציה ציבורי, המתג דלוק) - אחרת מסך סגור
+  // רשימת ההמתנה פתוחה רק לסבב שהייצוא סימן wait - אחרת מסך סגור
   if(!EV.wait){
     var M0=DATA.events[EV.main_slug||slug]||EV;
     document.getElementById("evTitle").textContent=M0.name;
@@ -184,7 +192,7 @@ document.getElementById("waitForm").addEventListener("submit",function(e){
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg.textContent="נראה שכתובת האימייל לא שלמה - אפשר לבדוק אותה?";return;}
   var qty=document.getElementById("qty").value;
   if(!qty){msg.textContent="בחרו כמה כרטיסים תרצו.";return;}
-  var want="any";
+  var want=WANT;
   if(TWO){
     var sel=document.querySelector('input[name="rw"]:checked');
     if(!sel){msg.textContent="בחרו לאיזה סבב להמתין.";return;}
@@ -229,7 +237,8 @@ document.getElementById("waitForm").addEventListener("submit",function(e){
     else if(nAlt===1) aL.innerHTML="<br>בינתיים, זה הערב הקרוב שעדיין יש בו מקום:";
     document.getElementById("doneCard").style.display="block";
     var t=document.getElementById("doneTitle"); t.focus({preventScroll:true});
-    window.scrollTo({top:0,behavior:"smooth"});
+    if(HALF){document.getElementById("lead").style.display="none";document.getElementById("doneCard").scrollIntoView({behavior:"smooth",block:"center"});}
+    else window.scrollTo({top:0,behavior:"smooth"});
   },900);
 });
 })();

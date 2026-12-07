@@ -110,7 +110,7 @@ button.submit:disabled{opacity:.55;cursor:wait}
 <script>
 (function(){
 var slug=new URLSearchParams(location.search).get("e")||"";
-var DATA=null, EV=null, CANON=null, TWO=false;
+var DATA=null, EV=null, CANON=null, TWO=false, HALF=false, WANT="any";
 var DOW_EN=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 function dow(e){var d=new Date((e.iso||"").slice(0,10)+"T12:00:00");return isNaN(d)?"":DOW_EN[d.getDay()];}
 function nm(e){return (e&&(e.name_en||String(e.name||"").replace(/ סבב מוקדם$/,"")))||"";}
@@ -133,7 +133,7 @@ fetch("cloud-events.json?v="+Date.now(),{cache:"no-store"}).then(function(r){ret
     return;
   }
 
-  // יש סבב פתוח באותו ערב - אין רשימת המתנה, יש כרטיסים
+  // יש סבב פתוח באותו ערב - קודם כרטיסים; טופס המתנה רק לסבב שאזל
   if(EV.evening_open_slug){
     var open=DATA.events[EV.evening_open_slug];
     document.getElementById("evTitle").textContent="Sound meditation with "+nm(DATA.events[EV.main_slug||slug]||EV);
@@ -143,10 +143,18 @@ fetch("cloud-events.json?v="+Date.now(),{cache:"no-store"}).then(function(r){ret
       sameRound ? "Tickets for the "+open.time+" round are still available."
                 : "The "+EV.time+" round is sold out,<br>but the "+open.time+" round on the same evening is open now.",
       "Tickets - "+open.time, "https://www.eventer.co.il/"+open.eventer);
+    if(sameRound || !EV.wait) return;
+    HALF=true; CANON=EV.main_slug||slug; WANT=EV.main_slug?"early":"main";
+    var sc=document.getElementById("stateCard"), ld=document.getElementById("lead");
+    ld.parentNode.insertBefore(sc, ld);
+    sc.style.marginBottom="2rem";
+    ld.innerHTML="Only "+EV.time+" works for you?<br>Leave your details and we'll let you know, in order of sign-up, if a place opens up.";
+    ld.style.display="block";
+    document.getElementById("formCard").style.display="block";
     return;
   }
 
-  // רשימת ההמתנה פתוחה רק לערב שהייצוא סימן wait (3.12.2026: אזל כולו, סשן מדיטציה ציבורי, המתג דלוק) - אחרת מסך סגור
+  // רשימת ההמתנה פתוחה רק לסבב שהייצוא סימן wait - אחרת מסך סגור
   if(!EV.wait){
     var M0=DATA.events[EV.main_slug||slug]||EV;
     document.getElementById("evTitle").textContent=M0.name_en||"CLOUD SPACE";
@@ -185,7 +193,7 @@ document.getElementById("waitForm").addEventListener("submit",function(e){
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg.textContent="The email address looks incomplete - could you check it?";return;}
   var qty=document.getElementById("qty").value;
   if(!qty){msg.textContent="Choose how many tickets you would like.";return;}
-  var want="any";
+  var want=WANT;
   if(TWO){
     var sel=document.querySelector('input[name="rw"]:checked');
     if(!sel){msg.textContent="Choose which round to wait for.";return;}
@@ -229,7 +237,8 @@ document.getElementById("waitForm").addEventListener("submit",function(e){
     else if(nAlt===1) aL.innerHTML="<br>In the meantime, this is the next evening that still has places:";
     document.getElementById("doneCard").style.display="block";
     var t=document.getElementById("doneTitle"); t.focus({preventScroll:true});
-    window.scrollTo({top:0,behavior:"smooth"});
+    if(HALF){document.getElementById("lead").style.display="none";document.getElementById("doneCard").scrollIntoView({behavior:"smooth",block:"center"});}
+    else window.scrollTo({top:0,behavior:"smooth"});
   },900);
 });
 })();

@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-07 12:40",
- "source_asof": "2026-12-07 11:24",
+ "generated": "2026-12-07 13:44",
+ "source_asof": "2026-12-07 13:03",
  "events": {
   "amichai-matias": {
    "event_status": "past",
@@ -1273,7 +1273,7 @@
    "time": "20:30",
    "iso": "2026-12-08 20:30",
    "state": "open",
-   "left": 4,
+   "left": 2,
    "eventer": "29p4f",
    "round_slug": "fine-dec-early",
    "round_state": "open",
@@ -1330,6 +1330,11 @@
    "evening_open_slug": "etnica-dec-early",
    "sib_slug": "etnica-dec-early",
    "sib_time": "18:30",
+   "wait": true,
+   "alts": [
+    "fine-dec-early",
+    "raz-dec-early"
+   ],
    "name_en": "Etnica"
   },
   "raz-dec": {
@@ -1352,6 +1357,11 @@
    "evening_open_slug": "raz-dec-early",
    "sib_slug": "raz-dec-early",
    "sib_time": "18:30",
+   "wait": true,
+   "alts": [
+    "fine-dec-early",
+    "etnica-dec-early"
+   ],
    "name_en": "Yehezkel Raz"
   },
   "freedom-fighters-dec": {
@@ -1438,6 +1448,11 @@
    "evening_open_slug": "eitan-reiter-dec-early",
    "sib_slug": "eitan-reiter-dec-early",
    "sib_time": "18:30",
+   "wait": true,
+   "alts": [
+    "fine-dec-early",
+    "etnica-dec-early"
+   ],
    "name_en": "Eitan Reiter"
   },
   "eran-tzur-dec": {
@@ -1460,6 +1475,11 @@
    "evening_open_slug": "eran-tzur-dec-early",
    "sib_slug": "eran-tzur-dec-early",
    "sib_time": "18:30",
+   "wait": true,
+   "alts": [
+    "fine-dec-early",
+    "etnica-dec-early"
+   ],
    "name_en": "Eran Tzur"
   },
   "nitai-hershkovits-dec": {
@@ -1673,7 +1693,7 @@
    "time": "18:30",
    "iso": "2026-12-22 18:30",
    "state": "open",
-   "left": 54,
+   "left": 55,
    "eventer": "krt4f",
    "main_slug": "avishai-cohen-dec",
    "evening_sold": false,
@@ -1693,7 +1713,7 @@
    "time": "18:30",
    "iso": "2026-12-08 18:30",
    "state": "open",
-   "left": 87,
+   "left": 89,
    "eventer": "qct4f",
    "main_slug": "fine-dec",
    "evening_sold": false,
