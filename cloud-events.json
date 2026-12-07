@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07 17:09",
+ "generated": "2026-12-07 17:15",
  "source_asof": "2026-12-07 17:08",
  "events": {
   "amichai-matias": {
@@ -1368,16 +1368,12 @@
    "left": 0,
    "eventer": "69p4f",
    "round_slug": "freedom-fighters-dec-early",
-   "round_state": "sold",
+   "round_state": "open",
    "round_time": "18:30",
-   "evening_sold": true,
+   "evening_sold": false,
+   "evening_open_slug": "freedom-fighters-dec-early",
    "sib_slug": "freedom-fighters-dec-early",
    "sib_time": "18:30",
-   "wait": true,
-   "alts": [
-    "fine-dec-early",
-    "etnica-dec-early"
-   ],
    "name_en": "Freedom Fighters"
   },
   "noam-rotem-dec": {
@@ -1590,7 +1586,7 @@
   },
   "freedom-fighters-dec-early": {
    "event_status": "scheduled",
-   "sale_status": "sold",
+   "sale_status": "open",
    "visibility": "listed",
    "unlisted_reason": "",
    "name": "פרידום פייטרס סבב מוקדם",
@@ -1598,14 +1594,14 @@
    "dow": "רביעי",
    "time": "18:30",
    "iso": "2026-12-16 18:30",
-   "state": "sold",
-   "left": 0,
+   "state": "open",
+   "left": 1,
    "eventer": "pvs4f",
    "main_slug": "freedom-fighters-dec",
-   "evening_sold": true,
+   "evening_sold": false,
+   "evening_open_slug": "freedom-fighters-dec-early",
    "sib_slug": "freedom-fighters-dec",
    "sib_time": "20:30",
-   "wait": true,
    "name_en": "Freedom Fighters"
   },
   "maya-belsitzman-dec-early": {
