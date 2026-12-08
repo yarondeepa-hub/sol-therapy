@@ -281,4 +281,18 @@
       <video:uploader info="https://sol-therapy.com">Sol Therapy</video:uploader>
     </video:video>
   </url>
+  <url>
+    <loc>https://sol-therapy.com/sound-healing-video</loc>
+    <video:video>
+      <video:thumbnail_loc>https://sol-therapy.com/assets/cloud/sound-healing/hero-video.jpg</video:thumbnail_loc>
+      <video:title>סאונד הילינג מבפנים - חמישה מוזיקאים על מדיטציית סאונד</video:title>
+      <video:description>אסף אמדורסקי, יונתן דסקל, דורי סדובניק, יותם אבני ועמרי סמדר מספרים מה קורה כשמנגנים לחלל שלם של אנשים ששוכבים בעיניים עצומות ומקשיבים.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/3fAD0jWxE48</video:player_loc>
+      <video:duration>74</video:duration>
+      <video:publication_date>2026-06-06</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+      <video:uploader info="https://sol-therapy.com">Sol Therapy</video:uploader>
+    </video:video>
+  </url>
 </urlset>
