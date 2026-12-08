@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-07 20:55",
- "source_asof": "2026-12-07 20:54",
+ "generated": "2026-12-08 08:02",
+ "source_asof": "2026-12-08 08:02",
  "events": {
   "amichai-matias": {
    "event_status": "past",
@@ -1305,8 +1305,8 @@
    "sib_time": "18:30",
    "wait": true,
    "alts": [
-    "fine-dec-early",
-    "etnica-dec-early"
+    "raz-dec-early",
+    "avishai-cohen-dec-early"
    ],
    "name_en": "Omri Smadar"
   },
@@ -1324,12 +1324,16 @@
    "left": 0,
    "eventer": "59p4f",
    "round_slug": "etnica-dec-early",
-   "round_state": "open",
+   "round_state": "sold",
    "round_time": "18:30",
-   "evening_sold": false,
-   "evening_open_slug": "etnica-dec-early",
+   "evening_sold": true,
    "sib_slug": "etnica-dec-early",
    "sib_time": "18:30",
+   "wait": true,
+   "alts": [
+    "raz-dec-early",
+    "avishai-cohen-dec-early"
+   ],
    "name_en": "Etnica"
   },
   "raz-dec": {
@@ -1368,12 +1372,16 @@
    "left": 0,
    "eventer": "69p4f",
    "round_slug": "freedom-fighters-dec-early",
-   "round_state": "open",
+   "round_state": "sold",
    "round_time": "18:30",
-   "evening_sold": false,
-   "evening_open_slug": "freedom-fighters-dec-early",
+   "evening_sold": true,
    "sib_slug": "freedom-fighters-dec-early",
    "sib_time": "18:30",
+   "wait": true,
+   "alts": [
+    "raz-dec-early",
+    "avishai-cohen-dec-early"
+   ],
    "name_en": "Freedom Fighters"
   },
   "noam-rotem-dec": {
@@ -1435,8 +1443,8 @@
    "sib_time": "18:30",
    "wait": true,
    "alts": [
-    "fine-dec-early",
-    "etnica-dec-early"
+    "raz-dec-early",
+    "avishai-cohen-dec-early"
    ],
    "name_en": "Eitan Reiter"
   },
@@ -1517,7 +1525,7 @@
   },
   "etnica-dec-early": {
    "event_status": "scheduled",
-   "sale_status": "open",
+   "sale_status": "sold",
    "visibility": "listed",
    "unlisted_reason": "",
    "name": "אתניקה סבב מוקדם",
@@ -1525,14 +1533,14 @@
    "dow": "חמישי",
    "time": "18:30",
    "iso": "2026-12-10 18:30",
-   "state": "open",
-   "left": 2,
+   "state": "sold",
+   "left": 0,
    "eventer": "j7q4f",
    "main_slug": "etnica-dec",
-   "evening_sold": false,
-   "evening_open_slug": "etnica-dec-early",
+   "evening_sold": true,
    "sib_slug": "etnica-dec",
    "sib_time": "20:30",
+   "wait": true,
    "name_en": "Etnica"
   },
   "eitan-reiter-dec-early": {
@@ -1590,7 +1598,7 @@
   },
   "freedom-fighters-dec-early": {
    "event_status": "scheduled",
-   "sale_status": "open",
+   "sale_status": "sold",
    "visibility": "listed",
    "unlisted_reason": "",
    "name": "פרידום פייטרס סבב מוקדם",
@@ -1598,14 +1606,14 @@
    "dow": "רביעי",
    "time": "18:30",
    "iso": "2026-12-16 18:30",
-   "state": "open",
-   "left": 1,
+   "state": "sold",
+   "left": 0,
    "eventer": "pvs4f",
    "main_slug": "freedom-fighters-dec",
-   "evening_sold": false,
-   "evening_open_slug": "freedom-fighters-dec-early",
+   "evening_sold": true,
    "sib_slug": "freedom-fighters-dec",
    "sib_time": "20:30",
+   "wait": true,
    "name_en": "Freedom Fighters"
   },
   "maya-belsitzman-dec-early": {
@@ -1637,7 +1645,7 @@
    "time": "18:30",
    "iso": "2026-12-15 18:30",
    "state": "open",
-   "left": 42,
+   "left": 38,
    "eventer": "cgn4f",
    "main_slug": "raz-dec",
    "evening_sold": false,
@@ -1673,7 +1681,7 @@
    "time": "18:30",
    "iso": "2026-12-22 18:30",
    "state": "open",
-   "left": 45,
+   "left": 37,
    "eventer": "krt4f",
    "main_slug": "avishai-cohen-dec",
    "evening_sold": false,
@@ -1693,7 +1701,7 @@
    "time": "18:30",
    "iso": "2026-12-08 18:30",
    "state": "open",
-   "left": 87,
+   "left": 86,
    "eventer": "qct4f",
    "main_slug": "fine-dec",
    "evening_sold": false,
@@ -1723,8 +1731,8 @@
    "sib_time": "18:30",
    "wait": true,
    "alts": [
-    "fine-dec-early",
-    "etnica-dec-early"
+    "raz-dec-early",
+    "avishai-cohen-dec-early"
    ],
    "name_en": "Assaf Amdursky"
   },
@@ -1776,7 +1784,7 @@
    "time": "18:30",
    "iso": "2026-12-29 18:30",
    "state": "open",
-   "left": 104,
+   "left": 100,
    "eventer": "z4r4f",
    "main_slug": "eran-tzur-dec",
    "evening_sold": false,
