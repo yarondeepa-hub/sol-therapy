@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-09 14:00",
- "source_asof": "2026-12-09 10:33",
+ "generated": "2026-12-09 14:29",
+ "source_asof": "2026-12-09 14:29",
  "events": {
   "amichai-matias": {
    "event_status": "past",
@@ -1434,12 +1434,16 @@
    "left": 0,
    "eventer": "w9p4f",
    "round_slug": "eitan-reiter-dec-early",
-   "round_state": "open",
+   "round_state": "sold",
    "round_time": "18:30",
-   "evening_sold": false,
-   "evening_open_slug": "eitan-reiter-dec-early",
+   "evening_sold": true,
    "sib_slug": "eitan-reiter-dec-early",
    "sib_time": "18:30",
+   "wait": true,
+   "alts": [
+    "raz-dec-early",
+    "avishai-cohen-dec-early"
+   ],
    "name_en": "Eitan Reiter"
   },
   "eran-tzur-dec": {
@@ -1539,7 +1543,7 @@
   },
   "eitan-reiter-dec-early": {
    "event_status": "scheduled",
-   "sale_status": "open",
+   "sale_status": "sold",
    "visibility": "listed",
    "unlisted_reason": "",
    "name": "איתן רייטר סבב מוקדם",
@@ -1547,14 +1551,14 @@
    "dow": "רביעי",
    "time": "18:30",
    "iso": "2026-12-23 18:30",
-   "state": "open",
-   "left": 1,
+   "state": "sold",
+   "left": 0,
    "eventer": "a7q4f",
    "main_slug": "eitan-reiter-dec",
-   "evening_sold": false,
-   "evening_open_slug": "eitan-reiter-dec-early",
+   "evening_sold": true,
    "sib_slug": "eitan-reiter-dec",
    "sib_time": "20:30",
+   "wait": true,
    "name_en": "Eitan Reiter"
   },
   "rak-house-dec": {
@@ -1675,7 +1679,7 @@
    "time": "18:30",
    "iso": "2026-12-22 18:30",
    "state": "open",
-   "left": 25,
+   "left": 21,
    "eventer": "krt4f",
    "main_slug": "avishai-cohen-dec",
    "evening_sold": false,
@@ -1739,7 +1743,7 @@
    "time": "10:00",
    "iso": "2026-12-25 10:00",
    "state": "open",
-   "left": 99,
+   "left": 98,
    "eventer": "jjt4f",
    "evening_sold": false,
    "evening_open_slug": "ben-aylon-dec",
@@ -1776,7 +1780,7 @@
    "time": "18:30",
    "iso": "2026-12-29 18:30",
    "state": "open",
-   "left": 95,
+   "left": 88,
    "eventer": "z4r4f",
    "main_slug": "eran-tzur-dec",
    "evening_sold": false,
@@ -1796,7 +1800,7 @@
    "time": "17:00",
    "iso": "2026-12-19 17:00",
    "state": "open",
-   "left": 469,
+   "left": 463,
    "eventer": "gwr4f",
    "evening_sold": false,
    "evening_open_slug": "rak-house-dec-19",
