@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-09 10:29",
- "source_asof": "2026-12-09 10:24",
+ "generated": "2026-12-09 14:00",
+ "source_asof": "2026-12-09 10:33",
  "events": {
   "amichai-matias": {
    "event_status": "past",
@@ -1284,7 +1284,7 @@
   },
   "smadar-dec": {
    "event_status": "scheduled",
-   "sale_status": "open",
+   "sale_status": "sold",
    "visibility": "listed",
    "unlisted_reason": "",
    "name": "עמרי סמדר",
@@ -1292,16 +1292,20 @@
    "dow": "רביעי",
    "time": "20:30",
    "iso": "2026-12-09 20:30",
-   "state": "open",
-   "left": 4,
+   "state": "sold",
+   "left": 0,
    "eventer": "a9p4f",
    "round_slug": "smadar-dec-early",
    "round_state": "sold",
    "round_time": "18:30",
-   "evening_sold": false,
-   "evening_open_slug": "smadar-dec",
+   "evening_sold": true,
    "sib_slug": "smadar-dec-early",
    "sib_time": "18:30",
+   "wait": true,
+   "alts": [
+    "raz-dec-early",
+    "avishai-cohen-dec-early"
+   ],
    "name_en": "Omri Smadar"
   },
   "etnica-dec": {
@@ -1507,10 +1511,10 @@
    "left": 0,
    "eventer": "1qq4f",
    "main_slug": "smadar-dec",
-   "evening_sold": false,
-   "evening_open_slug": "smadar-dec",
+   "evening_sold": true,
    "sib_slug": "smadar-dec",
    "sib_time": "20:30",
+   "wait": true,
    "name_en": "Omri Smadar"
   },
   "etnica-dec-early": {
