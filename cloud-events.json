@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-09 14:29",
- "source_asof": "2026-12-09 14:29",
+ "generated": "2026-12-09 19:28",
+ "source_asof": "2026-12-09 18:15",
  "events": {
   "amichai-matias": {
    "event_status": "past",
@@ -1303,8 +1303,8 @@
    "sib_time": "18:30",
    "wait": true,
    "alts": [
-    "raz-dec-early",
-    "avishai-cohen-dec-early"
+    "avishai-cohen-dec-early",
+    "ben-aylon-dec"
    ],
    "name_en": "Omri Smadar"
   },
@@ -1329,8 +1329,8 @@
    "sib_time": "18:30",
    "wait": true,
    "alts": [
-    "raz-dec-early",
-    "avishai-cohen-dec-early"
+    "avishai-cohen-dec-early",
+    "ben-aylon-dec"
    ],
    "name_en": "Etnica"
   },
@@ -1348,12 +1348,16 @@
    "left": 0,
    "eventer": "y9p4f",
    "round_slug": "raz-dec-early",
-   "round_state": "open",
+   "round_state": "sold",
    "round_time": "18:30",
-   "evening_sold": false,
-   "evening_open_slug": "raz-dec-early",
+   "evening_sold": true,
    "sib_slug": "raz-dec-early",
    "sib_time": "18:30",
+   "wait": true,
+   "alts": [
+    "avishai-cohen-dec-early",
+    "ben-aylon-dec"
+   ],
    "name_en": "Yehezkel Raz"
   },
   "freedom-fighters-dec": {
@@ -1377,8 +1381,8 @@
    "sib_time": "18:30",
    "wait": true,
    "alts": [
-    "raz-dec-early",
-    "avishai-cohen-dec-early"
+    "avishai-cohen-dec-early",
+    "ben-aylon-dec"
    ],
    "name_en": "Freedom Fighters"
   },
@@ -1441,8 +1445,8 @@
    "sib_time": "18:30",
    "wait": true,
    "alts": [
-    "raz-dec-early",
-    "avishai-cohen-dec-early"
+    "avishai-cohen-dec-early",
+    "ben-aylon-dec"
    ],
    "name_en": "Eitan Reiter"
   },
@@ -1634,7 +1638,7 @@
   },
   "raz-dec-early": {
    "event_status": "scheduled",
-   "sale_status": "open",
+   "sale_status": "sold",
    "visibility": "listed",
    "unlisted_reason": "",
    "name": "יחזקאל רז סבב מוקדם",
@@ -1642,14 +1646,14 @@
    "dow": "שלישי",
    "time": "18:30",
    "iso": "2026-12-15 18:30",
-   "state": "open",
-   "left": 26,
+   "state": "sold",
+   "left": 0,
    "eventer": "cgn4f",
    "main_slug": "raz-dec",
-   "evening_sold": false,
-   "evening_open_slug": "raz-dec-early",
+   "evening_sold": true,
    "sib_slug": "raz-dec",
    "sib_time": "20:30",
+   "wait": true,
    "name_en": "Yehezkel Raz"
   },
   "arbel-book-launch-dec": {
@@ -1679,7 +1683,7 @@
    "time": "18:30",
    "iso": "2026-12-22 18:30",
    "state": "open",
-   "left": 21,
+   "left": 18,
    "eventer": "krt4f",
    "main_slug": "avishai-cohen-dec",
    "evening_sold": false,
@@ -1727,8 +1731,8 @@
    "sib_time": "18:30",
    "wait": true,
    "alts": [
-    "raz-dec-early",
-    "avishai-cohen-dec-early"
+    "avishai-cohen-dec-early",
+    "ben-aylon-dec"
    ],
    "name_en": "Assaf Amdursky"
   },
@@ -1780,7 +1784,7 @@
    "time": "18:30",
    "iso": "2026-12-29 18:30",
    "state": "open",
-   "left": 88,
+   "left": 86,
    "eventer": "z4r4f",
    "main_slug": "eran-tzur-dec",
    "evening_sold": false,
@@ -1800,7 +1804,7 @@
    "time": "17:00",
    "iso": "2026-12-19 17:00",
    "state": "open",
-   "left": 463,
+   "left": 457,
    "eventer": "gwr4f",
    "evening_sold": false,
    "evening_open_slug": "rak-house-dec-19",
