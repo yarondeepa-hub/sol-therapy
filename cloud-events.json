@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-10 12:21",
- "source_asof": "2026-12-10 12:20",
+ "generated": "2026-12-10 20:58",
+ "source_asof": "2026-12-10 20:56",
  "events": {
   "amichai-matias": {
    "event_status": "past",
@@ -1324,7 +1324,7 @@
    "wait": true,
    "alts": [
     "raz-dec-early",
-    "avishai-cohen-dec-early"
+    "ben-aylon-dec"
    ],
    "name_en": "Etnica"
   },
@@ -1372,7 +1372,7 @@
    "wait": true,
    "alts": [
     "raz-dec-early",
-    "avishai-cohen-dec-early"
+    "ben-aylon-dec"
    ],
    "name_en": "Freedom Fighters"
   },
@@ -1406,12 +1406,16 @@
    "left": 0,
    "eventer": "19p4f",
    "round_slug": "avishai-cohen-dec-early",
-   "round_state": "open",
+   "round_state": "sold",
    "round_time": "18:30",
-   "evening_sold": false,
-   "evening_open_slug": "avishai-cohen-dec-early",
+   "evening_sold": true,
    "sib_slug": "avishai-cohen-dec-early",
    "sib_time": "18:30",
+   "wait": true,
+   "alts": [
+    "raz-dec-early",
+    "ben-aylon-dec"
+   ],
    "name_en": "Avishai Cohen"
   },
   "eitan-reiter-dec": {
@@ -1436,7 +1440,7 @@
    "wait": true,
    "alts": [
     "raz-dec-early",
-    "avishai-cohen-dec-early"
+    "ben-aylon-dec"
    ],
    "name_en": "Eitan Reiter"
   },
@@ -1473,7 +1477,7 @@
    "time": "20:30",
    "iso": "2026-12-30 20:30",
    "state": "open",
-   "left": 52,
+   "left": 50,
    "eventer": "d9p4f",
    "evening_sold": false,
    "evening_open_slug": "nitai-hershkovits-dec",
@@ -1635,7 +1639,7 @@
    "time": "18:30",
    "iso": "2026-12-15 18:30",
    "state": "open",
-   "left": 19,
+   "left": 15,
    "eventer": "cgn4f",
    "main_slug": "raz-dec",
    "evening_sold": false,
@@ -1662,7 +1666,7 @@
   },
   "avishai-cohen-dec-early": {
    "event_status": "scheduled",
-   "sale_status": "open",
+   "sale_status": "sold",
    "visibility": "listed",
    "unlisted_reason": "",
    "name": "אבישי כהן סבב מוקדם",
@@ -1670,14 +1674,14 @@
    "dow": "שלישי",
    "time": "18:30",
    "iso": "2026-12-22 18:30",
-   "state": "open",
-   "left": 5,
+   "state": "sold",
+   "left": 0,
    "eventer": "krt4f",
    "main_slug": "avishai-cohen-dec",
-   "evening_sold": false,
-   "evening_open_slug": "avishai-cohen-dec-early",
+   "evening_sold": true,
    "sib_slug": "avishai-cohen-dec",
    "sib_time": "20:30",
+   "wait": true,
    "name_en": "Avishai Cohen"
   },
   "fine-dec-early": {
@@ -1720,7 +1724,7 @@
    "wait": true,
    "alts": [
     "raz-dec-early",
-    "avishai-cohen-dec-early"
+    "ben-aylon-dec"
    ],
    "name_en": "Assaf Amdursky"
   },
@@ -1735,7 +1739,7 @@
    "time": "10:00",
    "iso": "2026-12-25 10:00",
    "state": "open",
-   "left": 94,
+   "left": 92,
    "eventer": "jjt4f",
    "evening_sold": false,
    "evening_open_slug": "ben-aylon-dec",
@@ -1772,7 +1776,7 @@
    "time": "18:30",
    "iso": "2026-12-29 18:30",
    "state": "open",
-   "left": 81,
+   "left": 78,
    "eventer": "z4r4f",
    "main_slug": "eran-tzur-dec",
    "evening_sold": false,
@@ -1792,7 +1796,7 @@
    "time": "17:00",
    "iso": "2026-12-19 17:00",
    "state": "open",
-   "left": 425,
+   "left": 400,
    "eventer": "gwr4f",
    "evening_sold": false,
    "evening_open_slug": "rak-house-dec-19",
