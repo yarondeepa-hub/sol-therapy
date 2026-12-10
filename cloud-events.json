@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-09 19:28",
- "source_asof": "2026-12-09 18:15",
+ "generated": "2026-12-10 08:18",
+ "source_asof": "2026-12-10 08:14",
  "events": {
   "amichai-matias": {
    "event_status": "past",
@@ -1283,8 +1283,8 @@
    "sib_time": "18:30"
   },
   "smadar-dec": {
-   "event_status": "scheduled",
-   "sale_status": "sold",
+   "event_status": "past",
+   "sale_status": "ended",
    "visibility": "listed",
    "unlisted_reason": "",
    "name": "עמרי סמדר",
@@ -1292,21 +1292,15 @@
    "dow": "רביעי",
    "time": "20:30",
    "iso": "2026-12-09 20:30",
-   "state": "sold",
+   "state": "past",
    "left": 0,
    "eventer": "a9p4f",
    "round_slug": "smadar-dec-early",
-   "round_state": "sold",
+   "round_state": "past",
    "round_time": "18:30",
-   "evening_sold": true,
+   "evening_sold": false,
    "sib_slug": "smadar-dec-early",
-   "sib_time": "18:30",
-   "wait": true,
-   "alts": [
-    "avishai-cohen-dec-early",
-    "ben-aylon-dec"
-   ],
-   "name_en": "Omri Smadar"
+   "sib_time": "18:30"
   },
   "etnica-dec": {
    "event_status": "scheduled",
@@ -1483,7 +1477,7 @@
    "time": "20:30",
    "iso": "2026-12-30 20:30",
    "state": "open",
-   "left": 57,
+   "left": 54,
    "eventer": "d9p4f",
    "evening_sold": false,
    "evening_open_slug": "nitai-hershkovits-dec",
@@ -1506,8 +1500,8 @@
    "evening_open_slug": "cloud-finale-dec"
   },
   "smadar-dec-early": {
-   "event_status": "scheduled",
-   "sale_status": "sold",
+   "event_status": "past",
+   "sale_status": "ended",
    "visibility": "listed",
    "unlisted_reason": "",
    "name": "עמרי סמדר סבב מוקדם",
@@ -1515,15 +1509,13 @@
    "dow": "רביעי",
    "time": "18:30",
    "iso": "2026-12-09 18:30",
-   "state": "sold",
+   "state": "past",
    "left": 0,
    "eventer": "1qq4f",
    "main_slug": "smadar-dec",
-   "evening_sold": true,
+   "evening_sold": false,
    "sib_slug": "smadar-dec",
-   "sib_time": "20:30",
-   "wait": true,
-   "name_en": "Omri Smadar"
+   "sib_time": "20:30"
   },
   "etnica-dec-early": {
    "event_status": "scheduled",
@@ -1683,7 +1675,7 @@
    "time": "18:30",
    "iso": "2026-12-22 18:30",
    "state": "open",
-   "left": 18,
+   "left": 9,
    "eventer": "krt4f",
    "main_slug": "avishai-cohen-dec",
    "evening_sold": false,
@@ -1747,7 +1739,7 @@
    "time": "10:00",
    "iso": "2026-12-25 10:00",
    "state": "open",
-   "left": 98,
+   "left": 96,
    "eventer": "jjt4f",
    "evening_sold": false,
    "evening_open_slug": "ben-aylon-dec",
@@ -1784,7 +1776,7 @@
    "time": "18:30",
    "iso": "2026-12-29 18:30",
    "state": "open",
-   "left": 86,
+   "left": 81,
    "eventer": "z4r4f",
    "main_slug": "eran-tzur-dec",
    "evening_sold": false,
@@ -1804,7 +1796,7 @@
    "time": "17:00",
    "iso": "2026-12-19 17:00",
    "state": "open",
-   "left": 457,
+   "left": 428,
    "eventer": "gwr4f",
    "evening_sold": false,
    "evening_open_slug": "rak-house-dec-19",
