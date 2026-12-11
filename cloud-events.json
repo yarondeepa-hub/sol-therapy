@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-10 20:58",
- "source_asof": "2026-12-10 20:56",
+ "generated": "2026-12-11 09:28",
+ "source_asof": "2026-12-11 09:27",
  "events": {
   "amichai-matias": {
    "event_status": "past",
@@ -1303,8 +1303,8 @@
    "sib_time": "18:30"
   },
   "etnica-dec": {
-   "event_status": "scheduled",
-   "sale_status": "sold",
+   "event_status": "past",
+   "sale_status": "ended",
    "visibility": "listed",
    "unlisted_reason": "",
    "name": "אתניקה",
@@ -1312,21 +1312,15 @@
    "dow": "חמישי",
    "time": "20:30",
    "iso": "2026-12-10 20:30",
-   "state": "sold",
+   "state": "past",
    "left": 0,
    "eventer": "59p4f",
    "round_slug": "etnica-dec-early",
-   "round_state": "sold",
+   "round_state": "past",
    "round_time": "18:30",
-   "evening_sold": true,
+   "evening_sold": false,
    "sib_slug": "etnica-dec-early",
-   "sib_time": "18:30",
-   "wait": true,
-   "alts": [
-    "raz-dec-early",
-    "ben-aylon-dec"
-   ],
-   "name_en": "Etnica"
+   "sib_time": "18:30"
   },
   "raz-dec": {
    "event_status": "scheduled",
@@ -1477,7 +1471,7 @@
    "time": "20:30",
    "iso": "2026-12-30 20:30",
    "state": "open",
-   "left": 50,
+   "left": 49,
    "eventer": "d9p4f",
    "evening_sold": false,
    "evening_open_slug": "nitai-hershkovits-dec",
@@ -1518,8 +1512,8 @@
    "sib_time": "20:30"
   },
   "etnica-dec-early": {
-   "event_status": "scheduled",
-   "sale_status": "sold",
+   "event_status": "past",
+   "sale_status": "ended",
    "visibility": "listed",
    "unlisted_reason": "",
    "name": "אתניקה סבב מוקדם",
@@ -1527,15 +1521,13 @@
    "dow": "חמישי",
    "time": "18:30",
    "iso": "2026-12-10 18:30",
-   "state": "sold",
+   "state": "past",
    "left": 0,
    "eventer": "j7q4f",
    "main_slug": "etnica-dec",
-   "evening_sold": true,
+   "evening_sold": false,
    "sib_slug": "etnica-dec",
-   "sib_time": "20:30",
-   "wait": true,
-   "name_en": "Etnica"
+   "sib_time": "20:30"
   },
   "eitan-reiter-dec-early": {
    "event_status": "scheduled",
@@ -1639,7 +1631,7 @@
    "time": "18:30",
    "iso": "2026-12-15 18:30",
    "state": "open",
-   "left": 15,
+   "left": 14,
    "eventer": "cgn4f",
    "main_slug": "raz-dec",
    "evening_sold": false,
@@ -1796,7 +1788,7 @@
    "time": "17:00",
    "iso": "2026-12-19 17:00",
    "state": "open",
-   "left": 400,
+   "left": 399,
    "eventer": "gwr4f",
    "evening_sold": false,
    "evening_open_slug": "rak-house-dec-19",
