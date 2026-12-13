@@ -1307,6 +1307,7 @@
         }
         /* portrait image: same melt-into-paper mask as the template, closed on all four sides */
         .article-hero__image-zone img {
+            width: auto; max-width: min(520px, 95%); /* on short windows the box hugs the picture, so the mask reaches its real edges */
             -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, black 35%, rgba(0,0,0,0.75) 60%, rgba(0,0,0,0.25) 82%, transparent 100%) !important;
             mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, black 35%, rgba(0,0,0,0.75) 60%, rgba(0,0,0,0.25) 82%, transparent 100%) !important;
         }
