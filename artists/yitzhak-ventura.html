@@ -296,6 +296,51 @@ a.upcoming__book:hover{background:var(--color-turquoise);color:var(--color-dark)
 body[data-state="live"] .sp-sticky{display:block}
 body[data-state="live"] .session-page{padding-bottom:7.5rem}
 }
+
+.alt{margin-top:1.5rem}
+.alt [hidden],.art-news--wait [hidden]{display:none!important}
+.alt .upcoming__note,.upcoming__note--alt{opacity:1;color:rgba(242,234,211,.72)}
+.alt__head{font-family:var(--font-display);font-weight:500;font-size:1.05rem;line-height:1.3;color:var(--color-washi);margin:0 0 .7rem}
+.upcoming__item--pic{display:grid;grid-template-columns:3.4rem minmax(0,1fr) auto;align-items:center;gap:.2rem .9rem}
+.upcoming__pic{grid-column:1;grid-row:1 / span 2;display:block;aspect-ratio:4/5;overflow:hidden;border-radius:4px;background:var(--color-green-dark)}
+.upcoming__pic img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.02)}
+.upcoming__item--pic .upcoming__when{grid-column:2;grid-row:1;align-self:end}
+.upcoming__item--pic .upcoming__body{grid-column:2;grid-row:2;align-self:start}
+.upcoming__item--pic .upcoming__book{grid-column:3;grid-row:1 / span 2}
+.art-news{margin-top:1.7rem;border:1px solid rgba(32,156,180,.55);border-radius:6px;background:rgba(242,234,211,.05);overflow:hidden}
+.art-news__body{padding:1rem 1rem .9rem}
+.art-news__title{margin:0;font-family:var(--font-display);font-weight:600;font-size:1.36rem;line-height:1.2;color:var(--color-washi)}
+.art-news__sub{margin:.55rem 0 0;font-family:var(--font-body);font-weight:400;font-size:.9rem;line-height:1.6;color:#cfc8b4}
+.art-news__form{display:flex;flex-direction:column;gap:.6rem;padding:.9rem;border-top:1px solid rgba(242,234,211,.14)}
+.art-news__form input[type="email"]{width:100%;min-height:52px;padding:0 1.3rem;border:1px solid rgba(242,234,211,.5);border-radius:999px;background:rgba(242,234,211,.06);color:var(--color-washi);font-family:var(--font-english);font-weight:400;font-size:1rem;direction:ltr;text-align:left;outline:none;-webkit-appearance:none;appearance:none;transition:border-color .2s ease,background .2s ease}
+.art-news__form input[type="email"]::placeholder{color:rgba(242,234,211,.6);font-family:var(--font-body)}
+.art-news__form input[type="email"]:placeholder-shown{direction:rtl;text-align:right}
+.art-news__form input[type="email"]:focus-visible{border-color:#209CB4;background:rgba(32,156,180,.1)}
+.art-news__form button[type="submit"]{min-height:52px;padding:0 2rem;border:0;border-radius:999px;background:#209CB4;color:#1a1a1a;font-family:var(--font-body);font-weight:600;font-size:.95rem;white-space:nowrap;cursor:pointer;transition:background .25s ease;-webkit-tap-highlight-color:transparent}
+.art-news__form button[type="submit"]:hover{background:#3BB3CB}
+.art-news__form button[type="submit"]:focus-visible{outline:2px solid var(--color-washi);outline-offset:3px}
+.art-news__form button[type="submit"]:disabled{opacity:.55;cursor:wait}
+.art-news__consent{font-size:.78rem;font-weight:300;color:rgba(242,234,211,.62);line-height:1.75;margin:0;padding:0 1rem 1rem}
+.art-news__done{text-align:center;padding:1.3rem 1rem 1.4rem;border-top:1px solid rgba(242,234,211,.14)}
+.art-news__done h3{font-family:var(--font-display);font-weight:500;font-size:1.4rem;margin:0 0 .5rem;color:var(--color-washi)}
+.art-news__done h3:focus{outline:none}
+.art-news__done p{line-height:1.9;margin:0;color:rgba(242,234,211,.8)}
+.art-news--wait{margin-top:.9rem;border:0;border-radius:0;background:none;overflow:visible}
+.art-news__ask{margin:0;font-family:var(--font-body);font-weight:400;font-size:1rem;line-height:1.7;color:var(--color-washi)}
+.art-news--wait .art-news__form{padding:.8rem 0 .7rem;border-top:0}
+.art-news--wait .art-news__consent{padding:0}
+.art-news--wait .art-news__done{margin-top:.8rem;padding:1.2rem 0 1.3rem;border-top:1px solid rgba(242,234,211,.14);border-bottom:1px solid rgba(242,234,211,.14)}
+@media(min-width:561px){
+.art-news__body{padding:1.1rem 1.6rem 1rem}
+.art-news__title{font-size:1.6rem}
+.art-news__sub{font-size:.95rem}
+.art-news__form{flex-direction:row;padding:1rem}
+.art-news__form input[type="email"]{flex:1;min-width:0}
+.art-news__consent{padding:0 1.6rem 1.1rem}
+}
+@media(max-width:640px){
+.upcoming__item--pic > .upcoming__book{margin-top:0}
+}
 </style>
 <script defer src="/assets/clean-url.js"></script>
 </head>
@@ -311,8 +356,34 @@ body[data-state="live"] .session-page{padding-bottom:7.5rem}
 
         <section class="upcoming" id="upcoming-none">
             <h2 class="session-page__section-title">ערבים קרובים</h2>
-            <p class="upcoming__note" style="opacity:.7;margin-top:0">אין כרגע ערב פתוח עם יצחק ונטורה. הליינאפ ממשיך - סשנים נוספים מתקיימים כל שבוע.</p>
-            <p class="upcoming__note" style="margin-top:.6rem"><a href="/cloud" data-track="cloud_page_click" data-placement="no_upcoming">לליינאפ המלא</a></p>
+            <p class="upcoming__note" style="opacity:.7;margin-top:0">אין כרגע ערב פתוח עם יצחק ונטורה.</p>
+            <div class="art-news art-news--wait" data-inpage="1" data-wait="1">
+                <p class="art-news__ask">הצטרפו לרשימת המתנה כדי לקבל הודעה כשיצחק ונטורה חוזר לקלאוד.</p>
+                <form class="art-news__form" action="https://gmail.us10.list-manage.com/subscribe/post?u=e433f6c1a2c9ad09b483d8689&amp;id=e04026e07a&amp;f_id=003507e3f0" method="post" aria-label="הצטרפות לרשימת ההמתנה" target="_blank">
+                    <input type="email" name="EMAIL" placeholder="אימייל" aria-label="כתובת אימייל" autocomplete="email" required>
+                    <div aria-hidden="true" style="position: absolute; left: -5000px;"><input type="text" name="b_e433f6c1a2c9ad09b483d8689_e04026e07a" tabindex="-1" value=""></div>
+                    <div hidden><input type="hidden" name="tags" value="10046126"></div>
+                    <button type="submit">הצטרפות לרשימת ההמתנה</button>
+                </form>
+                <p class="art-news__consent">בהרשמה אתם מצטרפים גם לרשימת התפוצה שלנו, לעדכונים על ערבים נוספים. אפשר להסיר את עצמכם בכל עת.</p>
+                <div class="art-news__done" role="status" hidden><h3 tabindex="-1">ההרשמה התקבלה</h3><p>נעדכן אתכם במייל כשיצחק ונטורה חוזר לקלאוד.</p></div>
+            </div>
+            <div class="alt" data-alt="none" data-max="3" data-skip="yaron-trax" data-head-many="סשנים חלופיים מומלצים" data-head-one="סשן חלופי מומלץ" data-book="כרטיסים" data-thumb="1" data-only-artists="1">
+                <h3 class="alt__head" hidden></h3>
+                <div class="alt__list" hidden></div>
+                <p class="upcoming__note" style="margin-top:.6rem"><a href="/cloud" data-track="cloud_page_click" data-placement="no_upcoming">לליינאפ המלא</a></p>
+                <div class="art-news" data-inpage="1">
+                    <div class="art-news__body"><h3 class="art-news__title">הצטרפו לרשימת התפוצה</h3><p class="art-news__sub">ערבים חדשים והקלטות - ישירות אליכם.</p></div>
+                    <form class="art-news__form" action="https://gmail.us10.list-manage.com/subscribe/post?u=e433f6c1a2c9ad09b483d8689&amp;id=e04026e07a&amp;f_id=003507e3f0" method="post" aria-label="הרשמה לעדכונים" target="_blank">
+                        <input type="email" name="EMAIL" placeholder="אימייל" aria-label="כתובת אימייל" autocomplete="email" required>
+                        <div aria-hidden="true" style="position: absolute; left: -5000px;"><input type="text" name="b_e433f6c1a2c9ad09b483d8689_e04026e07a" tabindex="-1" value=""></div>
+                        <div hidden><input type="hidden" name="tags" value="10046038"></div>
+                        <button type="submit">הרשמה לעדכונים</button>
+                    </form>
+                    <p class="art-news__consent">בהרשמה אתם מצטרפים לרשימת התפוצה שלנו, לעדכונים במייל על ערבים והקלטות. אפשר להסיר את עצמכם בכל עת.</p>
+                    <div class="art-news__done" role="status" hidden><h3 tabindex="-1">ההרשמה התקבלה</h3><p>נעדכן אתכם במייל על ערבים חדשים.</p></div>
+                </div>
+            </div>
             <a class="sp-cardline" href="/cloud-card" data-card-line="1" onclick="try{if(window.gtag){gtag('event','card_line_click',{event_category:'cloud_card',page_path:location.pathname})}}catch(e){}">שימו לב - יש לנו כרטיסייה - מנקבים וחוסכים<span style="display:block;margin-top:.12rem;font-weight:400;letter-spacing:.03em">בתוקף עד 31.12.2026</span></a>
         </section>
 
@@ -390,6 +461,158 @@ body[data-state="live"] .session-page{padding-bottom:7.5rem}
     }
     var st = document.querySelector('.sp-sticky[data-date]');
     if (st && now > new Date(st.getAttribute('data-date') + 'T23:59:59')) st.remove();
+    // ---- 15.12.2026: "יש מקום בערבים האלה" - שני הערבים הקרובים שיש בהם מקום, נטענים בכל כניסה.
+    // אותם מקורות ואותם כללים כמו /assets/session-upcoming.js: /cloud-events.json = המצב (listed, open, scheduled, והשעה עוד לא עברה);
+    // גריד הליינאפ ב-/cloud.html = השם, שורת הכרטיס, התמונה והקישור לעמוד הערב; כרטיס עם "אזל" לא נכנס; שורה אחת לכל ערב.
+    // הנוסח מגיע מהעמוד (data-head-many / data-head-one / data-book). הקריאה נכשלה או שאין ערב עם מקום = הכותרת והרשימה
+    // נשארות מוסתרות, והקישור "לליינאפ המלא" שב-HTML נשאר.
+    (function(){
+        var box = document.querySelector('.alt[data-alt]');
+        if (!box || !window.fetch || !window.DOMParser || !window.Promise) return;
+        var head = box.querySelector('.alt__head'), list = box.querySelector('.alt__list');
+        if (!head || !list) return;
+        var MAX = parseInt(box.getAttribute('data-max'), 10) || 2;
+        var SKIP = (box.getAttribute('data-skip') || '').split(/\s+/).filter(Boolean);
+        var ONLY_ART = box.getAttribute('data-only-artists') === '1', THUMB = box.getAttribute('data-thumb') === '1';
+        var BTN = box.getAttribute('data-book') || '', EVENTER = 'https://www.eventer.co.il/';
+        var IL_FMT = null;
+        try { IL_FMT = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Jerusalem', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }); } catch (_) {}
+        function at(iso){   // שעת קיר בישראל -> רגע אמיתי (כמו ב-session-upcoming.js)
+            var p = String(iso || '').split(/[ T]/), d = (p[0] || '').split('-'), hm = (p[1] || '23:59').split(':');
+            var guess = Date.UTC(+d[0], +d[1] - 1, +d[2], +hm[0], +hm[1]);
+            if (IL_FMT && !isNaN(guess)) {
+                try {
+                    var o = {}; IL_FMT.formatToParts(new Date(guess)).forEach(function(x){ o[x.type] = x.value; });
+                    var shown = Date.UTC(+o.year, +o.month - 1, +o.day, +o.hour % 24, +o.minute);
+                    if (!isNaN(shown)) return new Date(guess - (shown - guess));
+                } catch (_) {}
+            }
+            return new Date((p[0] || '1970-01-01') + 'T' + (p[1] || '23:59').slice(0, 5) + ':00');
+        }
+        function txt(n){ return n ? String(n.textContent || '').replace(/\s+/g, ' ').trim() : ''; }
+        function el(tag, cls, text){ var x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; }
+        function abs(u){ return !u ? '' : (/^(https?:)?\/\//.test(u) || u.charAt(0) === '/') ? u : '/' + u; }
+        function skipped(slug){ for (var i = 0; i < SKIP.length; i++) { if (slug === SKIP[i] || slug.indexOf(SKIP[i] + '-') === 0) return true; } return false; }
+        function rowsFrom(ev, html){
+            var grid = new DOMParser().parseFromString(html, 'text/html').getElementById('lineupGrid');
+            if (!grid) return null;
+            var byCode = {}, evenings = {}, order = [], t0 = new Date();
+            for (var k in ev) { if (ev[k] && ev[k].eventer) byCode[ev[k].eventer] = ev[k]; }
+            var cards = grid.querySelectorAll('article.lp-card[data-slug]');
+            for (var j = 0; j < cards.length; j++) {
+                var c = cards[j], slug = c.getAttribute('data-slug');
+                if (skipped(slug)) continue;
+                if (ONLY_ART && !c.querySelector('a.lp-card__more[href^="/artists/"]')) continue;
+                var btn = c.querySelector('a.lp-card__btn[href*="eventer.co.il"]');
+                if (!btn || /lp-card__btn--(sold|ended|wait)/.test(btn.className) || c.querySelector('.lp-soldout')) continue;
+                var code = (btn.getAttribute('href').match(/eventer\.co\.il\/(\w+)/) || [])[1];
+                var e = code && byCode[code];
+                if (!e) continue;
+                if (e.visibility !== 'listed' || e.sale_status !== 'open' || e.event_status !== 'scheduled' || e.state !== 'open') continue;
+                var t = at(e.iso);
+                if (!(t > t0)) continue;
+                var a = c.querySelector('.lp-card__namelink');
+                var href = abs((a && a.getAttribute('href')) || '');
+                var src = c.querySelector('.lp-card__media source[srcset]'), im = c.querySelector('.lp-card__media img');
+                var pic = src ? (src.getAttribute('srcset').split(',')[0].trim().split(/\s+/)[0]) : (im ? im.getAttribute('src') : '');
+                var key = href || slug.replace(/-b$/, '');
+                var r = { t: t, code: code, slug: slug, iso: e.iso, dow: e.dow || '', date: e.date || '', time: e.time || '',
+                          name: txt(a) || txt(c.querySelector('.lp-card__name')), href: href, sub: txt(c.querySelector('.lp-card__sub')),
+                          pic: abs(pic), early: /-b$/.test(slug) };
+                var cur = evenings[key];
+                if (!cur) { evenings[key] = r; order.push(key); }
+                else if (cur.iso !== r.iso) {                            // שני סבבים פתוחים באותו ערב = שורה אחת עם שתי השעות
+                    var a1 = cur.t < r.t ? cur : r, a2 = a1 === cur ? r : cur, main = cur.early && !r.early ? r : cur;
+                    main.times = [a1.time, a2.time]; main.t = a1.t; evenings[key] = main;
+                }
+            }
+            var out = order.map(function(k){ return evenings[k]; });
+            out.sort(function(x, y){ return x.t - y.t; });
+            return out.slice(0, MAX);
+        }
+        function rowEl(r){
+            var item = el('div', 'upcoming__item' + (THUMB && r.pic ? ' upcoming__item--pic' : ''));
+            item.setAttribute('data-code', r.code); item.setAttribute('data-start', String(r.iso).replace(' ', 'T'));
+            item.setAttribute('data-slug', r.slug); item.setAttribute('data-click-location', 'artist-page-alt');
+            var target = r.href || (EVENTER + r.code);
+            function wire(x, placement){
+                x.setAttribute('href', target);
+                if (r.href) { x.setAttribute('data-track', 'artist_to_event'); }
+                else { x.setAttribute('target', '_blank'); x.setAttribute('rel', 'noopener'); x.setAttribute('data-track', 'ticket_click'); }
+                x.setAttribute('data-placement', placement); x.setAttribute('data-event-slug', r.slug);
+            }
+            if (THUMB && r.pic) {
+                var p = el('a', 'upcoming__pic'); wire(p, 'alt_pic'); p.setAttribute('tabindex', '-1'); p.setAttribute('aria-hidden', 'true');
+                var im = document.createElement('img'); im.src = r.pic; im.alt = ''; im.loading = 'lazy'; im.width = 280; im.height = 350;
+                p.appendChild(im); item.appendChild(p);
+            }
+            var when = el('span', 'upcoming__when');
+            when.appendChild(document.createTextNode(r.dow + ' '));
+            var d = el('span', null, r.date); d.setAttribute('dir', 'ltr'); when.appendChild(d);
+            (r.times || [r.time]).forEach(function(x){               // כל שעה ברכיב נפרד, כדי שהסדר יישאר מימין לשמאל
+                when.appendChild(document.createTextNode(' · '));
+                var tm = el('span', null, x); tm.setAttribute('dir', 'ltr'); when.appendChild(tm);
+            });
+            item.appendChild(when);
+            var body = el('div', 'upcoming__body');
+            var nm = el('a', 'upcoming__name', r.name); wire(nm, 'alt_list'); body.appendChild(nm);
+            if (r.sub) body.appendChild(el('p', 'upcoming__sub', r.sub));
+            item.appendChild(body);
+            var b = el('a', 'upcoming__book', BTN); wire(b, 'alt_button'); item.appendChild(b);
+            return item;
+        }
+        function load(){
+            Promise.all([
+                fetch('/cloud-events.json?v=' + Date.now(), { cache: 'no-store' }).then(function(r){ return r.ok ? r.json() : null; }),
+                fetch('/cloud.html', { cache: 'no-cache' }).then(function(r){ return r.ok ? r.text() : null; })
+            ]).then(function(res){
+                var ev = res[0] && res[0].events;
+                if (!ev) return;
+                // ההפניה לרשימת ההמתנה - רק כשהיא פתוחה עכשיו לערב הזה
+                document.querySelectorAll('.alt-wait[data-wait]').forEach(function(w){ var me = ev[w.getAttribute('data-wait')]; w.hidden = !(me && me.wait && me.state !== 'past'); });
+                if (!res[1]) return;
+                var rows = rowsFrom(ev, res[1]);
+                if (!rows || !rows.length) return;
+                rows.forEach(function(r){ list.appendChild(rowEl(r)); });
+                head.textContent = (rows.length === 1 ? box.getAttribute('data-head-one') : box.getAttribute('data-head-many')) || '';
+                head.hidden = !head.textContent; list.hidden = false;
+                box.setAttribute('data-live', String(rows.length));
+            }).catch(function(){ /* נשארים עם "לליינאפ המלא" */ });
+        }
+        if (document.readyState === 'complete') load(); else window.addEventListener('load', load);
+    })();
+    // ---- 15.12.2026: הרשמה לרשימת התפוצה. הטופס הוא הטופס של כרטיס cloud-news ב-cloud.html. כאן רק ההצגה: השליחה הולכת
+    // למסגרת נסתרת (השיטה של cloud-wait.html) והודעת ההצלחה מוצגת בעמוד. בלי JS - עמוד האישור של מיילצ'ימפ בלשונית חדשה, כמו ב-cloud.html.
+    document.addEventListener('submit', function(e){
+        var f = e.target;
+        if (!f || !f.classList || !f.classList.contains('art-news__form')) return;
+        var card = f.closest('.art-news');
+        if (!card || card.getAttribute('data-inpage') !== '1') return;
+        var wait = card.getAttribute('data-wait') === '1';
+        var trap = f.querySelector('input[type="text"][tabindex="-1"]');
+        if (trap && trap.value) { e.preventDefault(); }
+        else {
+            var sink = document.getElementById('sol-mc-sink');
+            if (!sink) {
+                sink = document.createElement('iframe'); sink.id = 'sol-mc-sink'; sink.name = 'sol_mc_sink'; sink.title = '';
+                sink.setAttribute('aria-hidden', 'true'); sink.style.display = 'none'; document.body.appendChild(sink);
+            }
+            f.target = 'sol_mc_sink';
+            send(wait ? 'artist_waitlist_signup' : 'newsletter_signup', { artist: ARTIST, placement: wait ? 'artist_waitlist' : 'artist_alt_block', event_slug: '' });
+        }
+        var btn = f.querySelector('button[type="submit"]');
+        setTimeout(function(){ if (btn) btn.disabled = true; }, 0);
+        setTimeout(function(){
+            f.hidden = true;
+            var c = card.querySelector('.art-news__consent'); if (c) c.hidden = true;
+            if (wait) {   // מי שהצטרף להמתנה כבר ברשימת התפוצה - ההרשמה השנייה והמשפט שמעל הטופס יורדים
+                var ask = card.querySelector('.art-news__ask'); if (ask) ask.hidden = true;
+                var other = document.querySelector('.upcoming .alt .art-news:not(.art-news--wait)'); if (other) other.hidden = true;
+            }
+            var done = card.querySelector('.art-news__done');
+            if (done) { done.hidden = false; var h = done.querySelector('h3'); if (h) { try { h.focus({ preventScroll: true }); } catch (_) {} } }
+        }, 900);
+    }, true);
     // נגן יוטיוב בלחיצה בלבד (כמו בעמוד השיתוף)
     document.querySelectorAll('.clip-facade').forEach(function(cf){
         var cgo=function(){ if(cf.dataset.loaded) return; cf.dataset.loaded=1;
