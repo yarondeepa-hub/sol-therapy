@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-16 10:26",
- "source_asof": "2026-12-16 10:25",
+ "generated": "2026-12-17 10:17",
+ "source_asof": "2026-12-16 21:04",
  "events": {
   "amichai-matias": {
    "event_status": "past",
@@ -1343,8 +1343,8 @@
    "sib_time": "18:30"
   },
   "freedom-fighters-dec": {
-   "event_status": "scheduled",
-   "sale_status": "sold",
+   "event_status": "past",
+   "sale_status": "ended",
    "visibility": "listed",
    "unlisted_reason": "",
    "name": "פרידום פייטרס",
@@ -1352,21 +1352,15 @@
    "dow": "רביעי",
    "time": "20:30",
    "iso": "2026-12-16 20:30",
-   "state": "sold",
+   "state": "past",
    "left": 0,
    "eventer": "69p4f",
    "round_slug": "freedom-fighters-dec-early",
-   "round_state": "sold",
+   "round_state": "past",
    "round_time": "18:30",
-   "evening_sold": true,
+   "evening_sold": false,
    "sib_slug": "freedom-fighters-dec-early",
-   "sib_time": "18:30",
-   "wait": true,
-   "alts": [
-    "ben-aylon-dec",
-    "eran-tzur-dec-early"
-   ],
-   "name_en": "Freedom Fighters"
+   "sib_time": "18:30"
   },
   "noam-rotem-dec": {
    "event_status": "scheduled",
@@ -1469,7 +1463,7 @@
    "time": "20:30",
    "iso": "2026-12-30 20:30",
    "state": "open",
-   "left": 9,
+   "left": 6,
    "eventer": "d9p4f",
    "round_slug": "nitai-hershkovits-dec-early",
    "round_state": "open",
@@ -1586,8 +1580,8 @@
    "sib_time": "20:30"
   },
   "freedom-fighters-dec-early": {
-   "event_status": "scheduled",
-   "sale_status": "sold",
+   "event_status": "past",
+   "sale_status": "ended",
    "visibility": "listed",
    "unlisted_reason": "",
    "name": "פרידום פייטרס סבב מוקדם",
@@ -1595,15 +1589,13 @@
    "dow": "רביעי",
    "time": "18:30",
    "iso": "2026-12-16 18:30",
-   "state": "sold",
+   "state": "past",
    "left": 0,
    "eventer": "pvs4f",
    "main_slug": "freedom-fighters-dec",
-   "evening_sold": true,
+   "evening_sold": false,
    "sib_slug": "freedom-fighters-dec",
-   "sib_time": "20:30",
-   "wait": true,
-   "name_en": "Freedom Fighters"
+   "sib_time": "20:30"
   },
   "maya-belsitzman-dec-early": {
    "event_status": "past",
@@ -1769,7 +1761,7 @@
    "time": "18:30",
    "iso": "2026-12-29 18:30",
    "state": "open",
-   "left": 30,
+   "left": 21,
    "eventer": "z4r4f",
    "main_slug": "eran-tzur-dec",
    "evening_sold": false,
@@ -1789,7 +1781,7 @@
    "time": "17:00",
    "iso": "2026-12-19 17:00",
    "state": "open",
-   "left": 249,
+   "left": 236,
    "eventer": "gwr4f",
    "evening_sold": false,
    "evening_open_slug": "rak-house-dec-19",
@@ -1806,13 +1798,14 @@
    "time": "18:30",
    "iso": "2026-12-30 18:30",
    "state": "open",
-   "left": 127,
+   "left": 124,
    "eventer": "4m74f",
    "main_slug": "nitai-hershkovits-dec",
    "evening_sold": false,
    "evening_open_slug": "nitai-hershkovits-dec-early",
    "sib_slug": "nitai-hershkovits-dec",
-   "sib_time": "20:30"
+   "sib_time": "20:30",
+   "name_en": "Nitai Hershkovits"
   }
  }
 }
