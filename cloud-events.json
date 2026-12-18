@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-17 22:37",
- "source_asof": "2026-12-17 17:07",
+ "generated": "2026-12-18 09:40",
+ "source_asof": "2026-12-18 09:32",
  "events": {
   "amichai-matias": {
    "event_status": "past",
@@ -1201,7 +1201,7 @@
    "time": "19:30",
    "iso": "2026-12-28 19:30",
    "state": "open",
-   "left": 19,
+   "left": 14,
    "eventer": "mlm4f",
    "evening_sold": false,
    "evening_open_slug": "brain-sister-dec-28",
@@ -1363,8 +1363,8 @@
    "sib_time": "18:30"
   },
   "noam-rotem-dec": {
-   "event_status": "scheduled",
-   "sale_status": "open",
+   "event_status": "past",
+   "sale_status": "ended",
    "visibility": "unlisted",
    "unlisted_reason": "הוסר מהאתר 17.11 (ירון)",
    "name": "נועם רותם",
@@ -1372,11 +1372,10 @@
    "dow": "חמישי",
    "time": "20:30",
    "iso": "2026-12-17 20:30",
-   "state": "open",
+   "state": "past",
    "left": 125,
    "eventer": "h9p4f",
-   "evening_sold": false,
-   "evening_open_slug": "noam-rotem-dec"
+   "evening_sold": false
   },
   "avishai-cohen-dec": {
    "event_status": "scheduled",
@@ -1688,8 +1687,8 @@
    "sib_time": "20:30"
   },
   "amdursky-dec": {
-   "event_status": "scheduled",
-   "sale_status": "sold",
+   "event_status": "past",
+   "sale_status": "ended",
    "visibility": "listed",
    "unlisted_reason": "",
    "name": "אסף אמדורסקי",
@@ -1697,21 +1696,15 @@
    "dow": "חמישי",
    "time": "20:30",
    "iso": "2026-12-17 20:30",
-   "state": "sold",
+   "state": "past",
    "left": 0,
    "eventer": "8gt4f",
    "round_slug": "amdursky-dec-early",
-   "round_state": "sold",
+   "round_state": "past",
    "round_time": "18:30",
-   "evening_sold": true,
+   "evening_sold": false,
    "sib_slug": "amdursky-dec-early",
-   "sib_time": "18:30",
-   "wait": true,
-   "alts": [
-    "ben-aylon-dec",
-    "eran-tzur-dec-early"
-   ],
-   "name_en": "Assaf Amdursky"
+   "sib_time": "18:30"
   },
   "ben-aylon-dec": {
    "event_status": "scheduled",
@@ -1724,15 +1717,15 @@
    "time": "10:00",
    "iso": "2026-12-25 10:00",
    "state": "open",
-   "left": 77,
+   "left": 75,
    "eventer": "jjt4f",
    "evening_sold": false,
    "evening_open_slug": "ben-aylon-dec",
    "name_en": "Ben Aylon"
   },
   "amdursky-dec-early": {
-   "event_status": "scheduled",
-   "sale_status": "sold",
+   "event_status": "past",
+   "sale_status": "ended",
    "visibility": "listed",
    "unlisted_reason": "",
    "name": "אסף אמדורסקי סבב מוקדם",
@@ -1740,15 +1733,13 @@
    "dow": "חמישי",
    "time": "18:30",
    "iso": "2026-12-17 18:30",
-   "state": "sold",
+   "state": "past",
    "left": 0,
    "eventer": "1zt4f",
    "main_slug": "amdursky-dec",
-   "evening_sold": true,
+   "evening_sold": false,
    "sib_slug": "amdursky-dec",
-   "sib_time": "20:30",
-   "wait": true,
-   "name_en": "Assaf Amdursky"
+   "sib_time": "20:30"
   },
   "eran-tzur-dec-early": {
    "event_status": "scheduled",
@@ -1761,7 +1752,7 @@
    "time": "18:30",
    "iso": "2026-12-29 18:30",
    "state": "open",
-   "left": 15,
+   "left": 9,
    "eventer": "z4r4f",
    "main_slug": "eran-tzur-dec",
    "evening_sold": false,
@@ -1781,7 +1772,7 @@
    "time": "17:00",
    "iso": "2026-12-19 17:00",
    "state": "open",
-   "left": 228,
+   "left": 208,
    "eventer": "gwr4f",
    "evening_sold": false,
    "evening_open_slug": "rak-house-dec-19",
@@ -1798,7 +1789,7 @@
    "time": "18:30",
    "iso": "2026-12-30 18:30",
    "state": "open",
-   "left": 120,
+   "left": 119,
    "eventer": "4m74f",
    "main_slug": "nitai-hershkovits-dec",
    "evening_sold": false,
