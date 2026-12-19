@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-19 09:00",
- "source_asof": "2026-12-19 08:59",
+ "generated": "2026-12-19 18:37",
+ "source_asof": "2026-12-19 09:23",
  "events": {
   "amichai-matias": {
    "event_status": "past",
@@ -1201,7 +1201,7 @@
    "time": "19:30",
    "iso": "2026-12-28 19:30",
    "state": "open",
-   "left": 9,
+   "left": 7,
    "eventer": "mlm4f",
    "evening_sold": false,
    "evening_open_slug": "brain-sister-dec-28",
@@ -1762,7 +1762,7 @@
   },
   "rak-house-dec-19": {
    "event_status": "scheduled",
-   "sale_status": "open",
+   "sale_status": "sold",
    "visibility": "listed",
    "unlisted_reason": "",
    "name": "רק האוס - מסיבת לופט",
@@ -1770,11 +1770,10 @@
    "dow": "שבת",
    "time": "17:00",
    "iso": "2026-12-19 17:00",
-   "state": "open",
-   "left": 179,
+   "state": "sold",
+   "left": 0,
    "eventer": "gwr4f",
-   "evening_sold": false,
-   "evening_open_slug": "rak-house-dec-19",
+   "evening_sold": true,
    "name_en": "Rak House - Loft Party"
   },
   "nitai-hershkovits-dec-early": {
@@ -1788,7 +1787,7 @@
    "time": "18:30",
    "iso": "2026-12-30 18:30",
    "state": "open",
-   "left": 112,
+   "left": 110,
    "eventer": "4m74f",
    "main_slug": "nitai-hershkovits-dec",
    "evening_sold": false,
