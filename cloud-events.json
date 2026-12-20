@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20 09:18",
+ "generated": "2026-12-20 09:31",
  "source_asof": "2026-12-19 09:23",
  "events": {
   "amichai-matias": {
@@ -1431,7 +1431,7 @@
   },
   "eran-tzur-dec": {
    "event_status": "scheduled",
-   "sale_status": "open",
+   "sale_status": "sold",
    "visibility": "listed",
    "unlisted_reason": "",
    "name": "ערן צור",
@@ -1439,14 +1439,14 @@
    "dow": "שלישי",
    "time": "20:30",
    "iso": "2026-12-29 20:30",
-   "state": "open",
-   "left": 3,
+   "state": "sold",
+   "left": 0,
    "eventer": "x9p4f",
    "round_slug": "eran-tzur-dec-early",
    "round_state": "open",
    "round_time": "18:30",
    "evening_sold": false,
-   "evening_open_slug": "eran-tzur-dec",
+   "evening_open_slug": "eran-tzur-dec-early",
    "sib_slug": "eran-tzur-dec-early",
    "sib_time": "18:30",
    "name_en": "Eran Tzur"
