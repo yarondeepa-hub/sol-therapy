@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-20 16:11",
- "source_asof": "2026-12-20 16:11",
+ "generated": "2026-12-20 18:13",
+ "source_asof": "2026-12-20 18:13",
  "events": {
   "amichai-matias": {
    "event_status": "past",
@@ -1201,7 +1201,7 @@
    "time": "19:30",
    "iso": "2026-12-28 19:30",
    "state": "open",
-   "left": 7,
+   "left": 4,
    "eventer": "mlm4f",
    "evening_sold": false,
    "evening_open_slug": "brain-sister-dec-28",
@@ -1379,7 +1379,7 @@
   },
   "avishai-cohen-dec": {
    "event_status": "scheduled",
-   "sale_status": "open",
+   "sale_status": "sold",
    "visibility": "listed",
    "unlisted_reason": "",
    "name": "אבישי כהן",
@@ -1387,16 +1387,20 @@
    "dow": "שלישי",
    "time": "20:30",
    "iso": "2026-12-22 20:30",
-   "state": "open",
-   "left": 4,
+   "state": "sold",
+   "left": 0,
    "eventer": "19p4f",
    "round_slug": "avishai-cohen-dec-early",
-   "round_state": "open",
+   "round_state": "sold",
    "round_time": "18:30",
-   "evening_sold": false,
-   "evening_open_slug": "avishai-cohen-dec",
+   "evening_sold": true,
    "sib_slug": "avishai-cohen-dec-early",
    "sib_time": "18:30",
+   "wait": true,
+   "alts": [
+    "ben-aylon-dec",
+    "eran-tzur-dec"
+   ],
    "name_en": "Avishai Cohen"
   },
   "eitan-reiter-dec": {
@@ -1420,8 +1424,8 @@
    "sib_time": "18:30",
    "wait": true,
    "alts": [
-    "avishai-cohen-dec-early",
-    "ben-aylon-dec"
+    "ben-aylon-dec",
+    "eran-tzur-dec"
    ],
    "name_en": "Eitan Reiter"
   },
@@ -1645,7 +1649,7 @@
   },
   "avishai-cohen-dec-early": {
    "event_status": "scheduled",
-   "sale_status": "open",
+   "sale_status": "sold",
    "visibility": "listed",
    "unlisted_reason": "",
    "name": "אבישי כהן סבב מוקדם",
@@ -1653,14 +1657,14 @@
    "dow": "שלישי",
    "time": "18:30",
    "iso": "2026-12-22 18:30",
-   "state": "open",
-   "left": 1,
+   "state": "sold",
+   "left": 0,
    "eventer": "krt4f",
    "main_slug": "avishai-cohen-dec",
-   "evening_sold": false,
-   "evening_open_slug": "avishai-cohen-dec-early",
+   "evening_sold": true,
    "sib_slug": "avishai-cohen-dec",
    "sib_time": "20:30",
+   "wait": true,
    "name_en": "Avishai Cohen"
   },
   "fine-dec-early": {
@@ -1782,7 +1786,7 @@
    "time": "18:30",
    "iso": "2026-12-30 18:30",
    "state": "open",
-   "left": 93,
+   "left": 92,
    "eventer": "4m74f",
    "main_slug": "nitai-hershkovits-dec",
    "evening_sold": false,
