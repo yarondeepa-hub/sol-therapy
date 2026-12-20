@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19 18:37",
+ "generated": "2026-12-20 09:18",
  "source_asof": "2026-12-19 09:23",
  "events": {
   "amichai-matias": {
@@ -1761,8 +1761,8 @@
    "name_en": "Eran Tzur"
   },
   "rak-house-dec-19": {
-   "event_status": "scheduled",
-   "sale_status": "sold",
+   "event_status": "past",
+   "sale_status": "ended",
    "visibility": "listed",
    "unlisted_reason": "",
    "name": "רק האוס - מסיבת לופט",
@@ -1770,11 +1770,10 @@
    "dow": "שבת",
    "time": "17:00",
    "iso": "2026-12-19 17:00",
-   "state": "sold",
+   "state": "past",
    "left": 0,
    "eventer": "gwr4f",
-   "evening_sold": true,
-   "name_en": "Rak House - Loft Party"
+   "evening_sold": false
   },
   "nitai-hershkovits-dec-early": {
    "event_status": "scheduled",
