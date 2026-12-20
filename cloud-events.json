@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-20 14:26",
- "source_asof": "2026-12-20 14:24",
+ "generated": "2026-12-20 16:11",
+ "source_asof": "2026-12-20 16:11",
  "events": {
   "amichai-matias": {
    "event_status": "past",
@@ -1204,7 +1204,8 @@
    "left": 7,
    "eventer": "mlm4f",
    "evening_sold": false,
-   "evening_open_slug": "brain-sister-dec-28"
+   "evening_open_slug": "brain-sister-dec-28",
+   "name_en": "The Hitchhiker's Guide to Classical Music 6.0"
   },
   "astral-dec": {
    "event_status": "past",
@@ -1395,11 +1396,12 @@
    "evening_sold": false,
    "evening_open_slug": "avishai-cohen-dec",
    "sib_slug": "avishai-cohen-dec-early",
-   "sib_time": "18:30"
+   "sib_time": "18:30",
+   "name_en": "Avishai Cohen"
   },
   "eitan-reiter-dec": {
    "event_status": "scheduled",
-   "sale_status": "open",
+   "sale_status": "sold",
    "visibility": "listed",
    "unlisted_reason": "",
    "name": "איתן רייטר",
@@ -1407,16 +1409,21 @@
    "dow": "רביעי",
    "time": "20:30",
    "iso": "2026-12-23 20:30",
-   "state": "open",
-   "left": 1,
+   "state": "sold",
+   "left": 0,
    "eventer": "w9p4f",
    "round_slug": "eitan-reiter-dec-early",
-   "round_state": "open",
+   "round_state": "sold",
    "round_time": "18:30",
-   "evening_sold": false,
-   "evening_open_slug": "eitan-reiter-dec",
+   "evening_sold": true,
    "sib_slug": "eitan-reiter-dec-early",
-   "sib_time": "18:30"
+   "sib_time": "18:30",
+   "wait": true,
+   "alts": [
+    "avishai-cohen-dec-early",
+    "ben-aylon-dec"
+   ],
+   "name_en": "Eitan Reiter"
   },
   "eran-tzur-dec": {
    "event_status": "scheduled",
@@ -1437,7 +1444,8 @@
    "evening_sold": false,
    "evening_open_slug": "eran-tzur-dec",
    "sib_slug": "eran-tzur-dec-early",
-   "sib_time": "18:30"
+   "sib_time": "18:30",
+   "name_en": "Eran Tzur"
   },
   "nitai-hershkovits-dec": {
    "event_status": "scheduled",
@@ -1458,7 +1466,8 @@
    "evening_sold": false,
    "evening_open_slug": "nitai-hershkovits-dec",
    "sib_slug": "nitai-hershkovits-dec-early",
-   "sib_time": "18:30"
+   "sib_time": "18:30",
+   "name_en": "Nitai Hershkovits"
   },
   "cloud-finale-dec": {
    "event_status": "scheduled",
@@ -1514,7 +1523,7 @@
   },
   "eitan-reiter-dec-early": {
    "event_status": "scheduled",
-   "sale_status": "open",
+   "sale_status": "sold",
    "visibility": "listed",
    "unlisted_reason": "",
    "name": "איתן רייטר סבב מוקדם",
@@ -1522,14 +1531,15 @@
    "dow": "רביעי",
    "time": "18:30",
    "iso": "2026-12-23 18:30",
-   "state": "open",
-   "left": 2,
+   "state": "sold",
+   "left": 0,
    "eventer": "a7q4f",
    "main_slug": "eitan-reiter-dec",
-   "evening_sold": false,
-   "evening_open_slug": "eitan-reiter-dec-early",
+   "evening_sold": true,
    "sib_slug": "eitan-reiter-dec",
-   "sib_time": "20:30"
+   "sib_time": "20:30",
+   "wait": true,
+   "name_en": "Eitan Reiter"
   },
   "rak-house-dec": {
    "event_status": "past",
@@ -1644,13 +1654,14 @@
    "time": "18:30",
    "iso": "2026-12-22 18:30",
    "state": "open",
-   "left": 2,
+   "left": 1,
    "eventer": "krt4f",
    "main_slug": "avishai-cohen-dec",
    "evening_sold": false,
    "evening_open_slug": "avishai-cohen-dec-early",
    "sib_slug": "avishai-cohen-dec",
-   "sib_time": "20:30"
+   "sib_time": "20:30",
+   "name_en": "Avishai Cohen"
   },
   "fine-dec-early": {
    "event_status": "past",
@@ -1704,7 +1715,8 @@
    "left": 68,
    "eventer": "jjt4f",
    "evening_sold": false,
-   "evening_open_slug": "ben-aylon-dec"
+   "evening_open_slug": "ben-aylon-dec",
+   "name_en": "Ben Aylon"
   },
   "amdursky-dec-early": {
    "event_status": "past",
@@ -1741,7 +1753,8 @@
    "evening_sold": false,
    "evening_open_slug": "eran-tzur-dec",
    "sib_slug": "eran-tzur-dec",
-   "sib_time": "20:30"
+   "sib_time": "20:30",
+   "name_en": "Eran Tzur"
   },
   "rak-house-dec-19": {
    "event_status": "past",
@@ -1769,13 +1782,14 @@
    "time": "18:30",
    "iso": "2026-12-30 18:30",
    "state": "open",
-   "left": 97,
+   "left": 93,
    "eventer": "4m74f",
    "main_slug": "nitai-hershkovits-dec",
    "evening_sold": false,
    "evening_open_slug": "nitai-hershkovits-dec-early",
    "sib_slug": "nitai-hershkovits-dec",
-   "sib_time": "20:30"
+   "sib_time": "20:30",
+   "name_en": "Nitai Hershkovits"
   }
  }
 }
