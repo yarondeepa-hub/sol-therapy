@@ -3729,7 +3729,7 @@
         const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const nav = document.querySelector('.nav');
 
-        if (!prefersReducedMotion) {
+        if (!prefersReducedMotion && typeof gsap !== 'undefined') {
             var titleEl = document.getElementById('brandTitle');
             var logoImg = titleEl.querySelector('.entry__logo');
             var glowEl = titleEl; // ::before pseudo on titleEl
@@ -3945,7 +3945,7 @@
         // ========================================
         // DESKTOP PARALLAX (optional, GSAP)
         // ========================================
-        if (!prefersReducedMotion && window.innerWidth >= 1024) {
+        if (!prefersReducedMotion && window.innerWidth >= 1024 && typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
             gsap.registerPlugin(ScrollTrigger);
 
             document.querySelectorAll('.event__photo img, .event__photo video').forEach(function(img) {
@@ -3990,7 +3990,7 @@
         // ADVANCED ANIMATION ENGINE
         // GSAP 3.13 + SplitText + ScrollTrigger
         // ========================================
-        if (!prefersReducedMotion && typeof SplitText !== 'undefined') {
+        if (!prefersReducedMotion && typeof gsap !== 'undefined' && typeof SplitText !== 'undefined') {
           document.fonts.ready.then(function() {
             gsap.registerPlugin(ScrollTrigger, SplitText, CustomEase);
 
