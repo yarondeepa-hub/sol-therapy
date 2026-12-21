@@ -482,6 +482,11 @@ body[data-state="done"] .sp-cta.--alt{display:none}
     try{
       if(!e.target||!e.target.closest) return;
       var a=e.target.closest('a.sp-cta[href], .sp-sticky a[href]'); if(!a||!a.href) return;
+      if(a.origin===location.origin && /^\/cloud-wait(?:-en)?(?:\.html)?\/?$/.test(a.pathname)){
+        if(typeof window.gtag==='function') gtag('event','waitlist_click',{event_slug:SLUG,placement:a.closest('.sp-sticky')?'share_sticky':'share_cta'});
+        return;
+      }
+      if(!/^(?:www\.)?eventer\.co\.il$/i.test(a.hostname)) return;
       if(typeof window.fbq==='function'){ try{ fbq('trackCustom','TicketClick',{content_name:SLUG}); }catch(_){} }
       if(typeof window.gtag==='function'){ try{ gtag('event','ticket_click_artist',{artist_name:SLUG,link:a.href}); }catch(_){} }
     }catch(_){}

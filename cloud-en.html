@@ -1894,7 +1894,18 @@
   function track(name,params){ if(typeof window.gtag==='function'){ try{ window.gtag('event',name,params); }catch(e){} } }
   document.addEventListener('click',function(e){
     if(!e.target||!e.target.closest) return;
-    var a=e.target.closest('.lp-card__btn, .lp-detail__btn'); if(!a) return;
+    var a=e.target.closest('a.lp-card__btn[href], a.lp-detail__btn[href]'); if(!a) return;
+    if(a.origin===location.origin && /^\/cloud-wait(?:-en)?(?:\.html)?\/?$/.test(a.pathname)){
+      var waitCard=a.closest('[data-slug]');
+      var waitParams={event_slug:waitCard?waitCard.getAttribute('data-slug'):'',placement:'lineup'};
+      try{
+        var meta=window.solCardMeta && window.solCardMeta(a);
+        if(meta){ waitParams.list=meta.list; waitParams.position=meta.position; }
+      }catch(_w){}
+      track('waitlist_click',waitParams);
+      return;
+    }
+    if(!/^(?:www\.)?eventer\.co\.il$/i.test(a.hostname)) return;
     var wrap=a.closest('.lp-card')||a.closest('.lp-detail__inner');
     var nameEl=wrap&&wrap.querySelector('.lp-card__name, .lp-detail__name');
     var whenEl=wrap&&wrap.querySelector('.lp-card__when, .lp-detail__when');
@@ -1910,9 +1921,27 @@
       stickyBtn=document.getElementById('cloudStickyBtn'),
       tickets=document.getElementById('tickets');
   if(sticky&&stickyBtn&&tickets){
+    // 21.12.2026: jump to the first card that still has tickets (live Eventer button, not sold out / waitlist / ended).
+    // No open card -> top of the list, as before. Label, look and the sticky_tickets_click event are unchanged.
+    function firstOpenCard(){
+      try{
+        var cards=tickets.querySelectorAll('.lp-card');
+        for(var i=0;i<cards.length;i++){
+          var c=cards[i], b=c.querySelector('a.lp-card__btn[href]');
+          if(!b||c.classList.contains('is-past')||c.querySelector('.lp-soldout')) continue;
+          if(/lp-card__btn--(?:wait|sold|ended)/.test(b.className)) continue;
+          if(!/^(?:www\.)?eventer\.co\.il$/i.test(b.hostname)) continue;
+          if(!c.getClientRects().length) continue;
+          return c;
+        }
+      }catch(_f){}
+      return null;
+    }
     stickyBtn.addEventListener('click',function(){
       track('sticky_tickets_click',{});
-      tickets.scrollIntoView({behavior:'smooth',block:'start'});
+      var openCard=firstOpenCard();
+      if(openCard){ openCard.style.scrollMarginTop='16px'; openCard.scrollIntoView({behavior:'smooth',block:'start'}); }
+      else{ tickets.scrollIntoView({behavior:'smooth',block:'start'}); }
     });
     var ticketsVisible=false;
     if('IntersectionObserver' in window){

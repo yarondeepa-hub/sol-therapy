@@ -285,9 +285,6 @@
     }
     </script>
 
-    <!-- Preload entry photo -->
-    <link rel="preload" as="image" href="assets/events/dark-performance.webp" type="image/webp">
-
     <!-- CDN preconnect -->
     <link rel="preconnect" href="https://cdnjs.cloudflare.com">
 
@@ -3990,7 +3987,8 @@
         // ADVANCED ANIMATION ENGINE
         // GSAP 3.13 + SplitText + ScrollTrigger
         // ========================================
-        if (!prefersReducedMotion && typeof gsap !== 'undefined' && typeof SplitText !== 'undefined') {
+        if (!prefersReducedMotion && typeof gsap !== 'undefined' && typeof SplitText !== 'undefined' &&
+            typeof ScrollTrigger !== 'undefined' && typeof CustomEase !== 'undefined') {
           document.fonts.ready.then(function() {
             gsap.registerPlugin(ScrollTrigger, SplitText, CustomEase);
 
