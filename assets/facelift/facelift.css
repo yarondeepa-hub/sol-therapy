@@ -1,0 +1,1266 @@
+/* ===== tokens ===== */
+/* Art-direction tokens - copied verbatim from art-direction-spec.md section 2. Always loaded; defines --ad-* variables only. */
+:root{
+  --ad-t-display: clamp(2.625rem, 1.557rem + 4.381vw, 5.5rem);    /* 42 → 88 */
+  --ad-t-h2:      clamp(1.875rem, 1.271rem + 2.476vw, 3.5rem);    /* 30 → 56 */
+  --ad-t-h3:      clamp(1.5rem,   1.221rem + 1.143vw, 2.25rem);   /* 24 → 36 */
+  --ad-t-title:   clamp(1.25rem,  1.064rem + 0.762vw, 1.75rem);   /* 20 → 28 */
+  --ad-t-lead:    clamp(1.125rem, 1.079rem + 0.19vw,  1.25rem);   /* 18 → 20 */
+  --ad-t-body:    clamp(1rem,     0.977rem + 0.095vw, 1.0625rem); /* 16 → 17 */
+  --ad-t-small:   clamp(0.875rem, 0.852rem + 0.095vw, 0.9375rem); /* 14 → 15 */
+  --ad-t-label:   clamp(0.6875rem,0.664rem + 0.095vw, 0.75rem);   /* 11 → 12 */
+}
+
+:root{
+  --ad-u: 8px;                                               /* יחידת בסיס */
+  --ad-sec-y:    clamp(5rem, 3.514rem + 6.095vw, 9rem);      /* ריפוד אנכי של בלוק: 80 → 144 */
+  --ad-head-gap: clamp(2rem, 1.629rem + 1.524vw, 3rem);      /* מכותרת לתוכן: 32 → 48 */
+  --ad-grid-max: 1200px;
+  --ad-col-gap:  24px;                                       /* בנייד 12px */
+  --ad-page-x:   max(var(--gutter), calc((100vw - var(--ad-grid-max)) / 2));
+}
+
+:root{
+  --ad-r-sheet: clamp(8px, 2vw, 24px);  /* גיליון נייר: רק שתי הפינות העליונות. זה הערך שכבר קיים בגיליון המניפסט */
+  --ad-r-ui: 2px;                       /* כפתור, שדה, פוסטר, כריכת סרטון */
+  --ad-r-photo: 0;                      /* צילום ודיוקן: חיתוך חד */
+}
+
+:root{
+  --ad-ink:        #151D1D;  /* הכהה: ירוק-אינדיגו עמוק, באותה בהירות של #1a1a1a */
+  --ad-ink-deep:   #0F1515;  /* במקום #0d0d0d */
+  --ad-washi:      #F2EAD3;
+  --ad-washi-warm: #EDE5CE;  /* רק לרצועת השותפים */
+
+  --ad-on-ink:     #F2EAD3;                 /* טקסט ראשי על כהה, ניגוד 14.3 */
+  --ad-on-ink-2:   rgba(242,234,211,.62);   /* טקסט משני על כהה, יוצא #9E9C8E, ניגוד 6.2 */
+  --ad-on-washi:   #3B514B;                 /* טקסט ראשי על נייר, ניגוד 7.1 */
+  --ad-on-washi-2: rgba(59,81,75,.85);      /* טקסט משני על נייר, יוצא #56685F, ניגוד 4.9 */
+
+  --ad-structure:  #588475;  /* טבעת מיקוד וסימנים קטנים. לא לטקסט קטן על נייר (ניגוד 3.5) */
+  --ad-accent:     #BE5069;  /* beni. הדגשה יחידה: קו העמוד הנוכחי בתפריט, קו המיקוד בשדה */
+}
+
+:root{
+  --ad-line-ink:          rgba(242,234,211,.14);
+  --ad-line-ink-strong:   rgba(242,234,211,.45);
+  --ad-line-washi:        rgba(59,81,75,.22);
+  --ad-line-washi-strong: rgba(59,81,75,.5);
+}
+
+/* ===== ad-type ===== */
+/* Layer 1 - ad-type - one type scale and one block marker (art-direction-spec.md, layer 1).
+   Changes size, weight, colour and the block marker only. Alignment and grid belong to the block layers.
+   Scale rules use :where() so they sit at (0,1,1): above the live page rules (0,1,0), below any block-layer rule (0,2,1).
+   Home page only: every rule is under #main-content, which only the home page has. The sound-healing page reuses some of
+   these components (FAQ, cards) and is not part of this layer. */
+
+/* ---- h2: block title that is a name ---- */
+html.ad-type :where(#main-content) :where(.blog-feed__title, .archive-showcase__title, .mosaic__title, .faq-section__title, .events-listing__title){
+  font-family: var(--font-display);
+  font-size: var(--ad-t-h2);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
+/* ---- h3: block title that is a sentence ---- */
+html.ad-type :where(#main-content) :where(.newsletter-cta__title){
+  font-family: var(--font-display);
+  font-size: var(--ad-t-h3);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
+/* ---- title: card title ---- */
+html.ad-type :where(#main-content) :where(.blog-card__title){
+  font-size: var(--ad-t-title);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
+/* ---- lead ---- */
+html.ad-type :where(#main-content) :where(.archive-showcase__subtitle){
+  font-size: var(--ad-t-lead);
+  font-weight: 300;
+  line-height: 1.55;
+  color: var(--ad-on-ink-2);
+  max-width: 32ch;
+  text-wrap: pretty;
+}
+html.ad-type :where(#main-content) :where(.faq-item__q){
+  font-size: var(--ad-t-lead);
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+/* ---- body ---- */
+html.ad-type :where(#main-content) :where(.blog-card__teaser, .newsletter-cta__desc){
+  font-size: var(--ad-t-body);
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--ad-on-washi-2);
+  opacity: 1;
+  text-wrap: pretty;
+}
+html.ad-type :where(#main-content) :where(.faq-item__a){
+  font-size: var(--ad-t-body);
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--ad-on-ink-2);
+  max-width: 56ch;
+  text-wrap: pretty;
+}
+
+/* ---- small ---- */
+html.ad-type :where(#main-content) :where(.archive-showcase__name){
+  font-size: var(--ad-t-small);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  color: var(--ad-on-ink);
+  opacity: 1;
+}
+
+/* ---- label ---- */
+html.ad-type :where(#main-content) :where(.blog-card__category){            /* Hebrew: Heebo, never Inter */
+  font-family: var(--font-body);
+  font-size: var(--ad-t-label);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.06em;
+  color: var(--ad-on-washi-2);
+  opacity: 1;
+}
+html.ad-type :where(#main-content) :where(.partners__label){                /* Latin: Inter caps */
+  font-family: var(--font-english);
+  font-size: var(--ad-t-label);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ad-on-washi-2);
+  opacity: 1;
+}
+html.ad-type :where(#main-content) :where(.closing__copyright){
+  font-size: var(--ad-t-label);
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--ad-on-ink-2);
+  opacity: 1;
+}
+/* Footer links are set in Inter by an inline style; "לארגונים" then falls to the device font. Hebrew goes to Heebo.
+   Only while the footer layer is off - ad-chrome rebuilds the footer. */
+html.ad-type:not(.ad-chrome) #main-content .closing__bottom > a[style]{
+  font-family: 'Inter', 'Heebo', sans-serif !important;
+}
+
+/* ---- the two doubled kickers ("FAQ", "עדכונים") repeat the title under them ---- */
+html.ad-type :where(#main-content) .faq-section__kicker,
+html.ad-type :where(#main-content) .newsletter-cta__kicker{ display: none; }
+
+/* ---- block marker: a hairline across the grid, the title hangs 32px under it ----
+   Drawn on the title itself and centred on it. Every one of these titles is centred on the page while its block layer is off. */
+html.ad-type :where(#main-content) :where(.blog-feed__title, .archive-showcase__title, .mosaic__title, .faq-section__title, .newsletter-cta__title){
+  position: relative;
+  padding-top: 32px;
+}
+html.ad-type :where(#main-content) :where(.blog-feed__title, .archive-showcase__title, .mosaic__title, .faq-section__title, .newsletter-cta__title)::before{
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(var(--ad-grid-max), 100vw - 2 * var(--gutter));
+  height: 1px;
+  transform: translateX(-50%);
+  background: var(--ad-line-ink);
+  pointer-events: none;
+}
+html.ad-type :where(#main-content) :where(.blog-feed__title, .newsletter-cta__title)::before{
+  background: var(--ad-line-washi);
+}
+
+/* ===== ad-ink ===== */
+/* Layer 4 - ad-ink - the dark tone, secondary text, one accent (art-direction-spec.md, layer 4).
+   The tone is a variable swap; the rest replaces every hard-coded 26,26,26 / #0d0d0d / #000 / #fff. */
+
+html.ad-ink{
+  --color-dark: var(--ad-ink);            /* #151D1D instead of #1a1a1a */
+  --color-dark-deep: var(--ad-ink-deep);  /* #0F1515 instead of #0d0d0d */
+  --color-muted: var(--ad-on-ink-2);      /* the cold grey #949495 leaves */
+}
+
+/* The opening screen is frozen: it keeps its own two darks behind the video. */
+html.ad-ink .entry{
+  --color-dark: #1a1a1a;
+  --color-dark-deep: #0d0d0d;
+}
+
+/* ---- hard-coded 26,26,26 ---- */
+/* sheet-head shadow. The manifesto sheet is frozen and keeps its own. */
+html.ad-ink .dissolve-from-dark:not(.manifesto-thread)::before{
+  background: linear-gradient(to bottom, rgba(21, 29, 29, 0.35) 0%, rgba(21, 29, 29, 0.12) 45%, transparent 100%);
+}
+html.ad-ink .partners.dissolve-from-dark::before{
+  background: linear-gradient(to bottom, rgba(21, 29, 29, 0.3) 0%, rgba(21, 29, 29, 0.1) 50%, transparent 100%);
+}
+/* gallery bottom fade. ad-gallery removes it. */
+html.ad-ink:not(.ad-gallery) .mosaic::after{
+  background: linear-gradient(to top, var(--color-dark) 0%, rgba(21, 29, 29, 0.85) 30%, rgba(21, 29, 29, 0.4) 60%, transparent 100%);
+}
+
+/* ---- hard-coded #0d0d0d ---- */
+/* ad-edges and ad-gallery remove this fade altogether. */
+html.ad-ink:not(.ad-gallery):not(.ad-edges) .mosaic::before{
+  background: linear-gradient(to bottom, var(--color-dark-deep), var(--color-dark));
+}
+/* ad-recordings flattens this ground; ad-edges drops the dark-to-dark part. */
+html.ad-ink:not(.ad-recordings):not(.ad-edges) .archive-showcase::after{
+  background:
+    radial-gradient(ellipse at center, rgba(88, 132, 117, 0.07) 0%, transparent 70%),
+    linear-gradient(to bottom, transparent 70%, var(--color-dark-deep) 100%);
+}
+/* Cloud block: the halo is untouched, only the ground tone under it changes. */
+html.ad-ink .cloud-feature::after{
+  background:
+    radial-gradient(ellipse at 50% 36%, rgba(24, 152, 183, 0.12) 0%, transparent 60%),
+    linear-gradient(to bottom, transparent 75%, var(--color-dark-deep) 100%);
+}
+
+/* ---- #000 and #fff leave (the cloud button stays as it is) ---- */
+/* While ad-buttons is off the fills stay; only the text colour moves into the palette. */
+html.ad-ink:not(.ad-buttons) .archive-showcase__cta{ color: var(--color-dark-deep); }
+html.ad-ink:not(.ad-buttons) .newsletter-cta__btn{ color: var(--ad-washi); }
+/* The white field. ad-closing rebuilds the form. */
+html.ad-ink:not(.ad-closing) .newsletter-cta__form{
+  background: transparent;
+  border-color: var(--ad-line-washi);
+}
+
+/* ---- small green links on paper (#588475, contrast 3.5) ---- */
+html.ad-ink .blog-feed__more-link{ color: var(--ad-on-washi); }
+
+/* ---- one accent: beni is kept for the focus line only, not for a label ---- */
+html.ad-ink .newsletter-cta__kicker{ color: var(--ad-on-washi-2); }
+
+/* ===== ad-nav ===== */
+/* Layer 5 - ad-nav - the top bar, the mobile menu, and the shared atoms of the page frame (brand lockup, thin-line button).
+   Spec: art-direction-spec.md, "שכבה 5". Every rule is scoped under html.ad-nav.
+   The same file, re-scoped to html.ad-chrome, is inlined by patches/20-frame.py for layer 11 (the bar on inner pages and the
+   atoms of the footer). Rules that must NOT travel to layer 11 sit between the nav-only markers.
+   Markup: patches/20-frame.py (.adf-bar, .adf-menu). Behaviour: js/30-frame.js. */
+
+html.ad-nav{
+  /* local tokens (not in 00-tokens.css): */
+  --adf-x: max(var(--gutter, 24px), calc((100vw - var(--ad-grid-max)) / 2)); /* = --ad-page-x, with a fallback for pages that define no --gutter */
+  --adf-ink: var(--color-dark, #1a1a1a);   /* the page's own dark; becomes #151D1D wherever layer ad-ink sets --color-dark */
+  --adf-h: 56px;                           /* bar height: 56 mobile, 64 desktop */
+  --adf-mark-h: 28;                        /* lockup: symbol height (px, unitless) */
+  --adf-name-h: 8;                         /* lockup: cap height of the name (px, unitless) */
+}
+@media (min-width: 1024px){
+  html.ad-nav{ --adf-h: 64px; --adf-mark-h: 34; --adf-name-h: 9; }
+}
+
+/* ---------- what the layer replaces ---------- */
+html.ad-nav [data-adf-old="ad-nav"]{ display: none !important; }
+/*<nav-only>*/
+html.ad-nav .scroll-progress{ display: none; }   /* home only; the reading bar of blog articles stays */
+html.ad-nav .adf-bar[data-adf-intro]:not(.adf-bar--in){ opacity: 0; }   /* the bar waits for the opening animation, as today */
+/*</nav-only>*/
+
+/* ---------- the bar ---------- */
+html.ad-nav .adf-bar[data-adf-by="ad-nav"]{ display: flex !important; }
+html.ad-nav .adf-bar{
+  position: fixed; top: 0; right: 0; left: 0; z-index: 9998;
+  box-sizing: border-box; height: var(--adf-h); margin: 0; padding: 0 var(--adf-x);
+  align-items: center; justify-content: space-between; gap: 24px;
+  direction: rtl; text-align: right;
+  font-family: var(--font-body, 'Heebo', sans-serif); font-synthesis: none;
+  color: var(--ad-on-ink); background: transparent; border-bottom: 1px solid transparent;
+  transition: background-color .4s ease, color .4s ease, border-color .4s ease, opacity .3s ease;
+}
+/* three grounds, by the block under the bar */
+html.ad-nav .adf-bar[data-ground="clear"] > *{ filter: drop-shadow(0 1px 8px rgba(0, 0, 0, .5)); }
+html.ad-nav .adf-bar[data-ground="ink"]{
+  background: var(--adf-ink);
+  background: color-mix(in srgb, var(--adf-ink) 90%, transparent);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  color: var(--ad-on-ink); border-bottom-color: var(--ad-line-ink);
+}
+html.ad-nav .adf-bar[data-ground="washi"]{
+  background: var(--ad-washi);
+  background: color-mix(in srgb, var(--ad-washi) 92%, transparent);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  color: var(--ad-on-washi); border-bottom-color: var(--ad-line-washi);
+}
+
+/* ---------- brand lockup: two masks cut from the existing 1500px logo file (assets/sol-therapy-logo.png) ----------
+   lockup-mark.png = the symbol (74 x 170), lockup-name.png = the name "SOL THERAPY" (601 x 48). Same drawing, same letters;
+   cut tight so the name stays sharp on double-density screens. Colour = currentColor. A vector file is still wanted. */
+html.ad-nav .adf-lockup{
+  display: inline-flex; flex: none; align-items: center; gap: 12px; min-height: 44px;
+  direction: rtl; color: inherit; text-decoration: none; border: 0;
+}
+html.ad-nav .adf-lockup__mark,
+html.ad-nav .adf-lockup__name{
+  display: block; flex: none; background: currentColor;
+  -webkit-mask: center / 100% 100% no-repeat; mask: center / 100% 100% no-repeat;
+}
+html.ad-nav .adf-lockup__mark{
+  width: calc(var(--adf-mark-h) * 74px / 170); height: calc(var(--adf-mark-h) * 1px);
+  -webkit-mask-image: url("/assets/facelift/lockup-mark.png"); mask-image: url("/assets/facelift/lockup-mark.png");
+}
+html.ad-nav .adf-lockup__name{
+  width: calc(var(--adf-name-h) * 601px / 48); height: calc(var(--adf-name-h) * 1px);
+  -webkit-mask-image: url("/assets/facelift/lockup-name.png"); mask-image: url("/assets/facelift/lockup-name.png");
+}
+
+/* ---------- links (desktop) ---------- */
+html.ad-nav .adf-links{
+  display: none; align-items: center; gap: clamp(20px, 2.2vw, 32px);
+  margin: 0; padding: 0; list-style: none;
+}
+html.ad-nav .adf-links li{ margin: 0; padding: 0; list-style: none; }
+html.ad-nav .adf-links a{
+  position: relative; display: flex; align-items: center; min-height: 48px;
+  font-size: var(--ad-t-small); font-weight: 400; line-height: 1.4; letter-spacing: .01em;
+  color: inherit; opacity: 1; text-decoration: none; white-space: nowrap; border: 0;
+}
+html.ad-nav .adf-links a::after{      /* the thin line that slides in from the right (as today), 8px under the word */
+  content: ''; position: absolute; right: 0; top: calc(50% + .7em + 8px);
+  width: 0; height: 1px; background: currentColor; transition: width .3s ease;
+}
+html.ad-nav .adf-links a:hover::after{ width: 100%; }
+html.ad-nav .adf-links a[aria-current="page"]::after{ width: 100%; background: var(--ad-accent); }  /* the only beni in the bar */
+html.ad-nav .adf-links .adf-sep{ flex: none; width: 1px; height: 16px; background: var(--ad-line-ink-strong); transition: background-color .4s ease; }
+html.ad-nav .adf-bar[data-ground="washi"] .adf-sep{ background: var(--ad-line-washi-strong); }
+
+/* ---------- menu button (mobile): two lines, 22 x 1.5, gap 7, in a 48 x 48 touch area ---------- */
+html.ad-nav .adf-burger,
+html.ad-nav .adf-menu__close{
+  position: relative; display: flex; flex: none; flex-direction: column; align-items: center; justify-content: center; gap: 7px;
+  width: 48px; height: 48px; margin: 0; margin-inline-end: -13px; padding: 0;
+  background: none; border: 0; border-radius: 0; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+html.ad-nav .adf-burger span,
+html.ad-nav .adf-menu__close span{ display: block; width: 22px; height: 1.5px; background: currentColor; }
+html.ad-nav .adf-menu__close span{ position: absolute; top: calc(50% - .75px); left: calc(50% - 11px); }
+html.ad-nav .adf-menu__close span:first-child{ transform: rotate(45deg); }
+html.ad-nav .adf-menu__close span:last-child{ transform: rotate(-45deg); }
+
+@media (min-width: 1024px){
+  html.ad-nav .adf-links{ display: flex; }
+  html.ad-nav .adf-burger{ display: none; }
+}
+
+/* ---------- mobile menu ---------- */
+/* closed = the inline display:none of the markup; open = flex. Fades with @starting-style, like the menu the site has today. */
+html.ad-nav .adf-menu.adf-menu--open[data-adf-by="ad-nav"]{ display: flex !important; opacity: 1; }
+@starting-style{
+  html.ad-nav .adf-menu.adf-menu--open[data-adf-by="ad-nav"]{ opacity: 0; }
+}
+html.ad-nav .adf-menu{
+  position: fixed; inset: 0; z-index: 9999; box-sizing: border-box; margin: 0; padding: 0;
+  flex-direction: column; overflow-y: auto; overscroll-behavior: contain;
+  direction: rtl; text-align: right;
+  background: var(--adf-ink); color: var(--ad-on-ink);
+  font-family: var(--font-body, 'Heebo', sans-serif); font-synthesis: none;
+  opacity: 0; transition: opacity .3s ease, display .3s ease allow-discrete;
+}
+html.ad-nav.adf-lock, html.ad-nav.adf-lock body{ overflow: hidden !important; }   /* scroll lock while the menu is open */
+html.ad-nav .adf-menu__head{
+  display: flex; flex: none; align-items: center; justify-content: space-between;
+  box-sizing: border-box; height: var(--adf-h); padding: 0 var(--adf-x); border-bottom: 1px solid transparent;
+}
+html.ad-nav .adf-menu__list{ flex: none; margin: 0; padding: 8px var(--adf-x) 0; list-style: none; }
+html.ad-nav .adf-menu__list li{ margin: 0; padding: 0; list-style: none; }
+html.ad-nav .adf-menu__list li + li{ border-top: 1px solid var(--ad-line-ink); }
+html.ad-nav .adf-menu__list a{
+  display: flex; align-items: center; height: 60px;
+  font-family: var(--font-display, 'Masada', serif); font-weight: 600; font-size: 30px; line-height: 1;
+  color: var(--ad-on-ink); opacity: 1; transform: none; text-decoration: none; white-space: nowrap; border: 0;
+}
+html.ad-nav .adf-menu__cloud{
+  display: flex; flex: none; flex-direction: column; align-items: flex-start; gap: 16px;
+  margin-top: 32px; padding: 0 var(--adf-x);
+}
+html.ad-nav .adf-menu__cloudlink{
+  display: flex; align-items: center; min-height: 48px;
+  font-size: 18px; font-weight: 400; line-height: 1.4; color: var(--ad-on-ink); text-decoration: none; white-space: nowrap; border: 0;
+}
+html.ad-nav .adf-menu__social{
+  display: flex; flex: none; gap: 8px; margin-top: auto; padding: 24px var(--adf-x); margin-inline-start: -11px;
+}
+html.ad-nav .adf-menu__social a{
+  display: flex; align-items: center; justify-content: center; width: 44px; height: 44px;
+  color: var(--ad-on-ink-2); opacity: 1; border: 0; transition: color .3s ease;
+}
+html.ad-nav .adf-menu__social a:hover{ color: var(--ad-on-ink); }
+html.ad-nav .adf-menu__social svg{ display: block; width: 22px; height: 22px; max-width: none; }
+@media (min-width: 1024px){
+  html.ad-nav .adf-menu.adf-menu--open[data-adf-by="ad-nav"]{ display: none !important; }
+}
+
+/* ---------- thin-line button (grade ב' of layer 10), on ink ---------- */
+html.ad-nav .adf-btn{
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  box-sizing: border-box; min-height: 48px; margin: 0; padding: 0 24px;
+  border: 1px solid var(--ad-line-ink-strong); border-radius: var(--ad-r-ui); background: transparent;
+  font-family: var(--font-body, 'Heebo', sans-serif); font-size: var(--ad-t-small); font-weight: 500; line-height: 1.4; letter-spacing: .01em;
+  color: var(--ad-on-ink); opacity: 1; transform: none; text-decoration: none; white-space: nowrap; cursor: pointer;
+  transition: border-color .3s ease, background-color .3s ease;
+}
+html.ad-nav .adf-btn__arrow{ display: inline-block; font-family: var(--font-english, 'Inter', sans-serif); font-weight: 300; transition: transform .3s ease; }
+html.ad-nav .adf-btn:hover{ border-color: var(--ad-on-ink); background: rgba(242, 234, 211, .06); }
+html.ad-nav .adf-btn:hover .adf-btn__arrow{ transform: translateX(-4px); }
+html.ad-nav .adf-btn:active{ background: rgba(242, 234, 211, .1); }
+@media (min-width: 1024px){
+  html.ad-nav .adf-btn{ padding: 0 28px; }
+}
+
+/* ---------- keyboard focus (the existing ring) ---------- */
+html.ad-nav .adf-bar a:focus-visible, html.ad-nav .adf-bar button:focus-visible,
+html.ad-nav .adf-menu a:focus-visible, html.ad-nav .adf-menu button:focus-visible,
+html.ad-nav .adf-btn:focus-visible, html.ad-nav .adf-lockup:focus-visible{
+  outline: 2px solid var(--ad-structure); outline-offset: 3px; border-radius: 0;
+}
+
+@media (prefers-reduced-motion: reduce){
+  html.ad-nav .adf-bar, html.ad-nav .adf-menu, html.ad-nav .adf-links a::after, html.ad-nav .adf-btn, html.ad-nav .adf-btn__arrow{ transition-duration: .01ms; }
+}
+
+/* ===== ad-edges ===== */
+/* Layer 6 - ad-edges - transitions and edges: the page is a dark table, paper sheets lie on it (art-direction-spec.md, layer 6).
+   Works without ad-ink (the wash then ends in #1a1a1a) and with it (it ends in #151D1D). */
+
+html.ad-edges{
+  --ade-wash-h: clamp(72px, 12vh, 128px);
+  --ade-rgb: 26, 26, 26;                  /* the dark that sheet-head shadows are made of */
+}
+html.ad-edges.ad-ink{ --ade-rgb: 21, 29, 29; }
+@media (max-width: 768px){
+  html.ad-edges{ --ade-wash-h: clamp(56px, 8vh, 96px); }
+}
+
+/* ---- 1. sheet head (dark to light): the sign-up block gets the manifesto pattern instead of a straight line ----
+   Same radius and the same head shadow as the existing sheets (.dissolve-from-dark). No negative margin: the ground behind
+   the corners is the page's own dark, and the breathing room under the last question stays as it is today. */
+html.ad-edges .newsletter-cta{
+  border-radius: var(--ad-r-sheet) var(--ad-r-sheet) 0 0;
+}
+html.ad-edges .newsletter-cta::before{
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 8vh;
+  background: linear-gradient(to bottom, rgba(var(--ade-rgb), 0.35) 0%, rgba(var(--ade-rgb), 0.12) 45%, transparent 100%);
+  border-radius: var(--ad-r-sheet) var(--ad-r-sheet) 0 0;
+  pointer-events: none;
+  z-index: 3;
+}
+@media (max-width: 768px){
+  /* the live sheets use a tighter radius and a 5vh shadow on phones - match them */
+  html.ad-edges .newsletter-cta{ border-radius: clamp(6px, 1.5vw, 16px) clamp(6px, 1.5vw, 16px) 0 0; }
+  html.ad-edges .newsletter-cta::before{ height: 5vh; border-radius: clamp(6px, 1.5vw, 16px) clamp(6px, 1.5vw, 16px) 0 0; }
+}
+
+/* ---- 2. sheet foot (light to dark): ink wash - an opaque gradient through the brand's dark green ----
+   Before the cloud block, before the recordings, before the footer. */
+html.ad-edges .dissolve-from-light::before,
+html.ad-edges .archive-showcase::before{
+  height: var(--ade-wash-h);
+  background: linear-gradient(to bottom, #F2EAD3 0%, #B7B9A8 28%, #3B514B 60%, var(--color-dark) 100%);
+}
+/* The dark block starts in paper colour under the wash, so no dark hairline can show where the two meet
+   (the block and its wash can land a pixel apart at fractional positions and zoom levels). */
+html.ad-edges .dissolve-from-light,
+html.ad-edges .archive-showcase{
+  background-image: linear-gradient(#F2EAD3, #F2EAD3);
+  background-size: 100% 2px;
+  background-repeat: no-repeat;
+}
+/* The footer. The live fog was see-through: it lay over the footer's first row, and the footer rode 8vh up over the sign-up
+   block. The wash is opaque, so it goes under the footer's content, and it starts where the sheet's own bottom padding ends
+   (with the overlap it would start 14px under the field on desktop and 6px on a phone). */
+html.ad-edges .closing.dissolve-from-light{ margin-top: 0; }
+html.ad-edges .closing.dissolve-from-light::before{ z-index: -1; }
+
+/* ---- 3. a strip is not a sheet: the partners strip has straight edges, no wash ---- */
+html.ad-edges .partners.dissolve-from-dark{ border-radius: 0; }
+html.ad-edges .partners.dissolve-from-dark::before{ display: none; }
+
+/* ---- 4. no fades between dark and dark ---- */
+html.ad-edges .mosaic::before{ display: none; }
+/* The recordings block ended in #0d0d0d only to meet the fade above. Without it the seam would show: keep the halo, drop the fade. */
+html.ad-edges:not(.ad-recordings) .archive-showcase::after{
+  background: radial-gradient(ellipse at center, rgba(88, 132, 117, 0.07) 0%, transparent 70%);
+}
+
+/* ===== ad-closing ===== */
+/* Layer 7 - ad-closing - partners, FAQ, sign-up (art-direction-spec.md, layer 7). CSS only, no markup change.
+   The sign-up button is only placed here (and loses the one-sided corner it had inside the capsule); its look belongs to ad-buttons. */
+
+/* =====================================================================
+   PARTNERS - a paper strip, straight edges, logos in the ink of the paper
+   ===================================================================== */
+html.ad-closing .partners.dissolve-from-dark{margin-top:0;border-radius:0}       /* the film block no longer covers the head of the strip */
+html.ad-closing .partners.dissolve-from-dark::before{display:none}
+html.ad-closing .partners{padding-inline:var(--ad-page-x);text-align:start}
+html.ad-closing .partners__label{
+  font-family:var(--font-english);font-weight:500;font-size:var(--ad-t-label);line-height:1.3;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--ad-on-washi-2)}
+html.ad-closing .partners__item{filter:brightness(0);opacity:.62;transition:opacity .4s ease}
+html.ad-closing .partners__item:hover{filter:brightness(0);opacity:.9}
+
+@media (min-width:1024px){
+  html.ad-closing .partners{
+    display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:center;
+    min-height:128px;padding-block:0}
+  html.ad-closing .partners__label{grid-column:1/3;margin:0}
+  html.ad-closing .partners__grid{grid-column:3/13;max-width:none;margin:0;justify-content:space-between;gap:0 24px}
+  /* optical balance */
+  html.ad-closing .partners__item--municipality{height:52px}
+  html.ad-closing .partners__item--digitel{height:38px}
+  html.ad-closing .partners__item--museum{height:40px}
+  html.ad-closing .partners__item--suzanne{height:40px}
+  html.ad-closing .partners__item--library{height:34px}
+  html.ad-closing .partners__item--amazon{height:26px}
+}
+
+/* =====================================================================
+   FAQ - side heading, list on the block line
+   ===================================================================== */
+html.ad-closing .faq-section{padding-inline:var(--ad-page-x)}
+html.ad-closing .faq-section__inner{max-width:none;margin:0;border-top:1px solid var(--ad-line-ink)}
+html.ad-closing .faq-section__kicker{display:none}                               /* repeats the heading under it (same call as ad-type) */
+html.ad-closing .faq-section__title{
+  font-family:var(--font-display);font-weight:600;font-size:var(--ad-t-h2);line-height:1.08;letter-spacing:0;
+  color:var(--ad-on-ink);text-wrap:balance;padding-top:32px;margin:0 0 var(--ad-head-gap)}
+html.ad-closing .faq-section__title::before,
+html.ad-closing .newsletter-cta__title::before{content:none}                     /* ad-type's block line; here it is the inner box's top border */
+html.ad-closing .faq-item{border-bottom:1px solid var(--ad-line-ink)}
+html.ad-closing .faq-item__q{
+  font-family:var(--font-body);font-size:var(--ad-t-lead);font-weight:400;line-height:1.55;
+  color:var(--ad-on-ink);padding:22px 0}
+html.ad-closing .faq-item__q::after{                                             /* drawn plus: two 14 x 1 lines, not a glyph */
+  content:'';width:14px;height:14px;flex:none;margin:0 16px 0 0;
+  background:
+    linear-gradient(var(--ad-on-ink-2),var(--ad-on-ink-2)) center/14px 1px no-repeat,
+    linear-gradient(var(--ad-on-ink-2),var(--ad-on-ink-2)) center/1px 14px no-repeat}
+html.ad-closing .faq-item[open] .faq-item__q::after{transform:rotate(45deg)}
+html.ad-closing .faq-item__a{
+  font-family:var(--font-body);font-size:var(--ad-t-body);font-weight:300;line-height:1.7;
+  color:var(--ad-on-ink-2);max-width:56ch;padding:0 0 24px}
+
+@media (min-width:1024px){
+  html.ad-closing .faq-section__inner{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start}
+  html.ad-closing .faq-section__title{grid-column:1/5;margin:0}
+  html.ad-closing .faq-list{grid-column:6/13}                                    /* its first line is the block line */
+}
+
+/* =====================================================================
+   SIGN-UP - wide side heading, a quiet line for a field
+   ===================================================================== */
+html.ad-closing .newsletter-cta{padding-inline:var(--ad-page-x);text-align:start}
+html.ad-closing .newsletter-cta__inner{max-width:none;margin:0;border-top:1px solid var(--ad-line-washi);padding-top:32px}
+html.ad-closing .newsletter-cta__kicker{display:none}                            /* repeats the heading under it (same call as ad-type) */
+html.ad-closing .newsletter-cta__title{
+  font-family:var(--font-display);font-weight:600;font-size:var(--ad-t-h3);line-height:1.2;letter-spacing:0;
+  color:var(--ad-on-washi);text-wrap:balance;padding-top:0;margin:0 0 16px}
+html.ad-closing .newsletter-cta__desc{
+  font-size:var(--ad-t-body);font-weight:300;line-height:1.7;color:var(--ad-on-washi-2);opacity:1;
+  max-width:56ch;margin:0 0 32px;text-wrap:pretty}
+
+html.ad-closing .newsletter-cta__form{
+  background:none;border:0;border-radius:0;box-shadow:none;overflow:visible;max-width:none;margin:0;
+  flex-direction:row;align-items:flex-end;gap:16px}
+html.ad-closing .newsletter-cta__form:focus-within{box-shadow:none}
+html.ad-closing .newsletter-cta__input{
+  flex:1 1 auto;min-width:0;height:56px;min-height:56px;padding:0;background:transparent;
+  border:0;border-bottom:1px solid var(--ad-line-washi-strong);border-radius:0;
+  font-family:var(--font-english);font-size:17px;font-weight:400;color:var(--ad-on-washi);text-align:right;
+  transition:border-color .3s var(--ease-out), box-shadow .3s var(--ease-out)}
+html.ad-closing .newsletter-cta__input::placeholder{color:var(--ad-on-washi);opacity:.5;font-style:normal}
+html.ad-closing .newsletter-cta__input:focus,
+html.ad-closing .newsletter-cta__input:focus-visible{                            /* the line thickens to 2 and turns beni; no layout shift */
+  outline:none;border-bottom-color:var(--ad-accent);box-shadow:0 1px 0 0 var(--ad-accent)}
+html.ad-closing .newsletter-cta__btn{flex:none;min-height:48px;height:48px;border-radius:var(--ad-r-ui);justify-content:center}
+
+@media (min-width:1024px){
+  html.ad-closing .newsletter-cta__inner{
+    display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto auto;column-gap:24px}
+  html.ad-closing .newsletter-cta__title{grid-column:1/6;grid-row:1}
+  html.ad-closing .newsletter-cta__desc{grid-column:1/6;grid-row:2;margin:0}
+  html.ad-closing .newsletter-cta__form{grid-column:7/13;grid-row:1/3;align-self:end}   /* its line meets the bottom of the description */
+}
+
+@media (max-width:640px){
+  /* field full width, button under it, aligned to the start and as wide as its words */
+  html.ad-closing .newsletter-cta__form{flex-direction:column;align-items:flex-start;gap:20px}
+  html.ad-closing .newsletter-cta__input{width:100%;flex:none;border-bottom:1px solid var(--ad-line-washi-strong);padding:0;text-align:right}
+  html.ad-closing .newsletter-cta__btn{border-radius:var(--ad-r-ui)}
+}
+
+/* ===== ad-reading ===== */
+/* Layer 8 - ad-reading - "מרחיבי תודעה": the drawing sits on the page (art-direction-spec.md, layer 8). CSS only, no markup change.
+   The two links are only placed here; their look (text link, grade C) belongs to ad-buttons, their colour to ad-ink. */
+
+/* ---------- one margin line; block line across the grid ---------- */
+html.ad-reading .blog-feed__inner{max-width:none;padding-inline:var(--ad-page-x)}
+html.ad-reading .blog-feed__inner::before{content:'';display:block;height:1px;background:var(--ad-line-washi);margin-bottom:32px}
+html.ad-reading .blog-feed__header{text-align:start;margin-bottom:var(--ad-head-gap)}
+html.ad-reading .blog-feed__title{
+  font-family:var(--font-display);font-weight:600;font-size:var(--ad-t-h2);line-height:1.08;letter-spacing:0;
+  color:var(--ad-on-washi);text-wrap:balance;padding-top:0}
+html.ad-reading .blog-feed__title::before{content:none}             /* ad-type's block line; this layer draws it across the grid on the inner box */
+
+/* ---------- the drawing: its own paper is lifted until it disappears into the page ----------
+   Spec: transparent box. Here the box takes the page colour instead - same to the eye, but it keeps working once the
+   card becomes its own stacking context (the scroll animation leaves a transform on .blog-card, which isolates the blend). */
+html.ad-reading .blog-card__image{background:var(--color-washi);aspect-ratio:4/5}
+html.ad-reading .blog-card__image img{mix-blend-mode:multiply;filter:saturate(.8) brightness(1.14) contrast(1.16);transform:none}
+html.ad-reading .blog-card--linked:hover .blog-card__image img,
+html.ad-reading .blog-card__link:hover .blog-card__image img{transform:none;filter:saturate(.8) brightness(1.14) contrast(1.16)}   /* hover keeps only the title colour change */
+html.ad-reading .blog-card{border-radius:0}
+html.ad-reading .blog-card__body{padding-top:20px;text-align:start}
+
+/* ---------- links: no dot between them, 24 apart, on the margin line ---------- */
+html.ad-reading .blog-feed__more{display:flex;flex-wrap:wrap;gap:0 24px;justify-content:flex-start;text-align:start;margin-top:var(--ad-head-gap)}
+html.ad-reading .blog-feed__more-sep{display:none}
+html.ad-reading:not(.ad-buttons) .blog-feed__more-link{padding-inline:0}   /* ad-buttons sets its own padding (room for the arrow) */
+
+/* ---------- desktop (the base page switches to the swipe row at 1024 and below) ---------- */
+@media (min-width:1025px){
+  /* row heading: title on the right, the two links on the left, same baseline; three equal prints below */
+  html.ad-reading .blog-feed__inner{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px}
+  html.ad-reading .blog-feed__inner::before{grid-column:1/-1;grid-row:1}
+  html.ad-reading .blog-feed__header{grid-column:1;grid-row:2;align-self:baseline}
+  html.ad-reading .blog-feed__more{grid-column:2;grid-row:2;align-self:baseline;margin:0}
+  html.ad-reading .blog-feed__grid{grid-column:1/-1;grid-row:3;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--ad-col-gap)}
+}
+
+/* ---------- mobile: the swipe row stays; the drawing is shown whole ---------- */
+@media (max-width:640px){
+  html.ad-reading .blog-card__image{aspect-ratio:4/5}
+}
+
+/* ===== ad-video ===== */
+/* Layer 9 - ad-video - our own cover for the film (art-direction-spec.md, layer 9).
+   Markup: button.video-cover from patches/15-blocks.py ; js/25-blocks.js loads the iframe only on click (autoplay=1, start=45 kept).
+   Cover image: the final frame is Yaron's choice. Default here = a photo that already exists on the site, marked as temporary.
+   Candidates from the film's public thumbnails, by URL only:  html.adv-cover-1 | adv-cover-2 | adv-cover-3  */
+
+html.ad-video{
+  --ad-v-img:url("/assets/events/meditation-hall.jpg");   /* זמנית, כמו בהדמיה. ממתין לבחירת ירון מתוך שלוש מועמדות */
+  --ad-v-size:cover;
+  --ad-v-pos:50% 50%;
+  --ad-v-play:72px}
+
+html.ad-video .video-feature{padding-inline:var(--ad-page-x)}
+html.ad-video .video-feature__wrapper{max-width:none;border-radius:var(--ad-r-ui);overflow:visible}   /* visible: room for the focus ring */
+html.ad-video .video-feature__wrapper iframe{border-radius:var(--ad-r-ui)}
+html.ad-video .video-feature__wrapper:not(.is-playing) iframe{visibility:hidden}
+html.ad-video .video-feature__wrapper.is-playing .video-cover{display:none}
+
+html.ad-video .video-cover{
+  display:block;position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;
+  -webkit-appearance:none;appearance:none;background:var(--ad-ink-deep);color:var(--ad-washi);
+  border-radius:var(--ad-r-ui);overflow:hidden;cursor:pointer;z-index:1}
+html.ad-video .video-cover__img{
+  position:absolute;inset:0;background:var(--ad-v-img) var(--ad-v-pos)/var(--ad-v-size) no-repeat;
+  filter:saturate(.5) contrast(1.06);transition:filter .3s var(--ease-out)}
+html.ad-video .video-cover::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to top, rgba(21,29,29,.55) 0%, rgba(21,29,29,0) 45%)}
+
+/* play mark: a one-pixel ring and a one-pixel triangle, no fill, no red */
+html.ad-video .video-cover__play{
+  position:absolute;top:50%;left:50%;width:var(--ad-v-play);height:var(--ad-v-play);
+  transform:translate(-50%,-50%);z-index:1;overflow:visible}
+html.ad-video .video-cover__ring,
+html.ad-video .video-cover__tri{stroke:currentColor;stroke-width:1;vector-effect:non-scaling-stroke;fill:rgba(242,234,211,0);transition:fill .3s var(--ease-out)}
+html.ad-video .video-cover__tri{stroke-linejoin:miter}
+
+@media (hover:hover){
+  html.ad-video .video-cover:hover .video-cover__ring{fill:rgba(242,234,211,.12)}
+  html.ad-video .video-cover:hover .video-cover__img{filter:saturate(.5) contrast(1.06) brightness(1.06)}
+}
+html.ad-video .video-cover:focus-visible{outline:2px solid var(--ad-structure);outline-offset:4px}
+html.ad-video .video-cover:focus-visible .video-cover__ring{fill:rgba(242,234,211,.12)}
+
+/* mobile: edge to edge, no corners */
+@media (max-width:640px){
+  html.ad-video{--ad-v-play:56px}
+  html.ad-video .video-feature{padding-inline:0}
+  html.ad-video .video-feature__wrapper,
+  html.ad-video .video-feature__wrapper iframe,
+  html.ad-video .video-cover{border-radius:0}
+  html.ad-video .video-cover:focus-visible{outline-offset:-4px}
+}
+
+/* ===== ad-buttons ===== */
+/* Layer 10 - ad-buttons - one button language: three tiers, one shape (art-direction-spec.md, layer 10).
+   Tier A - the one ticket action (cloud block). Default: line. Variant html.adv-tickets-fill: fill.
+   Tier B - thin line, every navigation action. Tier C - text link.
+   The footer button and the phone-menu button are styled here only while their own layers (ad-chrome, ad-nav) are off. */
+
+html.ad-buttons{
+  --adb-h: 48px;
+  --adb-px: 28px;
+  --adb-gap: 10px;
+}
+@media (max-width: 640px){
+  html.ad-buttons{ --adb-px: 24px; }
+}
+
+/* ---- shared shape, tiers A and B ---- */
+html.ad-buttons .cloud-feature__btn,
+html.ad-buttons .archive-showcase__cta,
+html.ad-buttons .newsletter-cta__btn,
+html.ad-buttons:not(.ad-chrome) .closing__contact-btn,
+html.ad-buttons:not(.ad-nav) .mobile-menu__cta{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--adb-gap);
+  box-sizing: border-box;
+  min-height: var(--adb-h);
+  padding: 0 var(--adb-px);
+  font-family: var(--font-body);
+  font-size: var(--ad-t-small);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  color: var(--adb-ink);
+  background: transparent;
+  border: 1px solid var(--adb-line);
+  border-radius: var(--ad-r-ui);
+  box-shadow: none;
+  text-decoration: none;
+  transform: none;
+  transition: border-color 0.3s var(--ease-out), background-color 0.3s var(--ease-out), color 0.3s var(--ease-out);
+}
+html.ad-buttons .cloud-feature__btn:hover,
+html.ad-buttons .archive-showcase__cta:hover,
+html.ad-buttons .newsletter-cta__btn:hover,
+html.ad-buttons:not(.ad-chrome) .closing__contact-btn:hover,
+html.ad-buttons:not(.ad-nav) .mobile-menu__cta:hover{
+  border-color: var(--adb-line-full);
+  background: color-mix(in srgb, var(--adb-ink) 6%, transparent);
+  transform: none;
+}
+html.ad-buttons .cloud-feature__btn:active,
+html.ad-buttons .archive-showcase__cta:active,
+html.ad-buttons .newsletter-cta__btn:active,
+html.ad-buttons:not(.ad-chrome) .closing__contact-btn:active,
+html.ad-buttons:not(.ad-nav) .mobile-menu__cta:active{
+  background: color-mix(in srgb, var(--adb-ink) 10%, transparent);
+}
+
+/* ---- tier B on ink ---- */
+html.ad-buttons .archive-showcase__cta,
+html.ad-buttons:not(.ad-chrome) .closing__contact-btn,
+html.ad-buttons:not(.ad-nav) .mobile-menu__cta{
+  --adb-ink: var(--ad-on-ink);
+  --adb-line: var(--ad-line-ink-strong);
+  --adb-line-full: var(--ad-on-ink);
+}
+/* ---- tier B on paper ---- */
+html.ad-buttons .newsletter-cta__btn{
+  --adb-ink: var(--ad-on-washi);
+  --adb-line: var(--ad-line-washi-strong);
+  --adb-line-full: var(--ad-on-washi);
+  cursor: pointer;
+}
+/* The sign-up button inside the live field (the field itself belongs to ad-closing): it sits in the field as a line button. */
+html.ad-buttons:not(.ad-closing) .newsletter-cta__btn{
+  align-self: center;
+  margin: 4px;
+}
+@media (max-width: 480px){
+  html.ad-buttons:not(.ad-closing) .newsletter-cta__btn{ margin: 12px auto; }   /* content width, not field width */
+}
+
+/* ---- tier A: the ticket action. Default - line in the cloud turquoise at full strength, paper-coloured text ---- */
+html.ad-buttons .cloud-feature__btn{
+  --adb-ink: var(--ad-on-ink);
+  --adb-line: #3FB4CE;
+  --adb-line-full: #3FB4CE;
+}
+/* Variant - the turquoise fill stays, in the shared shape, with paper-coloured text instead of white */
+html.ad-buttons.adv-tickets-fill .cloud-feature__btn{
+  background: #1898B7;
+  border-color: #1898B7;
+}
+html.ad-buttons.adv-tickets-fill .cloud-feature__btn:hover,
+html.ad-buttons.adv-tickets-fill .cloud-feature__btn:active{
+  background: #157f99;
+  border-color: #157f99;
+}
+
+/* ---- the arrow: Inter 300; it already moves 4px on hover ---- */
+html.ad-buttons .cloud-feature__btn-arrow,
+html.ad-buttons .archive-showcase__cta-arrow,
+html.ad-buttons .blog-feed__more-arrow{
+  font-family: var(--font-english);
+  font-weight: 300;
+}
+
+/* ---- tier C: text link on paper ("כל המאמרים", "הקלטות חיות") ---- */
+html.ad-buttons .blog-feed__more-link{
+  position: relative;
+  gap: 0;
+  min-height: 44px;
+  padding: 0;
+  padding-inline-end: calc(1em + var(--adb-gap));      /* room for the arrow, which sits outside the underline */
+  font-size: var(--ad-t-small);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  color: var(--ad-on-washi);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  transition: text-decoration-color 0.3s var(--ease-out);
+}
+html.ad-buttons .blog-feed__more-link:hover{
+  color: var(--ad-on-washi);
+  text-decoration-color: currentColor;
+}
+html.ad-buttons .blog-feed__more-arrow{
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  display: flex;
+  align-items: center;
+}
+
+@media (prefers-reduced-motion: reduce){
+  html.ad-buttons .cloud-feature__btn,
+  html.ad-buttons .archive-showcase__cta,
+  html.ad-buttons .newsletter-cta__btn,
+  html.ad-buttons .closing__contact-btn,
+  html.ad-buttons .mobile-menu__cta,
+  html.ad-buttons .blog-feed__more-link{ transition: none; }
+}
+
+/* ===== ad-chrome ===== */
+/* Layer 11 - ad-chrome - one top bar and one footer on every page.
+   Spec: art-direction-spec.md, "שכבה 11". Every rule is scoped under html.ad-chrome.
+   The bar itself, the brand lockup and the thin-line button are the components of layer 5: their rules reach this layer as a
+   copy of layers/ad-nav.css re-scoped to html.ad-chrome, inlined next to the bar by patches/20-frame.py.
+   This file holds what belongs to layer 11 only: the footer, the slim bar of the Cloud page, and the page offsets.
+   Local tokens used here (--adf-x, --adf-ink, --adf-h) are defined in that copy. */
+
+/* ---------- inner pages: what the unified bar replaces ---------- */
+html.ad-chrome .archive__back,
+html.ad-chrome .event-page__back,
+html.ad-chrome .event-page > .lang-toggle{ display: none; }          /* "חזרה לאתר" links and the floating EN: the bar does their work */
+html.ad-chrome main.archive{ padding-top: calc(var(--adf-h) + 72px); }
+html.ad-chrome main.event-page{ padding-top: calc(var(--adf-h) + 48px); }
+@media (min-width: 980px){
+  html.ad-chrome main.event-page{ padding-top: calc(var(--adf-h) + 72px); }
+}
+
+/* ---------- slim bar (Cloud page): brand lockup + language switch, no links ---------- */
+html.ad-chrome .adf-lang{
+  display: inline-flex; flex: none; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; margin-inline-end: -11px;
+  font-family: var(--font-english, 'Inter', sans-serif); font-size: var(--ad-t-small); font-weight: 400; letter-spacing: .16em; text-indent: .16em;
+  color: inherit; text-decoration: none; border: 0;
+}
+html.ad-chrome .adf-lang:focus-visible{ outline: 2px solid var(--ad-structure); outline-offset: 3px; }
+
+/* ---------- the footer: always on ink ---------- */
+html.ad-chrome .adf-foot{
+  display: block !important; position: relative; box-sizing: border-box; width: 100%; margin: 0;
+  padding: 72px var(--adf-x) 40px;
+  direction: rtl; text-align: right;
+  background: var(--adf-ink); color: var(--ad-on-ink); border-top: 1px solid var(--ad-line-ink);
+  font-family: var(--font-body, 'Heebo', sans-serif); font-weight: 400; font-synthesis: none;
+}
+html.ad-chrome .adf-foot__main{
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--ad-col-gap); align-items: start;
+}
+html.ad-chrome .adf-foot__brand{
+  grid-column: 1 / span 4; display: flex; flex-direction: column; align-items: flex-start; gap: 24px;
+}
+html.ad-chrome .adf-lockup--foot{ --adf-mark-h: 40; --adf-name-h: 10.6; }
+html.ad-chrome .adf-foot__links{
+  grid-column: 6 / span 7; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--ad-col-gap);
+}
+html.ad-chrome .adf-foot__links ul,
+html.ad-chrome .adf-foot__links li{ margin: 0; padding: 0; list-style: none; }
+html.ad-chrome .adf-foot__links a{
+  display: inline-flex; align-items: center; min-height: 40px;
+  font-size: 15px; font-weight: 400; line-height: 1.4; letter-spacing: .01em;
+  color: var(--ad-on-ink); opacity: 1; text-decoration: none; white-space: nowrap; border: 0;
+  background: linear-gradient(currentColor, currentColor) no-repeat right calc(50% + .7em + 5px) / 0 1px;
+  transition: background-size .3s ease;
+}
+html.ad-chrome .adf-foot__links a:hover{ background-size: 100% 1px; }
+html.ad-chrome .adf-foot__base{
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--ad-line-ink);
+}
+html.ad-chrome .adf-foot__copy{
+  direction: ltr; unicode-bidi: isolate;
+  font-family: var(--font-english, 'Inter', sans-serif); font-size: var(--ad-t-label); font-weight: 500; line-height: 1.3;
+  letter-spacing: .16em; text-transform: uppercase; color: var(--ad-on-ink-2); opacity: 1;
+}
+html.ad-chrome .adf-foot__social{ display: flex; flex: none; gap: 4px; margin-inline-end: -12px; }
+html.ad-chrome .adf-foot__social a{
+  display: flex; align-items: center; justify-content: center; width: 44px; height: 44px;
+  color: var(--ad-on-ink-2); opacity: 1; border: 0; transition: color .3s ease;
+}
+html.ad-chrome .adf-foot__social a:hover{ color: var(--ad-on-ink); }
+html.ad-chrome .adf-foot__social svg{ display: block; width: 20px; height: 20px; max-width: none; }
+html.ad-chrome .adf-foot a:focus-visible{ outline: 2px solid var(--ad-structure); outline-offset: 3px; border-radius: 0; }
+
+/* below 1024: one column, aligned right - lockup, button, links in two columns, icons, copyright */
+@media (max-width: 1023px){
+  html.ad-chrome .adf-foot__main{ display: block; }
+  html.ad-chrome .adf-foot__links{ margin-top: 40px; column-gap: 12px; }
+  html.ad-chrome .adf-foot__links a{ min-height: 44px; font-size: 16px; }
+  html.ad-chrome .adf-foot__base{ flex-direction: column-reverse; align-items: flex-start; gap: 8px; margin-top: 32px; padding-top: 12px; }
+  html.ad-chrome .adf-foot__social{ margin-inline-end: 0; margin-inline-start: -12px; }
+}
+
+/* ---------- home: the new footer sits inside the existing footer block (keeps #contact and the wash above it) ---------- */
+html.ad-chrome .closing > .closing__inner{ display: none; }
+html.ad-chrome footer.closing{ padding: clamp(72px, 12vh, 128px) 0 0; }      /* room for the wash from paper to ink, then the footer */
+@media (max-width: 768px){
+  html.ad-chrome footer.closing{ padding-top: clamp(56px, 8vh, 96px); }
+}
+
+/* ---------- Cloud page, phone: the sticky ticket button must not cover the footer ---------- */
+@media (max-width: 768px){
+  html.ad-chrome main.event-page{ padding-bottom: 3rem; }
+  html.ad-chrome main.event-page + .adf-foot{ padding-bottom: calc(40px + 4.5rem + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* ===== ad-chrome (bar copy) ===== */
+html.ad-chrome{
+  --adf-x: max(var(--gutter, 24px), calc((100vw - var(--ad-grid-max)) / 2)); 
+  --adf-ink: var(--color-dark, #1a1a1a);   
+  --adf-h: 56px;                           
+  --adf-mark-h: 28;                        
+  --adf-name-h: 8;                         
+}
+@media (min-width: 1024px){
+  html.ad-chrome{ --adf-h: 64px; --adf-mark-h: 34; --adf-name-h: 9; }
+}
+html.ad-chrome [data-adf-old="ad-chrome"]{ display: none !important; }
+html.ad-chrome .adf-bar[data-adf-by="ad-chrome"]{ display: flex !important; }
+html.ad-chrome .adf-bar{
+  position: fixed; top: 0; right: 0; left: 0; z-index: 9998;
+  box-sizing: border-box; height: var(--adf-h); margin: 0; padding: 0 var(--adf-x);
+  align-items: center; justify-content: space-between; gap: 24px;
+  direction: rtl; text-align: right;
+  font-family: var(--font-body, 'Heebo', sans-serif); font-synthesis: none;
+  color: var(--ad-on-ink); background: transparent; border-bottom: 1px solid transparent;
+  transition: background-color .4s ease, color .4s ease, border-color .4s ease, opacity .3s ease;
+}
+html.ad-chrome .adf-bar[data-ground="clear"] > *{ filter: drop-shadow(0 1px 8px rgba(0, 0, 0, .5)); }
+html.ad-chrome .adf-bar[data-ground="ink"]{
+  background: var(--adf-ink);
+  background: color-mix(in srgb, var(--adf-ink) 90%, transparent);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  color: var(--ad-on-ink); border-bottom-color: var(--ad-line-ink);
+}
+html.ad-chrome .adf-bar[data-ground="washi"]{
+  background: var(--ad-washi);
+  background: color-mix(in srgb, var(--ad-washi) 92%, transparent);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  color: var(--ad-on-washi); border-bottom-color: var(--ad-line-washi);
+}
+html.ad-chrome .adf-lockup{
+  display: inline-flex; flex: none; align-items: center; gap: 12px; min-height: 44px;
+  direction: rtl; color: inherit; text-decoration: none; border: 0;
+}
+html.ad-chrome .adf-lockup__mark,
+html.ad-chrome .adf-lockup__name{
+  display: block; flex: none; background: currentColor;
+  -webkit-mask: center / 100% 100% no-repeat; mask: center / 100% 100% no-repeat;
+}
+html.ad-chrome .adf-lockup__mark{
+  width: calc(var(--adf-mark-h) * 74px / 170); height: calc(var(--adf-mark-h) * 1px);
+  -webkit-mask-image: url("/assets/facelift/lockup-mark.png"); mask-image: url("/assets/facelift/lockup-mark.png");
+}
+html.ad-chrome .adf-lockup__name{
+  width: calc(var(--adf-name-h) * 601px / 48); height: calc(var(--adf-name-h) * 1px);
+  -webkit-mask-image: url("/assets/facelift/lockup-name.png"); mask-image: url("/assets/facelift/lockup-name.png");
+}
+html.ad-chrome .adf-links{
+  display: none; align-items: center; gap: clamp(20px, 2.2vw, 32px);
+  margin: 0; padding: 0; list-style: none;
+}
+html.ad-chrome .adf-links li{ margin: 0; padding: 0; list-style: none; }
+html.ad-chrome .adf-links a{
+  position: relative; display: flex; align-items: center; min-height: 48px;
+  font-size: var(--ad-t-small); font-weight: 400; line-height: 1.4; letter-spacing: .01em;
+  color: inherit; opacity: 1; text-decoration: none; white-space: nowrap; border: 0;
+}
+html.ad-chrome .adf-links a::after{      
+  content: ''; position: absolute; right: 0; top: calc(50% + .7em + 8px);
+  width: 0; height: 1px; background: currentColor; transition: width .3s ease;
+}
+html.ad-chrome .adf-links a:hover::after{ width: 100%; }
+html.ad-chrome .adf-links a[aria-current="page"]::after{ width: 100%; background: var(--ad-accent); }  
+html.ad-chrome .adf-links .adf-sep{ flex: none; width: 1px; height: 16px; background: var(--ad-line-ink-strong); transition: background-color .4s ease; }
+html.ad-chrome .adf-bar[data-ground="washi"] .adf-sep{ background: var(--ad-line-washi-strong); }
+html.ad-chrome .adf-burger,
+html.ad-chrome .adf-menu__close{
+  position: relative; display: flex; flex: none; flex-direction: column; align-items: center; justify-content: center; gap: 7px;
+  width: 48px; height: 48px; margin: 0; margin-inline-end: -13px; padding: 0;
+  background: none; border: 0; border-radius: 0; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+html.ad-chrome .adf-burger span,
+html.ad-chrome .adf-menu__close span{ display: block; width: 22px; height: 1.5px; background: currentColor; }
+html.ad-chrome .adf-menu__close span{ position: absolute; top: calc(50% - .75px); left: calc(50% - 11px); }
+html.ad-chrome .adf-menu__close span:first-child{ transform: rotate(45deg); }
+html.ad-chrome .adf-menu__close span:last-child{ transform: rotate(-45deg); }
+@media (min-width: 1024px){
+  html.ad-chrome .adf-links{ display: flex; }
+  html.ad-chrome .adf-burger{ display: none; }
+}
+html.ad-chrome .adf-menu.adf-menu--open[data-adf-by="ad-chrome"]{ display: flex !important; opacity: 1; }
+@starting-style{
+  html.ad-chrome .adf-menu.adf-menu--open[data-adf-by="ad-chrome"]{ opacity: 0; }
+}
+html.ad-chrome .adf-menu{
+  position: fixed; inset: 0; z-index: 9999; box-sizing: border-box; margin: 0; padding: 0;
+  flex-direction: column; overflow-y: auto; overscroll-behavior: contain;
+  direction: rtl; text-align: right;
+  background: var(--adf-ink); color: var(--ad-on-ink);
+  font-family: var(--font-body, 'Heebo', sans-serif); font-synthesis: none;
+  opacity: 0; transition: opacity .3s ease, display .3s ease allow-discrete;
+}
+html.ad-chrome.adf-lock, html.ad-chrome.adf-lock body{ overflow: hidden !important; }   
+html.ad-chrome .adf-menu__head{
+  display: flex; flex: none; align-items: center; justify-content: space-between;
+  box-sizing: border-box; height: var(--adf-h); padding: 0 var(--adf-x); border-bottom: 1px solid transparent;
+}
+html.ad-chrome .adf-menu__list{ flex: none; margin: 0; padding: 8px var(--adf-x) 0; list-style: none; }
+html.ad-chrome .adf-menu__list li{ margin: 0; padding: 0; list-style: none; }
+html.ad-chrome .adf-menu__list li + li{ border-top: 1px solid var(--ad-line-ink); }
+html.ad-chrome .adf-menu__list a{
+  display: flex; align-items: center; height: 60px;
+  font-family: var(--font-display, 'Masada', serif); font-weight: 600; font-size: 30px; line-height: 1;
+  color: var(--ad-on-ink); opacity: 1; transform: none; text-decoration: none; white-space: nowrap; border: 0;
+}
+html.ad-chrome .adf-menu__cloud{
+  display: flex; flex: none; flex-direction: column; align-items: flex-start; gap: 16px;
+  margin-top: 32px; padding: 0 var(--adf-x);
+}
+html.ad-chrome .adf-menu__cloudlink{
+  display: flex; align-items: center; min-height: 48px;
+  font-size: 18px; font-weight: 400; line-height: 1.4; color: var(--ad-on-ink); text-decoration: none; white-space: nowrap; border: 0;
+}
+html.ad-chrome .adf-menu__social{
+  display: flex; flex: none; gap: 8px; margin-top: auto; padding: 24px var(--adf-x); margin-inline-start: -11px;
+}
+html.ad-chrome .adf-menu__social a{
+  display: flex; align-items: center; justify-content: center; width: 44px; height: 44px;
+  color: var(--ad-on-ink-2); opacity: 1; border: 0; transition: color .3s ease;
+}
+html.ad-chrome .adf-menu__social a:hover{ color: var(--ad-on-ink); }
+html.ad-chrome .adf-menu__social svg{ display: block; width: 22px; height: 22px; max-width: none; }
+@media (min-width: 1024px){
+  html.ad-chrome .adf-menu.adf-menu--open[data-adf-by="ad-chrome"]{ display: none !important; }
+}
+html.ad-chrome .adf-btn{
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  box-sizing: border-box; min-height: 48px; margin: 0; padding: 0 24px;
+  border: 1px solid var(--ad-line-ink-strong); border-radius: var(--ad-r-ui); background: transparent;
+  font-family: var(--font-body, 'Heebo', sans-serif); font-size: var(--ad-t-small); font-weight: 500; line-height: 1.4; letter-spacing: .01em;
+  color: var(--ad-on-ink); opacity: 1; transform: none; text-decoration: none; white-space: nowrap; cursor: pointer;
+  transition: border-color .3s ease, background-color .3s ease;
+}
+html.ad-chrome .adf-btn__arrow{ display: inline-block; font-family: var(--font-english, 'Inter', sans-serif); font-weight: 300; transition: transform .3s ease; }
+html.ad-chrome .adf-btn:hover{ border-color: var(--ad-on-ink); background: rgba(242, 234, 211, .06); }
+html.ad-chrome .adf-btn:hover .adf-btn__arrow{ transform: translateX(-4px); }
+html.ad-chrome .adf-btn:active{ background: rgba(242, 234, 211, .1); }
+@media (min-width: 1024px){
+  html.ad-chrome .adf-btn{ padding: 0 28px; }
+}
+html.ad-chrome .adf-bar a:focus-visible, html.ad-chrome .adf-bar button:focus-visible,
+html.ad-chrome .adf-menu a:focus-visible, html.ad-chrome .adf-menu button:focus-visible,
+html.ad-chrome .adf-btn:focus-visible, html.ad-chrome .adf-lockup:focus-visible{
+  outline: 2px solid var(--ad-structure); outline-offset: 3px; border-radius: 0;
+}
+@media (prefers-reduced-motion: reduce){
+  html.ad-chrome .adf-bar, html.ad-chrome .adf-menu, html.ad-chrome .adf-links a::after, html.ad-chrome .adf-btn, html.ad-chrome .adf-btn__arrow{ transition-duration: .01ms; }
+}
+
+/* ===== fx-cloud ===== */
+/* עמוד קלאוד (עברית ואנגלית), דצמבר 2026. העיצוב של הלוח עצמו לא משתנה; שמות המחלקות של המדידה לא משתנים. */
+
+/* ג2 - גובה מגע של 48 לכפתור ראשי בלוח (היה 40). הצורה והצבע של קלאוד נשארים. */
+html.fx-cloud .lp-card__btn,
+html.fx-cloud .lp-detail__btn{ min-height: 48px; }
+
+/* ב4 - מסך צר (בערך 320): שורת הכפתורים יורדת מתחת לתמונה ולטקסט, ברוחב הכרטיס המלא.
+   בלי שינוי בסימון: השורה ממוקמת בתחתית הכרטיס, והכרטיס שומר לה מקום. */
+@media (max-width: 359px){
+  html.fx-cloud .lp-grid .lp-card{ position: relative; padding-bottom: 60px; }
+  html.fx-cloud .lp-grid .lp-card .lp-card__actions{
+    position: absolute; inset-inline: 0; bottom: 0; margin: 0; padding: 0; gap: 16px;
+  }
+  html.fx-cloud .lp-grid .lp-card .lp-card__actions .lp-card__btn{ flex: 1 1 auto; }
+  html.fx-cloud .lp-grid .lp-card .lp-card__actions .lp-card__more{ flex: none; }
+}
+
+/* ג4 - צבע שני (דבש) שמור לבקרי שישי בלבד. הוא כבר חי בכרטיס בוקר שישי בלוח (שכבת 16.9.2026), וזה היישום היחיד שלו.
+   כאן הוא רק נרשם כאסימון, כדי ששום רכיב אחר לא ישאל אותו. */
+html.fx-cloud{ --fx-honey: #E1A96B; }
+
+/* תיקון פגם קיים שנמצא בבדיקה: הקישור "השכרת החלל" באזור יצירת הקשר הוצג בכחול ברירת מחדל של הדפדפן. */
+html.fx-cloud .cloud-contact .cloud-contact__btn:not([class*="--"]){
+  color: var(--color-washi); border-color: rgba(242,234,211,.28); background: transparent;
+}
+html.fx-cloud .cloud-contact .cloud-contact__btn:not([class*="--"]):hover,
+html.fx-cloud .cloud-contact .cloud-contact__btn:not([class*="--"]):focus-visible{ border-color: #209CB4; color: #209CB4; }
+
+/* ג1 - ניגודיות 4.5 לפחות בכל כפתור ראשי, גם בריחוף (נמדד 21.12.2026):
+   כפתור הכרטיסים בריחוף התכהה ל-#17859B מול טקסט כהה (4.2). עכשיו הוא מתבהר במקום להתכהות.
+   כפתור ההרשמה לעדכונים היה טקסט נייר על טורקיז (2.6). עכשיו טקסט כהה, כמו כפתור הכרטיסים. */
+html.fx-cloud .lp-card:not(.lp-card--morning) .lp-card__btn:not([class*="--"]):hover{ background: #2BADC6; }
+html.fx-cloud .newsletter-cta__btn{ color: #0E1416 !important; }
+/* הכפתור הצף בנייד: אותו תיקון ריחוף, וגובה מגע של 48. השמות והמזהים לא משתנים. */
+html.fx-cloud .cloud-sticky button{ min-height: 48px; }
+html.fx-cloud .cloud-sticky button:hover{ background: #2BADC6; }
+
+/* ===== fx-doors ===== */
+/* ב6 - שלוש הדלתות לארגונים. רכיב אחד, שתי קרקעות: נייר (עמוד הבית) ודיו (עמוד קלאוד).
+   אותה תבנית של בלוק השאלות הנפוצות בשכבה 7: קו דק לרוחב הרשת, כותרת צד, רשימה על קו הבלוק. */
+html.fx .fx-doors{
+  --fxd-ink: var(--ad-on-washi); --fxd-ink-2: var(--ad-on-washi-2); --fxd-line: var(--ad-line-washi);
+  position: relative; box-sizing: border-box; margin: 0;
+  padding: var(--ad-sec-y) max(var(--gutter, 24px), calc((100vw - var(--ad-grid-max)) / 2));
+  background: var(--ad-washi); color: var(--fxd-ink);
+  direction: rtl; text-align: right; font-family: var(--font-body, 'Heebo', sans-serif); font-synthesis: none;
+}
+html.fx .fx-doors--cloud{
+  --fxd-ink: var(--ad-on-ink); --fxd-ink-2: var(--ad-on-ink-2); --fxd-line: var(--ad-line-ink);
+  background: transparent; padding: clamp(56px, 8vw, 96px) 0 0;
+}
+html.fx .fx-doors--home{ padding-top: clamp(40px, 5vw, 72px); }   /* ממשיך את רצועת השותפים שמעליו: נייר על נייר */
+html.fx .fx-doors__inner{ border-top: 1px solid var(--fxd-line); padding-top: 32px; }
+html.fx .fx-doors__title{
+  margin: 0 0 16px; padding: 0;
+  font-family: var(--font-display, 'Masada', serif); font-weight: 600; font-size: var(--ad-t-h2); line-height: 1.08; letter-spacing: 0;
+  color: var(--fxd-ink); text-wrap: balance; text-align: right;
+}
+html.fx .fx-doors--cloud .fx-doors__title{ font-size: var(--ad-t-h3); line-height: 1.2; }
+html.fx .fx-doors__lead{
+  margin: 0 0 var(--ad-head-gap); max-width: 36ch;
+  font-size: var(--ad-t-lead); font-weight: 300; line-height: 1.55; color: var(--fxd-ink-2); opacity: 1; text-wrap: pretty; text-align: right;
+}
+html.fx .fx-doors__list{ margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--fxd-line); }
+html.fx .fx-doors__list li{ margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--fxd-line); }
+html.fx .fx-doors__row{
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; align-items: center;
+  box-sizing: border-box; min-height: 48px; padding: 22px 0;
+  color: var(--fxd-ink); text-decoration: none; border: 0;
+}
+html.fx .fx-doors__name{
+  grid-column: 1; font-family: var(--font-display, 'Masada', serif); font-weight: 600; font-size: var(--ad-t-title); line-height: 1.3;
+}
+html.fx .fx-doors__desc{
+  grid-column: 1; margin-top: 4px; max-width: 56ch;
+  font-size: var(--ad-t-body); font-weight: 300; line-height: 1.7; color: var(--fxd-ink-2); text-wrap: pretty;
+}
+html.fx .fx-doors__arrow{
+  grid-column: 2; grid-row: 1 / span 2; font-family: var(--font-english, 'Inter', sans-serif); font-weight: 300; font-size: 20px; line-height: 1;
+  transition: transform .3s ease;
+}
+html.fx .fx-doors__row:hover .fx-doors__arrow{ transform: translateX(-4px); }
+html.fx .fx-doors__row:hover .fx-doors__name{ text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+html.fx .fx-doors__row:focus-visible{ outline: 2px solid var(--ad-structure); outline-offset: 3px; }
+@media (min-width: 1024px){
+  html.fx .fx-doors__inner{ display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start; }
+  html.fx .fx-doors__head{ grid-column: 1 / 5; }
+  html.fx .fx-doors__lead{ margin-bottom: 0; }
+  html.fx .fx-doors__list{ grid-column: 6 / 13; border-top: 0; margin-top: -32px; }   /* הקו הראשון שלה הוא קו הבלוק */
+  html.fx .fx-doors--cloud .fx-doors__inner{ display: block; }
+  html.fx .fx-doors--cloud .fx-doors__lead{ margin-bottom: var(--ad-head-gap); }
+  html.fx .fx-doors--cloud .fx-doors__list{ border-top: 1px solid var(--fxd-line); margin-top: 0; }
+}
+@media (prefers-reduced-motion: reduce){ html.fx .fx-doors__arrow{ transition: none; } }
+
+/* הגרסה האנגלית (עמוד קלאוד באנגלית): אותו רכיב, משמאל לימין */
+html.fx .fx-doors[lang="en"]{ direction: ltr; text-align: left; font-family: var(--font-body-en, 'Inter', 'Heebo', sans-serif); }
+html.fx .fx-doors[lang="en"] .fx-doors__title,
+html.fx .fx-doors[lang="en"] .fx-doors__lead{ text-align: left; }
+
+/* ===== fx-inner ===== */
+/* שכבה 11 בעמודים שלא היו בהדמיה של נובמבר: עמוד אמן ועמוד הסדנה. */
+html.ad-chrome main.session-page{ padding-top: calc(var(--adf-h) + 40px); }
+/* הכהים הקשיחים של העמודים הפנימיים עוברים לגוון הדיו (שכבה 4) רק דרך המשתנה --color-dark. כהים שנכתבו בקוד כערך קשיח
+   (#111, #211F1B, #1F2A26) הם מעבר נפרד - ראה open-issues.md */
+
+/* ===== fx-nav ===== */
+/* תוספות לפס העליון, דצמבר 2026 (הכרעות ירון בלוח, 21.12). חל גם על הפס של שכבה 5 וגם על העותק שלו בשכבה 11. */
+
+/* ב2 - עמוד הבית, נייד: קישור טקסט "אירועים וכרטיסים" בפס, ליד כפתור התפריט */
+:is(html.ad-nav, html.ad-chrome) .adf-bar__tickets{
+  display: inline-flex; align-items: center; min-height: 48px; margin-inline-start: auto; margin-inline-end: -12px;
+  font-size: 14px; font-weight: 400; line-height: 1.4; letter-spacing: .01em; white-space: nowrap;
+  color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); border: 0;
+}
+@media (min-width: 1024px){
+  :is(html.ad-nav, html.ad-chrome) .adf-bar__tickets{ display: none; }   /* במחשב זה הפריט הראשון בשורת הקישורים */
+}
+@media (max-width: 359px){
+  /* במסך צר מאוד אין מקום לשם, לקישור ולכפתור יחד: נשאר הסמל לבדו */
+  :is(html.ad-nav, html.ad-chrome) .adf-bar:has(.adf-bar__tickets) .adf-lockup__name{ display: none; }
+}
+
+/* עמוד קלאוד באנגלית: אותו פס ואותה תחתית, משמאל לימין */
+:is(html.ad-nav, html.ad-chrome) .adf--ltr,
+:is(html.ad-nav, html.ad-chrome) .adf--ltr .adf-lockup{ direction: ltr; text-align: left; }
+html.ad-chrome .adf--ltr .adf-foot__links a{ background-position: left calc(50% + .7em + 5px); }
+html.ad-chrome .adf--ltr .adf-foot__copy{ direction: ltr; }
+html.ad-chrome .adf-lang[lang="he"]{ font-family: var(--font-body, 'Heebo', sans-serif); letter-spacing: .02em; text-indent: 0; }
+
+/* כרטיס שהגיעו אליו בקפיצה (הכפתור הצף, "למועדים הקרובים") לא נבלע מתחת לפס הקבוע */
+html.ad-chrome .lp-card,
+html.ad-chrome #tickets{ scroll-margin-top: calc(var(--adf-h) + 16px) !important; }
+
+/* התווית "סאונד הילינג/מדיטציית סאונד" (ירון, 21.12) ארוכה מהקודמת. התווית עצמה לא מקוצרת; רק הפריסה מתאימה את עצמה:
+   בתפריט הנייד גודל האות יורד ביחס לרוחב המסך כדי שכל קישור יישאר בשורה אחת,
+   ובפס במחשב הרווח בין הקישורים מצטמצם ברוחבים 1024 עד 1199, כדי שהשורה לא תיצמד לשפת המסך. */
+:is(html.ad-nav, html.ad-chrome) .adf-menu__list a{ font-size: min(30px, 6.4vw); }
+@media (min-width: 1024px) and (max-width: 1199px){
+  :is(html.ad-nav, html.ad-chrome) .adf-links{ gap: 14px; }
+}
+
+/* ===== fx-private ===== */
+/* ב7 - עמוד הסדנה לארגונים: קיצור לטופס בראש העמוד, ושתי הפסקאות על משטח נייר מתחת לצילום. */
+html.fx-private .fx-private__cta{ margin-top: 8px; }
+html.fx-private .hero-private{ min-height: 0; padding-top: calc(var(--adf-h, 56px) + clamp(56px, 12vh, 120px)); padding-bottom: clamp(56px, 10vh, 104px); }
+html.fx-private .fx-private-intro{
+  position: relative; box-sizing: border-box; margin: 0; padding: clamp(48px, 8vw, 96px) var(--gutter, 24px);
+  background: var(--ad-washi); color: var(--ad-on-washi); direction: rtl; text-align: right;
+}
+html.fx-private .fx-private-intro__inner{ max-width: 640px; margin: 0 auto; }
+html.fx-private .fx-private-intro p{
+  margin: 0; font-family: var(--font-body, 'Heebo', sans-serif); font-weight: 300;
+  font-size: clamp(1.0625rem, 1rem + .3vw, 1.25rem); line-height: 1.8; color: var(--ad-on-washi); opacity: 1; text-wrap: pretty;
+}
+html.fx-private .fx-private-intro p + p{ margin-top: 1.4em; }
+
+/* ג1 - כפתור שליחת הטופס: טקסט נייר על ירוק בהיר נמדד 3.5. הירוק הכהה של המותג נותן 7.1. */
+html.fx-private .contact-form__submit{ background: #3B514B; }
+html.fx-private .contact-form__submit:hover{ background: #2F423D; }
