@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-21 18:04",
- "source_asof": "2026-12-21 12:11",
+ "generated": "2026-12-21 21:12",
+ "source_asof": "2026-12-21 20:43",
  "events": {
   "amichai-matias": {
    "event_status": "past",
@@ -1208,7 +1208,7 @@
    "plain_title": true,
    "alts": [
     "ben-aylon-dec",
-    "nitai-hershkovits-dec-early"
+    "eran-tzur-dec"
    ],
    "name_en": "The Hitchhiker's Guide to Classical Music 6.0"
   },
@@ -1404,7 +1404,7 @@
    "wait": true,
    "alts": [
     "ben-aylon-dec",
-    "nitai-hershkovits-dec-early"
+    "eran-tzur-dec"
    ],
    "name_en": "Avishai Cohen"
   },
@@ -1430,13 +1430,13 @@
    "wait": true,
    "alts": [
     "ben-aylon-dec",
-    "nitai-hershkovits-dec-early"
+    "eran-tzur-dec"
    ],
    "name_en": "Eitan Reiter"
   },
   "eran-tzur-dec": {
    "event_status": "scheduled",
-   "sale_status": "sold",
+   "sale_status": "open",
    "visibility": "listed",
    "unlisted_reason": "",
    "name": "ערן צור",
@@ -1444,20 +1444,16 @@
    "dow": "שלישי",
    "time": "20:30",
    "iso": "2026-12-29 20:30",
-   "state": "sold",
-   "left": 0,
+   "state": "open",
+   "left": 2,
    "eventer": "x9p4f",
    "round_slug": "eran-tzur-dec-early",
    "round_state": "sold",
    "round_time": "18:30",
-   "evening_sold": true,
+   "evening_sold": false,
+   "evening_open_slug": "eran-tzur-dec",
    "sib_slug": "eran-tzur-dec-early",
    "sib_time": "18:30",
-   "wait": true,
-   "alts": [
-    "ben-aylon-dec",
-    "nitai-hershkovits-dec-early"
-   ],
    "name_en": "Eran Tzur"
   },
   "nitai-hershkovits-dec": {
@@ -1725,7 +1721,7 @@
    "time": "10:00",
    "iso": "2026-12-25 10:00",
    "state": "open",
-   "left": 64,
+   "left": 62,
    "eventer": "jjt4f",
    "evening_sold": false,
    "evening_open_slug": "ben-aylon-dec",
@@ -1763,10 +1759,10 @@
    "left": 0,
    "eventer": "z4r4f",
    "main_slug": "eran-tzur-dec",
-   "evening_sold": true,
+   "evening_sold": false,
+   "evening_open_slug": "eran-tzur-dec",
    "sib_slug": "eran-tzur-dec",
    "sib_time": "20:30",
-   "wait": true,
    "name_en": "Eran Tzur"
   },
   "rak-house-dec-19": {
