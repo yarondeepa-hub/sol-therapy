@@ -8,6 +8,8 @@
   var frame = wrap && wrap.querySelector('iframe');
   var cover = wrap && wrap.querySelector('.video-cover');
   if (!frame || !cover) return;
+  wrap.classList.add('has-cover');
+  if (getComputedStyle(cover).display === 'none') { wrap.classList.remove('has-cover'); return; }   // קובץ העיצוב לא נטען: הכריכה מוסתרת, והנגן נשאר כמו שהוא
   var SRC = frame.getAttribute('src');
   var bare = frame.cloneNode(false);
   bare.removeAttribute('src');
@@ -26,7 +28,7 @@
    1. ground: copies data-ground of the block under the bar onto the bar (clear / ink / washi)
    2. home: the bar appears together with the old one, at the end of the opening animation
    3. mobile menu: open, close, scroll lock, focus handling, Escape
-   4. home: an "אירועים" link that arrives from an inner page lands on the Cloud block while no event is listed */
+   4. home: a link with an anchor that arrives from another page lands on its block (and "אירועים" on the Cloud block while no event is listed) */
 (function () {
   var root = document.documentElement;
   var bar = document.querySelector('.adf-bar');
@@ -106,12 +108,39 @@
     window.addEventListener('resize', function () { if (window.innerWidth >= 1024) closeMenu(false); });
   }
 
-  /* 4. home: "/#events" from an inner page ------------------------------------------------------- */
-  window.addEventListener('load', function () {
-    if (location.hash !== '#events' || !(root.classList.contains('ad-nav') || root.classList.contains('ad-chrome'))) return;
-    var events = document.getElementById('events'), cloud = document.getElementById('cloud-space');
-    if (events && cloud && !events.offsetHeight) setTimeout(function () { cloud.scrollIntoView(); }, 300);
-  });
+  /* 4. home: landing on an anchor when arriving from another page ------------------------------------
+     The page's scroll library (ScrollTrigger) resets the scroll while it measures the page during load, and the browser's own
+     jump to the anchor is lost in roughly two entries out of three (measured 21.12.2026: /#contact, /#cloud-space).
+     So for about three seconds after load the jump is repeated, instantly, until the target stays in place.
+     Any input from the visitor (wheel, touch, key, pointer) ends it at once. Home only; nothing runs without a hash.
+     "#events" while no event is listed (the block is hidden) lands on the Cloud block, as the links inside the page do. */
+  (function () {
+    if (!root.classList.contains('fx-home') || !location.hash || location.hash.length < 2) return;
+    var hash = location.hash, done = false;
+    var target = function () {
+      var el = null;
+      try { el = document.getElementById(decodeURIComponent(hash.slice(1))); } catch (e) {}
+      if (el && hash === '#events' && !el.offsetHeight) el = document.getElementById('cloud-space');
+      return el;
+    };
+    var stop = function () { done = true; };
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (t) {
+      window.addEventListener(t, stop, { passive: true, once: true, capture: true });
+    });
+    var land = function () {
+      if (done || location.hash !== hash) return;
+      var el = target();
+      if (el) el.scrollIntoView({ block: 'start', behavior: 'instant' });
+    };
+    var run = function () {
+      [60, 400, 1000, 1800, 2800].forEach(function (ms) { setTimeout(land, ms); });
+      setTimeout(stop, 3000);
+      if (window.ScrollTrigger && ScrollTrigger.addEventListener) {
+        ScrollTrigger.addEventListener('refresh', function () { setTimeout(land, 30); });
+      }
+    };
+    if (document.readyState === 'complete') run(); else window.addEventListener('load', run);
+  })();
 })();
 
 /* ===== 40-fx.js ===== */

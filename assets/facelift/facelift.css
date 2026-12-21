@@ -684,11 +684,11 @@ html.ad-reading:not(.ad-buttons) .blog-feed__more-link{padding-inline:0}   /* ad
 /* ===== ad-video ===== */
 /* Layer 9 - ad-video - our own cover for the film (art-direction-spec.md, layer 9).
    Markup: button.video-cover from patches/15-blocks.py ; js/25-blocks.js loads the iframe only on click (autoplay=1, start=45 kept).
-   Cover image: the final frame is Yaron's choice. Default here = a photo that already exists on the site, marked as temporary.
-   Candidates from the film's public thumbnails, by URL only:  html.adv-cover-1 | adv-cover-2 | adv-cover-3  */
+   Cover image: one of the film's three public frames, cropped to 16:9 above the burnt-in subtitle (src/covers/cover-N.jpg).
+   build.py copies the chosen one (SWITCH video_cover) to /assets/facelift/video-cover.jpg. The final choice is Yaron's. */
 
 html.ad-video{
-  --ad-v-img:url("/assets/events/meditation-hall.jpg");   /* זמנית, כמו בהדמיה. ממתין לבחירת ירון מתוך שלוש מועמדות */
+  --ad-v-img:url("/assets/facelift/video-cover.jpg");   /* מועמדת 3 (ההמלצה), עד שירון בוחר. להחלפה: SWITCH['video_cover'] ב-build.py */
   --ad-v-size:cover;
   --ad-v-pos:50% 50%;
   --ad-v-play:72px}
@@ -696,11 +696,13 @@ html.ad-video{
 html.ad-video .video-feature{padding-inline:var(--ad-page-x)}
 html.ad-video .video-feature__wrapper{max-width:none;border-radius:var(--ad-r-ui);overflow:visible}   /* visible: room for the focus ring */
 html.ad-video .video-feature__wrapper iframe{border-radius:var(--ad-r-ui)}
-html.ad-video .video-feature__wrapper:not(.is-playing) iframe{visibility:hidden}
-html.ad-video .video-feature__wrapper.is-playing .video-cover{display:none}
+/* the cover takes over only once the script has run (it adds .has-cover): without the script the player stays as it is today */
+html.ad-video .video-feature__wrapper.has-cover:not(.is-playing) iframe{visibility:hidden}
+html.ad-video .video-feature__wrapper.has-cover:not(.is-playing) .video-cover{display:block !important}
 
 html.ad-video .video-cover{
-  display:block;position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;
+  /* hidden inline in the page (style="display:none"): shown only by the .has-cover rule above */
+  position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;
   -webkit-appearance:none;appearance:none;background:var(--ad-ink-deep);color:var(--ad-washi);
   border-radius:var(--ad-r-ui);overflow:hidden;cursor:pointer;z-index:1}
 html.ad-video .video-cover__img{
@@ -946,6 +948,12 @@ html.ad-chrome .adf-foot__copy{
   font-family: var(--font-english, 'Inter', sans-serif); font-size: var(--ad-t-label); font-weight: 500; line-height: 1.3;
   letter-spacing: .16em; text-transform: uppercase; color: var(--ad-on-ink-2); opacity: 1;
 }
+/* חלופה (SWITCH foot_small, כבויה): שורת קישורים קטנה ליד שורת הזכויות - אודות, יצירת קשר, מדיניות ביטולים */
+html.ad-chrome .adf-foot__small{ display: flex; flex-wrap: wrap; gap: 0 24px; margin: 0 auto 0 24px; padding: 0; list-style: none; }
+html.ad-chrome .adf-foot__small li{ margin: 0; padding: 0; list-style: none; }
+html.ad-chrome .adf-foot__small a{ display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; font-weight: 400; line-height: 1.4;
+  color: var(--ad-on-ink-2); text-decoration: none; border: 0; }
+html.ad-chrome .adf-foot__small a:hover{ color: var(--ad-on-ink); text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
 html.ad-chrome .adf-foot__social{ display: flex; flex: none; gap: 4px; margin-inline-end: -12px; }
 html.ad-chrome .adf-foot__social a{
   display: flex; align-items: center; justify-content: center; width: 44px; height: 44px;
@@ -962,6 +970,7 @@ html.ad-chrome .adf-foot a:focus-visible{ outline: 2px solid var(--ad-structure)
   html.ad-chrome .adf-foot__links a{ min-height: 44px; font-size: 16px; }
   html.ad-chrome .adf-foot__base{ flex-direction: column-reverse; align-items: flex-start; gap: 8px; margin-top: 32px; padding-top: 12px; }
   html.ad-chrome .adf-foot__social{ margin-inline-end: 0; margin-inline-start: -12px; }
+  html.ad-chrome .adf-foot__small{ margin: 0; order: 1; }
 }
 
 /* ---------- home: the new footer sits inside the existing footer block (keeps #contact and the wash above it) ---------- */
@@ -1187,69 +1196,6 @@ html.fx-cloud .newsletter-cta__btn{ color: #0E1416 !important; }
 /* הכפתור הצף בנייד: אותו תיקון ריחוף, וגובה מגע של 48. השמות והמזהים לא משתנים. */
 html.fx-cloud .cloud-sticky button{ min-height: 48px; }
 html.fx-cloud .cloud-sticky button:hover{ background: #2BADC6; }
-
-/* ===== fx-doors ===== */
-/* ב6 - שלוש הדלתות לארגונים. רכיב אחד, שתי קרקעות: נייר (עמוד הבית) ודיו (עמוד קלאוד).
-   אותה תבנית של בלוק השאלות הנפוצות בשכבה 7: קו דק לרוחב הרשת, כותרת צד, רשימה על קו הבלוק. */
-html.fx .fx-doors{
-  --fxd-ink: var(--ad-on-washi); --fxd-ink-2: var(--ad-on-washi-2); --fxd-line: var(--ad-line-washi);
-  position: relative; box-sizing: border-box; margin: 0;
-  padding: var(--ad-sec-y) max(var(--gutter, 24px), calc((100vw - var(--ad-grid-max)) / 2));
-  background: var(--ad-washi); color: var(--fxd-ink);
-  direction: rtl; text-align: right; font-family: var(--font-body, 'Heebo', sans-serif); font-synthesis: none;
-}
-html.fx .fx-doors--cloud{
-  --fxd-ink: var(--ad-on-ink); --fxd-ink-2: var(--ad-on-ink-2); --fxd-line: var(--ad-line-ink);
-  background: transparent; padding: clamp(56px, 8vw, 96px) 0 0;
-}
-html.fx .fx-doors--home{ padding-top: clamp(40px, 5vw, 72px); }   /* ממשיך את רצועת השותפים שמעליו: נייר על נייר */
-html.fx .fx-doors__inner{ border-top: 1px solid var(--fxd-line); padding-top: 32px; }
-html.fx .fx-doors__title{
-  margin: 0 0 16px; padding: 0;
-  font-family: var(--font-display, 'Masada', serif); font-weight: 600; font-size: var(--ad-t-h2); line-height: 1.08; letter-spacing: 0;
-  color: var(--fxd-ink); text-wrap: balance; text-align: right;
-}
-html.fx .fx-doors--cloud .fx-doors__title{ font-size: var(--ad-t-h3); line-height: 1.2; }
-html.fx .fx-doors__lead{
-  margin: 0 0 var(--ad-head-gap); max-width: 36ch;
-  font-size: var(--ad-t-lead); font-weight: 300; line-height: 1.55; color: var(--fxd-ink-2); opacity: 1; text-wrap: pretty; text-align: right;
-}
-html.fx .fx-doors__list{ margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--fxd-line); }
-html.fx .fx-doors__list li{ margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--fxd-line); }
-html.fx .fx-doors__row{
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; align-items: center;
-  box-sizing: border-box; min-height: 48px; padding: 22px 0;
-  color: var(--fxd-ink); text-decoration: none; border: 0;
-}
-html.fx .fx-doors__name{
-  grid-column: 1; font-family: var(--font-display, 'Masada', serif); font-weight: 600; font-size: var(--ad-t-title); line-height: 1.3;
-}
-html.fx .fx-doors__desc{
-  grid-column: 1; margin-top: 4px; max-width: 56ch;
-  font-size: var(--ad-t-body); font-weight: 300; line-height: 1.7; color: var(--fxd-ink-2); text-wrap: pretty;
-}
-html.fx .fx-doors__arrow{
-  grid-column: 2; grid-row: 1 / span 2; font-family: var(--font-english, 'Inter', sans-serif); font-weight: 300; font-size: 20px; line-height: 1;
-  transition: transform .3s ease;
-}
-html.fx .fx-doors__row:hover .fx-doors__arrow{ transform: translateX(-4px); }
-html.fx .fx-doors__row:hover .fx-doors__name{ text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
-html.fx .fx-doors__row:focus-visible{ outline: 2px solid var(--ad-structure); outline-offset: 3px; }
-@media (min-width: 1024px){
-  html.fx .fx-doors__inner{ display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start; }
-  html.fx .fx-doors__head{ grid-column: 1 / 5; }
-  html.fx .fx-doors__lead{ margin-bottom: 0; }
-  html.fx .fx-doors__list{ grid-column: 6 / 13; border-top: 0; margin-top: -32px; }   /* הקו הראשון שלה הוא קו הבלוק */
-  html.fx .fx-doors--cloud .fx-doors__inner{ display: block; }
-  html.fx .fx-doors--cloud .fx-doors__lead{ margin-bottom: var(--ad-head-gap); }
-  html.fx .fx-doors--cloud .fx-doors__list{ border-top: 1px solid var(--fxd-line); margin-top: 0; }
-}
-@media (prefers-reduced-motion: reduce){ html.fx .fx-doors__arrow{ transition: none; } }
-
-/* הגרסה האנגלית (עמוד קלאוד באנגלית): אותו רכיב, משמאל לימין */
-html.fx .fx-doors[lang="en"]{ direction: ltr; text-align: left; font-family: var(--font-body-en, 'Inter', 'Heebo', sans-serif); }
-html.fx .fx-doors[lang="en"] .fx-doors__title,
-html.fx .fx-doors[lang="en"] .fx-doors__lead{ text-align: left; }
 
 /* ===== fx-inner ===== */
 /* שכבה 11 בעמודים שלא היו בהדמיה של נובמבר: עמוד אמן ועמוד הסדנה. */
