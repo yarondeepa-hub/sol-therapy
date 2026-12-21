@@ -70,7 +70,7 @@
           }catch(_){}
           // 14.11.2026: the same sol_src also as an event parameter on the Eventer-intent click events (GA4 custom dimension "sol_src"). Measurement only - links unchanged.
           try{
-            var SOL_EV={eventer_click:1,ticket_click:1,ticket_click_artist:1,sticky_tickets_click:1,recording_to_event:1,artist_to_event:1,share_next_click:1,upcoming_click:1}, g0=window.gtag;
+            var SOL_EV={eventer_click:1,ticket_click:1,ticket_click_artist:1,sticky_tickets_click:1,recording_to_event:1,artist_to_event:1,share_next_click:1,upcoming_click:1,waitlist_click:1}, g0=window.gtag;
             if(solSrc&&typeof g0==='function'&&!g0.solSrcWrap){
               var gw=function(c,n,p){
                 if(c==='event'&&SOL_EV[n]&&arguments.length<4){
