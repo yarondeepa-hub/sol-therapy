@@ -166,7 +166,7 @@ fetch("cloud-events.json?v="+Date.now(),{cache:"no-store"}).then(function(r){ret
   CANON = EV.main_slug || slug;                      // מפתח הערב = הסבב הראשי
   TWO = !!EV.sib_slug;                                // שני סבבים באותו ערב
   var main = DATA.events[CANON];
-  document.getElementById("evTitle").textContent="מדיטציית סאונד עם "+main.name+"\u00a0- רשימת המתנה";
+  document.getElementById("evTitle").textContent=(main.plain_title?"":"מדיטציית סאונד עם ")+main.name+"\u00a0- רשימת המתנה";
   document.getElementById("evWhen").textContent=main.dow+" "+main.date+(TWO?" · שני הסבבים":" · "+main.time);
   var lead=document.getElementById("lead");
   if(TWO){
