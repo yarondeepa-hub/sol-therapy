@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-20 19:43",
- "source_asof": "2026-12-20 19:43",
+ "generated": "2026-12-21 12:23",
+ "source_asof": "2026-12-21 12:11",
  "events": {
   "amichai-matias": {
    "event_status": "past",
@@ -1457,7 +1457,7 @@
   },
   "nitai-hershkovits-dec": {
    "event_status": "scheduled",
-   "sale_status": "open",
+   "sale_status": "sold",
    "visibility": "listed",
    "unlisted_reason": "",
    "name": "ניתאי הרשקוביץ",
@@ -1465,14 +1465,14 @@
    "dow": "רביעי",
    "time": "20:30",
    "iso": "2026-12-30 20:30",
-   "state": "open",
-   "left": 3,
+   "state": "sold",
+   "left": 0,
    "eventer": "d9p4f",
    "round_slug": "nitai-hershkovits-dec-early",
    "round_state": "open",
    "round_time": "18:30",
    "evening_sold": false,
-   "evening_open_slug": "nitai-hershkovits-dec",
+   "evening_open_slug": "nitai-hershkovits-dec-early",
    "sib_slug": "nitai-hershkovits-dec-early",
    "sib_time": "18:30",
    "name_en": "Nitai Hershkovits"
@@ -1720,7 +1720,7 @@
    "time": "10:00",
    "iso": "2026-12-25 10:00",
    "state": "open",
-   "left": 66,
+   "left": 64,
    "eventer": "jjt4f",
    "evening_sold": false,
    "evening_open_slug": "ben-aylon-dec",
@@ -1790,7 +1790,7 @@
    "time": "18:30",
    "iso": "2026-12-30 18:30",
    "state": "open",
-   "left": 92,
+   "left": 90,
    "eventer": "4m74f",
    "main_slug": "nitai-hershkovits-dec",
    "evening_sold": false,
