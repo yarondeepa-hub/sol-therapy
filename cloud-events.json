@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-22 10:47",
- "source_asof": "2026-12-22 10:39",
+ "generated": "2026-12-22 15:10",
+ "source_asof": "2026-12-22 15:08",
  "events": {
   "amichai-matias": {
    "event_status": "past",
@@ -1192,7 +1192,7 @@
   },
   "brain-sister-dec-28": {
    "event_status": "scheduled",
-   "sale_status": "sold",
+   "sale_status": "open",
    "visibility": "listed",
    "unlisted_reason": "",
    "name": "הבריין סיסטר 6.0",
@@ -1200,16 +1200,11 @@
    "dow": "שני",
    "time": "19:30",
    "iso": "2026-12-28 19:30",
-   "state": "sold",
-   "left": 0,
+   "state": "open",
+   "left": 4,
    "eventer": "mlm4f",
-   "evening_sold": true,
-   "wait": true,
-   "plain_title": true,
-   "alts": [
-    "ben-aylon-dec",
-    "eran-tzur-dec-early"
-   ],
+   "evening_sold": false,
+   "evening_open_slug": "brain-sister-dec-28",
    "name_en": "The Hitchhiker's Guide to Classical Music 6.0"
   },
   "astral-dec": {
@@ -1721,7 +1716,7 @@
    "time": "10:00",
    "iso": "2026-12-25 10:00",
    "state": "open",
-   "left": 62,
+   "left": 61,
    "eventer": "jjt4f",
    "evening_sold": false,
    "evening_open_slug": "ben-aylon-dec",
@@ -1756,7 +1751,7 @@
    "time": "18:30",
    "iso": "2026-12-29 18:30",
    "state": "open",
-   "left": 2,
+   "left": 1,
    "eventer": "z4r4f",
    "main_slug": "eran-tzur-dec",
    "evening_sold": false,
@@ -1791,7 +1786,7 @@
    "time": "18:30",
    "iso": "2026-12-30 18:30",
    "state": "open",
-   "left": 89,
+   "left": 83,
    "eventer": "4m74f",
    "main_slug": "nitai-hershkovits-dec",
    "evening_sold": false,
