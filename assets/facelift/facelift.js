@@ -28,7 +28,8 @@
    1. ground: copies data-ground of the block under the bar onto the bar (clear / ink / washi)
    2. home: the bar appears together with the old one, at the end of the opening animation
    3. mobile menu: open, close, scroll lock, focus handling, Escape
-   4. home: a link with an anchor that arrives from another page lands on its block (and "אירועים" on the Cloud block while no event is listed) */
+   4. home: a link with an anchor that arrives from another page lands on its block (and "אירועים" on the Cloud block while no event is listed)
+   5. cloud: "#next" (the menu button "למועדים הקרובים") lands on the dates */
 (function () {
   var root = document.documentElement;
   var bar = document.querySelector('.adf-bar');
@@ -105,7 +106,6 @@
       else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     });
-    window.addEventListener('resize', function () { if (window.innerWidth >= 1024) closeMenu(false); });
   }
 
   /* 4. home: landing on an anchor when arriving from another page ------------------------------------
@@ -139,6 +139,27 @@
         ScrollTrigger.addEventListener('refresh', function () { setTimeout(land, 30); });
       }
     };
+    if (document.readyState === 'complete') run(); else window.addEventListener('load', run);
+  })();
+
+  /* 5. cloud: "#next" lands on the dates ------------------------------------------------------------
+     The menu button "למועדים הקרובים" leads to /cloud#next, and the page has no element with that id, so the visitor
+     stayed at the top of the page. On the Cloud pages only, and only with that exact hash: jump to the dates (#tickets).
+     Repeated briefly while the page settles (images above the dates load late); any input from the visitor ends it. */
+  (function () {
+    if (!root.classList.contains('fx-cloud') || location.hash !== '#next') return;
+    var done = false;
+    var stop = function () { done = true; };
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (t) {
+      window.addEventListener(t, stop, { passive: true, once: true, capture: true });
+    });
+    var land = function () {
+      if (done || location.hash !== '#next') return;
+      var el = document.getElementById('tickets');
+      if (el) el.scrollIntoView({ block: 'start', behavior: 'instant' });
+    };
+    land();
+    var run = function () { [60, 400, 1000].forEach(function (ms) { setTimeout(land, ms); }); setTimeout(stop, 1500); };
     if (document.readyState === 'complete') run(); else window.addEventListener('load', run);
   })();
 })();

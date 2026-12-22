@@ -235,9 +235,11 @@ html.ad-ink .cloud-feature::after{
 /* ---- #000 and #fff leave (the cloud button stays as it is) ---- */
 /* While ad-buttons is off the fills stay; only the text colour moves into the palette. */
 html.ad-ink:not(.ad-buttons) .archive-showcase__cta{ color: var(--color-dark-deep); }
-html.ad-ink:not(.ad-buttons) .newsletter-cta__btn{ color: var(--ad-washi); }
+/* Not on the Cloud pages (fx-cloud): their sign-up form shares these class names but is Cloud's own design - dark text on
+   turquoise, a light border on the dark ground - and stays exactly as it is. */
+html.ad-ink:not(.ad-buttons):not(.fx-cloud) .newsletter-cta__btn{ color: var(--ad-washi); }
 /* The white field. ad-closing rebuilds the form. */
-html.ad-ink:not(.ad-closing) .newsletter-cta__form{
+html.ad-ink:not(.ad-closing):not(.fx-cloud) .newsletter-cta__form{
   background: transparent;
   border-color: var(--ad-line-washi);
 }
@@ -1190,12 +1192,16 @@ html.fx-cloud .cloud-contact .cloud-contact__btn:not([class*="--"]):focus-visibl
 
 /* ג1 - ניגודיות 4.5 לפחות בכל כפתור ראשי, גם בריחוף (נמדד 21.12.2026):
    כפתור הכרטיסים בריחוף התכהה ל-#17859B מול טקסט כהה (4.2). עכשיו הוא מתבהר במקום להתכהות.
-   כפתור ההרשמה לעדכונים היה טקסט נייר על טורקיז (2.6). עכשיו טקסט כהה, כמו כפתור הכרטיסים. */
+   במצב רגיל הכפתורים של העמוד כבר עומדים בסף (טקסט #1a1a1a על #209CB4, יחס 5.4), ולכן לא נוגעים בהם. */
 html.fx-cloud .lp-card:not(.lp-card--morning) .lp-card__btn:not([class*="--"]):hover{ background: #2BADC6; }
-html.fx-cloud .newsletter-cta__btn{ color: #0E1416 !important; }
+/* טופס ההרשמה לעדכונים נשאר בדיוק כמו היום: שני כללים של עמוד הבית בשכבת הגוון (ad-ink.css) הוחרגו מעמודי קלאוד. */
 /* הכפתור הצף בנייד: אותו תיקון ריחוף, וגובה מגע של 48. השמות והמזהים לא משתנים. */
 html.fx-cloud .cloud-sticky button{ min-height: 48px; }
 html.fx-cloud .cloud-sticky button:hover{ background: #2BADC6; }
+
+/* הכפתור הצף קופץ לכרטיס הפתוח הראשון (התסריט של העמוד, 21.12.2026) ומשאיר 16 פיקסלים מעליו.
+   מאז שיש פס עליון קבוע הכרטיס היה נוחת מתחתיו, ולכן הריווח כולל את גובה הפס. המראה לא משתנה. */
+html.fx-cloud.ad-chrome .lp-card{ scroll-margin-top: calc(var(--adf-h) + 16px) !important; }
 
 /* ===== fx-inner ===== */
 /* שכבה 11 בעמודים שלא היו בהדמיה של נובמבר: עמוד אמן ועמוד הסדנה. */
