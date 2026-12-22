@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-22 15:24",
- "source_asof": "2026-12-22 15:08",
+ "generated": "2026-12-22 21:21",
+ "source_asof": "2026-12-22 21:21",
  "events": {
   "amichai-matias": {
    "event_status": "past",
@@ -1421,7 +1421,7 @@
    "wait": true,
    "alts": [
     "ben-aylon-dec",
-    "eran-tzur-dec-early"
+    "nitai-hershkovits-dec-early"
    ],
    "name_en": "Eitan Reiter"
   },
@@ -1439,12 +1439,16 @@
    "left": 0,
    "eventer": "x9p4f",
    "round_slug": "eran-tzur-dec-early",
-   "round_state": "open",
+   "round_state": "sold",
    "round_time": "18:30",
-   "evening_sold": false,
-   "evening_open_slug": "eran-tzur-dec-early",
+   "evening_sold": true,
    "sib_slug": "eran-tzur-dec-early",
    "sib_time": "18:30",
+   "wait": true,
+   "alts": [
+    "ben-aylon-dec",
+    "nitai-hershkovits-dec-early"
+   ],
    "name_en": "Eran Tzur"
   },
   "nitai-hershkovits-dec": {
@@ -1738,7 +1742,7 @@
   },
   "eran-tzur-dec-early": {
    "event_status": "scheduled",
-   "sale_status": "open",
+   "sale_status": "sold",
    "visibility": "listed",
    "unlisted_reason": "",
    "name": "ערן צור סבב מוקדם",
@@ -1746,14 +1750,14 @@
    "dow": "שלישי",
    "time": "18:30",
    "iso": "2026-12-29 18:30",
-   "state": "open",
-   "left": 1,
+   "state": "sold",
+   "left": 0,
    "eventer": "z4r4f",
    "main_slug": "eran-tzur-dec",
-   "evening_sold": false,
-   "evening_open_slug": "eran-tzur-dec-early",
+   "evening_sold": true,
    "sib_slug": "eran-tzur-dec",
    "sib_time": "20:30",
+   "wait": true,
    "name_en": "Eran Tzur"
   },
   "rak-house-dec-19": {
@@ -1782,7 +1786,7 @@
    "time": "18:30",
    "iso": "2026-12-30 18:30",
    "state": "open",
-   "left": 83,
+   "left": 82,
    "eventer": "4m74f",
    "main_slug": "nitai-hershkovits-dec",
    "evening_sold": false,
