@@ -277,6 +277,13 @@ html.ad-nav [data-adf-old="ad-nav"]{ display: none !important; }
 /*<nav-only>*/
 html.ad-nav .scroll-progress{ display: none; }   /* home only; the reading bar of blog articles stays */
 html.ad-nav .adf-bar[data-adf-intro]:not(.adf-bar--in){ opacity: 0; }   /* the bar waits for the opening animation, as today */
+/* the script never ran: 12s after the page has finished arriving (the script tag is its last element) the bar appears by itself,
+   on solid ink - readable over the picture and over light blocks. The script reveals the bar (.adf-bar--in) at most 3.5s after it
+   runs, and then these rules stop matching; so a script up to 8s late never meets them. The menu button needs the script: it stays
+   hidden but keeps its place, so nothing moves if the script arrives even later. */
+html.ad-nav:has(script[src*="/facelift.js"]) .adf-bar[data-adf-intro]:not(.adf-bar--in){ animation: adf-bar-fallback .3s ease 12s forwards; }
+html.ad-nav .adf-bar[data-adf-intro]:not(.adf-bar--in) .adf-burger{ visibility: hidden; }
+@keyframes adf-bar-fallback{ to{ opacity: 1; background-color: var(--adf-ink); color: var(--ad-on-ink); border-bottom-color: var(--ad-line-ink); } }
 /*</nav-only>*/
 
 /* ---------- the bar ---------- */
