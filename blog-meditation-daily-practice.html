@@ -330,6 +330,7 @@
         .article-hero__image-zone img {
             width: min(520px, 95%);
             height: auto;
+            aspect-ratio: 1920 / 815; /* keeps the place of the hero image before it loads - no title jump */
             max-height: 75vh;
             object-fit: contain;
             mix-blend-mode: multiply;
@@ -1019,7 +1020,7 @@
     <!-- ========== HERO ========== -->
     <header class="article-hero">
         <div class="article-hero__image-zone">
-            <img src="assets/blog-guide/hero-dawn-cushion.webp" alt="כרית מדיטציה מול חלון עם נוף הרים בערפל - ציור דיו" loading="eager" aria-hidden="true">
+            <img src="assets/blog-guide/hero-dawn-cushion.webp" srcset="assets/blog-guide/hero-dawn-cushion-1080.webp 1080w, assets/blog-guide/hero-dawn-cushion.webp 1920w" sizes="(max-width: 48rem) min(320px, 80vw), 520px" alt="כרית מדיטציה מול חלון עם נוף הרים בערפל - ציור דיו" width="1920" height="815" loading="eager" aria-hidden="true">
         </div>
         <div class="article-hero__content stagger" id="heroContent">
             <div class="article-hero__kicker">Sol Therapy Blog</div>

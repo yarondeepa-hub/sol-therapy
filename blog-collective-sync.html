@@ -345,6 +345,7 @@
         .article-hero__image-zone img {
             width: min(520px, 95%);
             height: auto;
+            aspect-ratio: 760 / 950; /* keeps the place of the hero image before it loads - no title jump */
             max-height: 75vh;
             object-fit: contain;
             mix-blend-mode: multiply;
@@ -1275,7 +1276,7 @@
     <!-- ========== HERO ========== -->
     <header class="article-hero">
         <div class="article-hero__image-zone">
-            <img src="assets/blog/collective-hero.webp" alt="" loading="eager" aria-hidden="true">
+            <img src="assets/blog/collective-hero.webp" alt="" width="760" height="950" loading="eager" aria-hidden="true">
         </div>
         <div class="article-hero__content stagger" id="heroContent">
             <div class="article-hero__kicker">Sol Therapy Blog</div>

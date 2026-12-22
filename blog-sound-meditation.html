@@ -353,6 +353,7 @@
         .article-hero__image-zone img {
             width: min(520px, 95%);
             height: auto;
+            aspect-ratio: 1920 / 1071; /* keeps the place of the hero image before it loads - no title jump */
             max-height: 75vh;
             object-fit: contain;
             mix-blend-mode: multiply;
@@ -1321,7 +1322,7 @@
     <!-- ========== HERO - Living Washi ========== -->
     <header class="article-hero">
         <div class="article-hero__image-zone">
-            <img src="assets/blog/singing-bowl.webp" alt="" loading="eager" aria-hidden="true">
+            <img src="assets/blog/singing-bowl.webp" srcset="assets/blog/singing-bowl-1080.webp 1080w, assets/blog/singing-bowl.webp 1920w" sizes="(max-width: 48rem) min(320px, 80vw), 520px" alt="" width="1920" height="1071" loading="eager" aria-hidden="true">
         </div>
         <div class="article-hero__content stagger" id="heroContent">
             <div class="article-hero__kicker">Sol Therapy Blog</div>
@@ -1421,7 +1422,7 @@
 
                 <!-- Singing bowl - floats organically into dark text -->
                 <figure class="article-figure sumi-figure sumi-figure--dark figure--inline-float-dark reveal-illustration">
-                    <img src="assets/blog/singing-bowl.webp" alt="Tibetan Singing Bowl - sumi-e" loading="lazy">
+                    <img src="assets/blog/singing-bowl.webp" srcset="assets/blog/singing-bowl-1080.webp 1080w, assets/blog/singing-bowl.webp 1920w" sizes="(max-width: 48rem) min(320px, 80vw), 520px" style="aspect-ratio:1920/1071" alt="Tibetan Singing Bowl - sumi-e" loading="lazy">
                     <figcaption>קערת סאונד טיבטית</figcaption>
                 </figure>
 

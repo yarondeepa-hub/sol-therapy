@@ -348,6 +348,7 @@
         .article-hero__image-zone img {
             width: min(520px, 95%);
             height: auto;
+            aspect-ratio: 2816 / 1536; /* keeps the place of the hero image before it loads - no title jump */
             max-height: 75vh;
             object-fit: contain;
             mix-blend-mode: multiply;
@@ -1073,7 +1074,7 @@
     <!-- ========== HERO ========== -->
     <header class="article-hero">
         <div class="article-hero__image-zone">
-            <img src="assets/blog/sol-therapy-meditation-illustration.jpg" alt="איור אדוות צליל בסגנון sumi-e - מדיטציית סאונד" loading="eager" aria-hidden="true">
+            <img src="assets/blog/sol-therapy-meditation-illustration.jpg" srcset="assets/blog/sol-therapy-meditation-illustration-1080.webp 1080w, assets/blog/sol-therapy-meditation-illustration-1600.webp 1600w" sizes="(max-width: 48rem) min(320px, 80vw), 520px" alt="איור אדוות צליל בסגנון sumi-e - מדיטציית סאונד" width="2816" height="1536" loading="eager" aria-hidden="true">
         </div>
         <div class="article-hero__content stagger" id="heroContent">
             <div class="article-hero__kicker">Sol Therapy Blog</div>
@@ -1115,7 +1116,7 @@
     <!-- Image: Suzanne Dellal -->
     <figure class="article-image reveal">
         <div class="article-image__frame">
-            <img src="assets/blog/sol-therapy-suzanne-dellal.jpg" alt="סול תרפי במרכז סוזן דלל" class="article-image__img" loading="lazy">
+            <img src="assets/blog/sol-therapy-suzanne-dellal.jpg" srcset="assets/blog/sol-therapy-suzanne-dellal-1080.webp 1080w, assets/blog/sol-therapy-suzanne-dellal-1400.webp 1400w" sizes="(max-width: 48rem) 90vw, 640px" alt="סול תרפי במרכז סוזן דלל" class="article-image__img" loading="lazy">
         </div>
         <figcaption class="article-image__caption">סול תרפי במרכז סוזן דלל</figcaption>
     </figure>
@@ -1148,7 +1149,7 @@
     <!-- Image: National Library -->
     <figure class="article-image reveal">
         <div class="article-image__frame">
-            <img src="assets/blog/sol-therapy-national-library.jpg" alt="סול תרפי בספרייה הלאומית ירושלים" class="article-image__img" loading="lazy">
+            <img src="assets/blog/sol-therapy-national-library.jpg" srcset="assets/blog/sol-therapy-national-library-1080.webp 1080w, assets/blog/sol-therapy-national-library-1400.webp 1400w" sizes="(max-width: 48rem) 90vw, 640px" alt="סול תרפי בספרייה הלאומית ירושלים" class="article-image__img" loading="lazy">
         </div>
         <figcaption class="article-image__caption">סול תרפי בספרייה הלאומית ירושלים</figcaption>
     </figure>
@@ -1275,7 +1276,7 @@
     <!-- Image: Amazon at Tel Aviv Museum -->
     <figure class="article-image reveal">
         <div class="article-image__frame">
-            <img src="assets/blog/sol-therapy-amazon-tel-aviv-museum.jpg" alt="סול תרפי עבור הנהלת אמזון במוזיאון תל אביב" class="article-image__img" loading="lazy">
+            <img src="assets/blog/sol-therapy-amazon-tel-aviv-museum.jpg" srcset="assets/blog/sol-therapy-amazon-tel-aviv-museum-1080.webp 1080w, assets/blog/sol-therapy-amazon-tel-aviv-museum-1400.webp 1400w" sizes="(max-width: 48rem) 90vw, 640px" alt="סול תרפי עבור הנהלת אמזון במוזיאון תל אביב" class="article-image__img" loading="lazy">
         </div>
         <figcaption class="article-image__caption">סול תרפי עבור הנהלת אמזון במוזיאון תל אביב</figcaption>
     </figure>
@@ -1311,7 +1312,7 @@
             <!-- Image: Asaf Amdursky -->
             <figure class="article-image reveal">
                 <div class="article-image__frame">
-                    <img src="assets/blog/asaf-amdursky-sound-retreat.jpg" alt="אסף אמדורסקי במדיטציית סאונד ריטריט סול תרפי" class="article-image__img" loading="lazy">
+                    <img src="assets/blog/asaf-amdursky-sound-retreat.jpg" srcset="assets/blog/asaf-amdursky-sound-retreat-1080.webp 1080w, assets/blog/asaf-amdursky-sound-retreat-1400.webp 1400w" sizes="(max-width: 48rem) 90vw, 640px" alt="אסף אמדורסקי במדיטציית סאונד ריטריט סול תרפי" class="article-image__img" loading="lazy">
                 </div>
                 <figcaption class="article-image__caption article-image__caption--dark">אסף אמדורסקי במדיטציית סאונד ריטריט סול תרפי</figcaption>
             </figure>

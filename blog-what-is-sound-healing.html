@@ -1307,10 +1307,11 @@
         }
         /* portrait image: same melt-into-paper mask as the template, closed on all four sides */
         .article-hero__image-zone img {
-            width: auto; max-width: min(520px, 95%); /* on short windows the box hugs the picture, so the mask reaches its real edges */
+            width: min(520px, 95%, 60vh); aspect-ratio: 760 / 950; /* on short windows the box hugs the picture, so the mask reaches its real edges. 60vh = max-height 75vh x 760/950; the size is known before the image arrives, so the title never jumps */
             -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, black 35%, rgba(0,0,0,0.75) 60%, rgba(0,0,0,0.25) 82%, transparent 100%) !important;
             mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, black 35%, rgba(0,0,0,0.75) 60%, rgba(0,0,0,0.25) 82%, transparent 100%) !important;
         }
+        @media (max-width: 48rem) { .article-hero__image-zone img { width: min(520px, 95%, 32vh); } } /* max-height 40vh x 760/950 */
         /* the Hebrew byline starts at the column edge, where the template's scroll-hint line would run through it */
         .article-hero__scroll-hint { display: none; }
         /* initial-letter browsers: the template's 0.08em gap leaves the first word glued to the letter */
