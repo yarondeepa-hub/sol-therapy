@@ -2061,6 +2061,23 @@
    "evening_sold": false,
    "evening_open_slug": "shuzin-jan",
    "name_en": "Shuzin"
+  },
+  "kimel-jan": {
+   "event_status": "scheduled",
+   "sale_status": "open",
+   "visibility": "listed",
+   "unlisted_reason": "",
+   "name": "קארין קימל",
+   "date": "29.1",
+   "dow": "שישי",
+   "time": "10:00",
+   "iso": "2027-01-29 10:00",
+   "state": "open",
+   "left": 130,
+   "eventer": "gaf4f",
+   "evening_sold": false,
+   "evening_open_slug": "kimel-jan",
+   "name_en": "Karin Kimel"
   }
  }
 }
