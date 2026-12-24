@@ -140,7 +140,7 @@
     <meta name="twitter:image" content="https://sol-therapy.com/assets/cloud/card-og.jpg">
 
     <!-- Structured Data: Product (punch card) -->
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"כרטיסיית קלאוד","description":"כרטיסייה לערבי המדיטציה של קלאוד ספייס - קונים פעם אחת, צוללים שוב ושוב. עשר כניסות ב-950 ש\"ח, חמש כניסות ב-550 ש\"ח או שלוש כניסות ב-375 ש\"ח. וגם שובר זוגי למתנה - שתי כניסות ב-270 ש\"ח.","image":"https://sol-therapy.com/assets/cloud/card-og.jpg","url":"https://sol-therapy.com/cloud-card","brand":{"@type":"Organization","name":"Sol Therapy","url":"https://sol-therapy.com"},"offers":[{"@type":"Offer","name":"10 כניסות","price":"950","priceCurrency":"ILS","priceValidUntil":"2026-12-31","availability":"https://schema.org/InStock","url":"https://www.eventer.co.il/w0zff"},{"@type":"Offer","name":"5 כניסות","price":"550","priceCurrency":"ILS","priceValidUntil":"2026-12-31","availability":"https://schema.org/InStock","url":"https://www.eventer.co.il/w0zff"},{"@type":"Offer","name":"3 כניסות","price":"375","priceCurrency":"ILS","priceValidUntil":"2026-12-31","availability":"https://schema.org/InStock","url":"https://www.eventer.co.il/w0zff"},{"@type":"Offer","name":"שובר זוגי למתנה - 2 כניסות","price":"270","priceCurrency":"ILS","priceValidUntil":"2026-12-31","availability":"https://schema.org/InStock","url":"https://www.eventer.co.il/w0zff"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"כרטיסיית קלאוד","description":"כרטיסייה לערבי המדיטציה של קלאוד ספייס - קונים פעם אחת, צוללים שוב ושוב. עשר כניסות ב-950 ש\"ח, חמש כניסות ב-550 ש\"ח או שלוש כניסות ב-375 ש\"ח.","image":"https://sol-therapy.com/assets/cloud/card-og.jpg","url":"https://sol-therapy.com/cloud-card","brand":{"@type":"Organization","name":"Sol Therapy","url":"https://sol-therapy.com"},"offers":[{"@type":"Offer","name":"10 כניסות","price":"950","priceCurrency":"ILS","priceValidUntil":"2026-12-31","availability":"https://schema.org/InStock","url":"https://www.eventer.co.il/w0zff"},{"@type":"Offer","name":"5 כניסות","price":"550","priceCurrency":"ILS","priceValidUntil":"2026-12-31","availability":"https://schema.org/InStock","url":"https://www.eventer.co.il/w0zff"},{"@type":"Offer","name":"3 כניסות","price":"375","priceCurrency":"ILS","priceValidUntil":"2026-12-31","availability":"https://schema.org/InStock","url":"https://www.eventer.co.il/w0zff"}]}</script>
 
     <!-- Structured Data: BreadcrumbList -->
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"בית","item":"https://sol-therapy.com"},{"@type":"ListItem","position":2,"name":"CLOUD SPACE","item":"https://sol-therapy.com/cloud"},{"@type":"ListItem","position":3,"name":"כרטיסיית קלאוד","item":"https://sol-therapy.com/cloud-card"}]}</script>
@@ -280,6 +280,9 @@
             .buy-gift-note b{font-weight:500;opacity:1}
     .buy-gift-note{border-inline-start-width:3px;font-size:1rem;opacity:.9}
             .gift-voucher{max-width:42ch;margin:0 auto 1.9rem;padding:1.5rem 0 1.6rem;text-align:center}
+            .gift-voucher__link{display:inline-block;margin-top:.9rem;padding:.6rem 1.6rem;border:1px solid var(--color-cloud);border-radius:6px;color:var(--color-washi);font-size:.95rem;text-decoration:none}
+            .gift-steps__title{text-align:center;margin:0 0 1.1rem}
+            .gift-voucher__link:hover,.gift-voucher__link:focus-visible{background:rgba(32,156,180,.14)}
             .gift-voucher__kicker{font-family:var(--font-body);font-size:.78rem;letter-spacing:.08em;
         color:var(--color-cloud);margin-bottom:.5rem}
             .gift-voucher__title{font-family:var(--font-display);font-size:1.3rem;font-weight:600;
@@ -608,14 +611,16 @@
             <h2 class="gift-band__title">מתנה של שקט</h2>
             <p class="gift-band__text">שלוש, חמש או עשר מדיטציות סאונד עמוקות, בערבים שהם בוחרים. אתם קונים, הם מחליטים מתי.</p>
             <div class="gift-voucher">
-                <h3 class="gift-voucher__title">שובר זוגי</h3>
-                <p class="gift-voucher__line">ערב אחד לשניים, או שני ערבים לאחד</p>
+                <h3 class="gift-voucher__title">שובר מתנה לשניים</h3>
+                <p class="gift-voucher__line">ערב אחד, שני כרטיסים. אתם כותבים ברכה ובוחרים מתי&nbsp;המייל&nbsp;יגיע&nbsp;אליהם.</p>
                 <div class="gift-voucher__price">270 ש"ח</div>
+                <a class="gift-voucher__link" href="/cloud-gift">לשובר המתנה</a>
             </div>
+            <h3 class="gift-voucher__title gift-steps__title">איך נותנים כרטיסייה במתנה</h3>
             <ul class="gift-steps">
-            <li><span>1</span><div>קונים כרטיסייה או שובר זוגי כאן בעמוד.</div></li>
+            <li><span>1</span><div>קונים כרטיסייה כאן בעמוד.</div></li>
             <li><span>2</span><div>בפרטי ההזמנה ממלאים את הפרטים שלו - שם, טלפון ומייל.</div></li>
-            <li><span>3</span><div>הכרטיסייה או השובר מגיעים אליו, הוא בוחר ערב מהליינאפ ונכנס.</div></li>
+            <li><span>3</span><div>הכרטיסייה מגיעה אליו, הוא בוחר ערב מהליינאפ ונכנס.</div></li>
           </ul>
         </div>
 

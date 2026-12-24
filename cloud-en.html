@@ -1951,6 +1951,9 @@
             text-decoration-color:rgba(16,105,122,.55)}
         }
         @media(min-width:980px){.cloud-cardstrip{grid-area:cardstrip;margin-top:2.5rem}}
+        /* 12.2026: שני קישורים - כרטיסייה ושובר מתנה */
+        .cloud-cardstrip--two{flex-wrap:wrap;gap:.9rem}
+        @media(max-width:560px){.cloud-cardstrip--two{flex-direction:column;align-items:center;gap:.8rem}.cloud-cardstrip__dash{display:none}}
         /* ===== תוקף - בדל הכרטיס (15.11.2026) ===== */
         .cloud-cardstrip__valid{position:relative;flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:.12rem;margin-inline-start:.45rem;padding-inline-start:1.3rem;line-height:1.1;text-align:center}
         .cloud-cardstrip__valid::before{content:'';position:absolute;inset-inline-start:0;top:-.75rem;bottom:-.75rem;width:3px;background:radial-gradient(circle,rgba(242,234,211,.55) 0 1.25px,transparent 1.5px) 50% 0/3px 7px repeat-y}
@@ -1963,10 +1966,14 @@
           .cloud-cardstrip__valid-d{display:block;margin-top:.12rem;font-size:1.62rem;color:#B23A2B}
         }
         </style>
-        <div class="cloud-cardstrip">
+        <div class="cloud-cardstrip cloud-cardstrip--two">
             <a class="cloud-cardstrip__link" href="/cloud-card-en">
                 <span class="cloud-cardstrip__dot" aria-hidden="true"></span>
-                <span>We have a <span style="white-space:nowrap">multi-entry</span> card / gift voucher - <span class="cloud-cardstrip__more">click for details</span></span>
+                <span>We have a <span style="white-space:nowrap">multi-entry</span> card<span class="cloud-cardstrip__dash"> - </span><span class="cloud-cardstrip__more">details</span></span>
+            </a>
+            <a class="cloud-cardstrip__link" href="/cloud-gift-en">
+                <span class="cloud-cardstrip__dot" aria-hidden="true"></span>
+                <span>Gift voucher for two<span class="cloud-cardstrip__dash"> - </span><span class="cloud-cardstrip__more">details</span></span>
             </a>
         </div>
 
