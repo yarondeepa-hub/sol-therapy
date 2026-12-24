@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <!-- Google tag (gtag.js) - GA4 + Google Ads. Loaded after LCP to free mobile bandwidth; events queue in dataLayer so nothing is lost. -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      // 14.11.2026: test traffic -> traffic_type=internal for the GA4 internal-traffic filter (localhost / 127.0.0.1, or qa-test / lead-mail-test in the URL; kept for the rest of the visit). Measurement only.
+      try{var solQA=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)||/qa-test|lead-mail-test/i.test(location.search);try{if(solQA)sessionStorage.setItem('solQA','1');else solQA=sessionStorage.getItem('solQA')==='1';}catch(_){}if(solQA)gtag('set',{traffic_type:'internal'});}catch(_){}
+      gtag('config', 'G-C5VRCQ9M6V');
+      gtag('config', 'AW-1040664815');
+      (function(){
+        function loadGtag(){ if(window.__gtagLoaded) return; window.__gtagLoaded=1;
+          var s=document.createElement('script'); s.async=true;
+          s.src='https://www.googletagmanager.com/gtag/js?id=G-C5VRCQ9M6V';
+          document.head.appendChild(s); }
+        if(document.readyState==='complete'){ setTimeout(loadGtag,1); }
+        else { window.addEventListener('load', function(){ ('requestIdleCallback' in window) ? requestIdleCallback(loadGtag,{timeout:3000}) : setTimeout(loadGtag,1500); }); }
+        ['scroll','pointerdown','keydown','touchstart'].forEach(function(e){ window.addEventListener(e, loadGtag, {once:true, passive:true}); });
+      })();
+    </script>
+    <!-- Meta Pixel 902345231064039 - deferred like gtag above; events queue in the fbq stub so nothing is lost. -->
+    <script>
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[]}(window);
+      fbq('init', '902345231064039');
+      fbq('track', 'PageView');
+      fbq('track', 'ViewContent', {content_name: 'gift-voucher'});
+      (function(){
+        function loadFbq(){ if(window.__fbqLoaded) return; window.__fbqLoaded=1;
+          var s=document.createElement('script'); s.async=true;
+          s.src='https://connect.facebook.net/en_US/fbevents.js';
+          document.head.appendChild(s); }
+        if(document.readyState==='complete'){ setTimeout(loadFbq,1); }
+        else { window.addEventListener('load', function(){ ('requestIdleCallback' in window) ? requestIdleCallback(loadFbq,{timeout:3000}) : setTimeout(loadFbq,1500); }); }
+        ['scroll','pointerdown','keydown','touchstart'].forEach(function(e){ window.addEventListener(e, loadFbq, {once:true, passive:true}); });
+      })();
+    </script>
+    <!-- Outbound Eventer tagging: utm + saved fbclid on live clicks only (JSON-LD untouched). Fails open. -->
+    <script>
+      (function(){
+        try{
+          var KEY='solAttr', attr={};
+          try{ attr=JSON.parse(sessionStorage.getItem(KEY)||'{}'); }catch(_){ attr={}; }
+          try{
+            var qs=new URLSearchParams(location.search), changed=false;
+            qs.forEach(function(v,k){ if(k==='fbclid'||k.indexOf('utm_')===0){ attr[k]=v; changed=true; } });
+            if(changed) sessionStorage.setItem(KEY,JSON.stringify(attr));
+          }catch(_){}
+          // sol_src = source/medium of the first entry to the site (landing UTM, else referrer, else direct).
+          // A custom param for our own reporting - NOT utm. utm_* is never added or changed here (5.9.2026 incident).
+          // sessionStorage = first entry of this visit (a real source replaces direct); localStorage = first non-direct entry, kept 30 days.
+          var solSrc='';
+          try{
+            var SK='solSrc', now=Date.now(), cur='', ss='', ls=null, rh='';
+            var sq=new URLSearchParams(location.search), us=(sq.get('utm_source')||'').trim(), um=(sq.get('utm_medium')||'').trim();
+            try{ rh=document.referrer?new URL(document.referrer).hostname.toLowerCase():''; }catch(_){ rh=''; }
+            var internal=!!rh&&(rh===location.hostname||/(^|\.)(sol-therapy\.com|eventer\.co\.il)$/.test(rh));
+            if(us){ cur=us+'/'+(um||'(not set)'); }
+            else if(rh&&!internal){
+              var se=rh.match(/(^|\.)(google|bing|yahoo|duckduckgo|yandex|baidu|ecosia)\./);
+              cur=se?se[2]+'/organic':rh.replace(/^(www|m|l|lm|mobile)\./,'')+'/referral';
+            }
+            else if(!rh){ cur='(direct)/(none)'; }
+            cur=cur.slice(0,100);
+            try{ ss=sessionStorage.getItem(SK)||''; }catch(_){}
+            if(cur&&(!ss||(ss==='(direct)/(none)'&&cur!==ss))){ ss=cur; try{ sessionStorage.setItem(SK,ss); }catch(_){} }
+            try{ ls=JSON.parse(localStorage.getItem(SK)||'null'); if(!ls||!ls.v||!(now-ls.t<2592e6)) ls=null; }catch(_){ ls=null; }
+            if(!ls&&cur&&cur!=='(direct)/(none)'){ ls={v:cur,t:now}; try{ localStorage.setItem(SK,JSON.stringify(ls)); }catch(_){} }
+            solSrc=(ss&&ss!=='(direct)/(none)')?ss:(ls?ls.v:(ss||'(direct)/(none)'));
+          }catch(_){}
+          // 14.11.2026: the same sol_src also as an event parameter on the Eventer-intent click events (GA4 custom dimension "sol_src"). Measurement only - links unchanged.
+          try{
+            var SOL_EV={eventer_click:1,ticket_click:1,ticket_click_artist:1,sticky_tickets_click:1,recording_to_event:1,artist_to_event:1,share_next_click:1,upcoming_click:1}, g0=window.gtag;
+            if(solSrc&&typeof g0==='function'&&!g0.solSrcWrap){
+              var gw=function(c,n,p){
+                if(c==='event'&&SOL_EV[n]&&arguments.length<4){
+                  var q={}; if(p&&typeof p==='object'){ for(var k in p){ if(Object.prototype.hasOwnProperty.call(p,k)) q[k]=p[k]; } }
+                  if(!q.sol_src) q.sol_src=solSrc;
+                  return g0.call(this,c,n,q);
+                }
+                return g0.apply(this,arguments);
+              };
+              gw.solSrcWrap=1; window.gtag=gw;
+            }
+          }catch(_){}
+          document.addEventListener('click',function(e){
+            try{
+              if(!e.target||!e.target.closest) return;
+              var a=e.target.closest('a[href*="eventer.co.il"]'); if(!a) return;
+              var u=new URL(a.href,location.href);
+              var set=function(k,v){ if(v&&!u.searchParams.has(k)) u.searchParams.set(k,v); };
+              set('utm_source',attr.utm_source);
+              set('utm_medium',attr.utm_medium);
+              set('utm_campaign',attr.utm_campaign);
+              set('utm_content',attr.utm_content);
+              set('utm_term',attr.utm_term);
+              var solPage=/(^|\/)share\//.test(location.pathname)?'share':(location.pathname.split('/').pop()||'index').replace(/\.html?$/,'');
+              if(!solPage||solPage==='index') solPage='home'; else if(solPage==='cloud-card') solPage='card';
+              set('sol_page',solPage);
+              var card=a.closest('[data-slug]');
+              var slug=(card&&card.getAttribute('data-slug'))||(location.pathname.split('/').pop()||'index').replace(/\.html?$/,'')||'index';
+              set('ref',slug); var solCode=(u.pathname.replace(/\/+$/,'').split('/').pop()||''); var solLoc=a.closest('.sp-sticky')?'sticky':(a.closest('.sp-cta')||a.classList.contains('sp-cta'))?'share-cta':a.closest('.lp-detail')?'panel':a.closest('.lp-card')?'card':'other'; try{ if(typeof window.gtag==='function'){ window.gtag('event','eventer_click',{event_category:'cloud_outbound',source_page:solPage,event_slug:slug,event_code:solCode,artist:slug.replace(/-(b|early)$/,''),click_location:solLoc,page_path:location.pathname}); } }catch(_g){}
+              set('fbclid',attr.fbclid);
+              set('sol_src',solSrc);
+              a.href=u.toString();
+            }catch(_){}
+          },true);
+        }catch(_){}
+      })();
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex,nofollow">
+    <title>שובר מתנה לשניים | קלאוד ספייס</title>
+    <meta name="description" content="שובר מתנה לערב מדיטציית סאונד לשניים בקלאוד ספייס, תל אביב, 270 ש&quot;ח. כותבים ברכה, בוחרים מתי לשלוח, ומקבלי המתנה בוחרים ערב.">
+    <link rel="canonical" href="https://sol-therapy.com/cloud-gift">
+    <link rel="alternate" hreflang="he" href="https://sol-therapy.com/cloud-gift">
+    <link rel="alternate" hreflang="en" href="https://sol-therapy.com/cloud-gift-en">
+    <link rel="alternate" hreflang="x-default" href="https://sol-therapy.com/cloud-gift">
+    <meta property="og:title" content="שובר מתנה לשניים | קלאוד ספייס">
+    <meta property="og:description" content="שובר מתנה לערב מדיטציית סאונד לשניים בקלאוד ספייס, תל אביב, 270 ש&quot;ח. כותבים ברכה, בוחרים מתי לשלוח, ומקבלי המתנה בוחרים ערב.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sol-therapy.com/cloud-gift">
+    <meta property="og:image" content="https://sol-therapy.com/assets/cloud/share/og-cloud-dec.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="קלאוד ספייס - מדיטציות סאונד בתל אביב">
+    <meta property="og:locale" content="he_IL">
+    <meta property="og:site_name" content="Sol Therapy">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "שובר מתנה לשניים - קלאוד ספייס", "description": "שובר מתנה לערב מדיטציית סאונד לשניים בקלאוד ספייס, תל אביב, 270 ש\"ח. כותבים ברכה, בוחרים מתי לשלוח, ומקבלי המתנה בוחרים ערב.", "image": "https://sol-therapy.com/assets/cloud/share/og-cloud-dec.jpg", "brand": {"@type": "Brand", "name": "CLOUD SPACE"}, "offers": {"@type": "Offer", "price": "270", "priceCurrency": "ILS", "availability": "https://schema.org/InStock", "url": "https://sol-therapy.com/cloud-gift"}}</script>
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        @font-face{font-family:'Masada';src:url('fonts/Masada-Medium.woff2') format('woff2'),url('fonts/Masada-Medium.otf') format('opentype');font-weight:500;font-display:swap}
+        @font-face{font-family:'Masada';src:url('fonts/Masada-Demi.woff2') format('woff2'),url('fonts/Masada-Demi.otf') format('opentype');font-weight:600;font-display:swap}
+        *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+        [hidden]{display:none!important}
+        :root{
+            --color-dark:#1a1a1a;--color-washi:#F2EAD3;--color-muted:#949495;--color-cloud:#209CB4;--color-error:#E8A28F;
+            --font-display:'Masada',serif;--font-body:'Heebo',sans-serif;--font-english:'Inter',sans-serif;
+        }
+        html{overflow-x:hidden;color-scheme:dark}
+        body{font-family:var(--font-body);font-weight:300;background:var(--color-dark);color:var(--color-washi);-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden}
+        body::before{content:'';position:fixed;inset:0;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E");pointer-events:none;z-index:9997}
+
+        .event-page{max-width:680px;margin:0 auto;padding:4rem 1.5rem 3rem}
+        .event-page__back{display:inline-flex;align-items:center;gap:.5rem;font-size:.85rem;color:var(--color-muted);text-decoration:none;margin-bottom:3rem;transition:color .3s ease}
+        .event-page__back:hover{color:var(--color-washi)}
+        .cloud-logo{text-align:center;margin:0 auto 2rem}
+        .cloud-logo__seal{display:block;width:auto;height:160px;margin:0 auto;opacity:.97}
+        .card-hero{text-align:center}
+        .card-hero__title{font-family:var(--font-display);font-size:clamp(2rem,1.5rem + 3vw,3.2rem);font-weight:600;line-height:1.15;margin-bottom:1.2rem}
+        .card-hero__sub{font-size:1rem;line-height:1.85;opacity:.78;max-width:46ch;margin:0 auto;text-wrap:balance}
+
+        /* רצועת המתנה - כמו בעמוד הכרטיסייה */
+        .gift-band{margin:2.8rem auto 0;border:1px solid rgba(32,156,180,.3);border-radius:10px;background:rgba(32,156,180,.05);padding:2.2rem 2rem;max-width:60ch;text-align:center}
+        .gift-voucher{margin:0 auto 1.9rem;text-align:center}
+        .gift-voucher__title{font-family:var(--font-display);font-size:1.5rem;font-weight:600;line-height:1.2;margin:0 0 .4rem}
+        .gift-voucher__price{font-weight:700;font-size:2.1rem;line-height:1.2;color:var(--color-cloud);margin-top:.35rem}
+        .gift-voucher__line{font-size:.95rem;line-height:1.75;opacity:.8}
+        .gift-voucher__valid{margin-top:.4rem}
+        .gift-steps{list-style:none;margin:0 auto;max-width:42ch;text-align:start}
+        .gift-steps li{display:flex;gap:.75rem;align-items:flex-start;margin-bottom:.85rem;font-size:.95rem;line-height:1.75}
+        .gift-steps li:last-child{margin-bottom:0}
+        .gift-steps span{flex:0 0 auto;width:23px;height:23px;border-radius:50%;border:1px solid rgba(32,156,180,.55);color:var(--color-cloud);font-size:.73rem;display:flex;align-items:center;justify-content:center;margin-top:.2rem}
+        .gift-steps div{opacity:.85;text-wrap:pretty}
+
+        .card-section{margin-top:3.6rem}
+        .card-section__title{font-family:var(--font-display);font-weight:500;font-size:1.6rem;text-align:center}
+        .card-section__title::after{content:'';display:block;width:42px;height:2px;background:var(--color-cloud);border-radius:2px;opacity:.85;margin:.95rem auto 0}
+        .card-section__title:focus{outline:none}
+
+        /* הטופס */
+        .gift-form{max-width:60ch;margin:2rem auto 0;background:rgba(242,234,211,.035);border:1px solid rgba(242,234,211,.16);border-radius:10px;padding:2rem 2rem 1.8rem}
+        .gift-form fieldset{border:0;min-width:0;margin:0 0 1.5rem;padding:0 0 1.5rem;border-bottom:1px solid rgba(242,234,211,.12)}
+        .gift-form fieldset:last-of-type{margin-bottom:1.2rem}
+        .gift-form legend{font-family:var(--font-display);font-weight:600;font-size:1.15rem;margin-bottom:1rem;padding:0}
+        .field{margin-bottom:1.1rem}
+        .field:last-child{margin-bottom:0}
+        .field-row{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}
+        .field-row .field{margin-bottom:0;min-width:0}
+        .field label{display:block;font-size:.95rem;font-weight:400;margin-bottom:.4rem;color:rgba(242,234,211,.88)}
+        .field__opt{font-weight:300;color:rgba(242,234,211,.65)}
+        .field input,.field select,.field textarea{display:block;width:100%;min-width:0;min-height:48px;padding:.7rem .9rem;border:1px solid rgba(242,234,211,.4);border-radius:7px;background:rgba(242,234,211,.07);font-family:var(--font-body);font-weight:400;font-size:1rem;color:var(--color-washi)}
+        .field textarea{min-height:7.2rem;line-height:1.7;resize:vertical}
+        .field input[type=email]{direction:ltr;text-align:right}
+        .field input[type=date]{-webkit-appearance:none;appearance:none}
+        .field select option{background:#242424;color:var(--color-washi)}
+        .field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--color-cloud);outline-offset:1px}
+        .field [aria-invalid=true]{border-color:var(--color-error)}
+        .field__hint{font-size:.875rem;line-height:1.65;color:rgba(242,234,211,.72);margin-top:.4rem;text-wrap:pretty}
+        .field__hint--key{border-inline-start:3px solid rgba(32,156,180,.6);padding-inline-start:.8rem;margin-top:.7rem;color:rgba(242,234,211,.9)}
+        .field__count{font-size:.8rem;color:rgba(242,234,211,.65);margin-top:.35rem;text-align:end;font-variant-numeric:tabular-nums}
+        .field__count bdi{direction:ltr;display:inline-block}
+        .field__err{font-size:.875rem;font-weight:400;line-height:1.6;color:var(--color-error);margin-top:.4rem}
+        .field__err:empty{display:none}
+        .gift-form__terms{font-size:.95rem;line-height:1.75;opacity:.85;margin-bottom:1.2rem;text-wrap:pretty}
+        .btn-main{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;background:var(--color-cloud);color:var(--color-dark);border:0;border-radius:999px;padding:.8rem 1.6rem;font-family:var(--font-body);font-size:1.05rem;font-weight:700;text-decoration:none;cursor:pointer;transition:background .25s ease}
+        .btn-main:hover{background:#35b0c8}
+        .btn-main[aria-disabled=true]{opacity:.6;cursor:wait}
+        .btn-main:focus-visible,.btn-text:focus-visible,a:focus-visible{outline:2px solid var(--color-washi);outline-offset:3px}
+        .gift-form__status{font-size:.95rem;font-weight:400;line-height:1.65;color:var(--color-error);text-align:center;margin-top:1rem}
+        .gift-form__status:empty{display:none}
+        .gift-form__privacy{font-size:.8rem;color:rgba(242,234,211,.65);line-height:1.75;margin-top:1.2rem}
+        .gift-form__privacy a{color:var(--color-washi)}
+
+        /* מסך התשלום */
+        .pay{max-width:60ch;margin:0 auto;text-align:center}
+        .pay__card{margin-top:2rem;border:1px solid rgba(32,156,180,.3);border-radius:10px;background:rgba(32,156,180,.05);padding:2rem}
+        .pay__lead{font-size:1rem;line-height:1.85;margin:0 auto 1.6rem;max-width:42ch;text-wrap:balance}
+        .pay__sum{text-align:start;border-top:1px solid rgba(242,234,211,.14)}
+        .pay__sum div{display:flex;gap:1rem;padding:.8rem 0;border-bottom:1px solid rgba(242,234,211,.14);font-size:.95rem;line-height:1.6}
+        .pay__sum dt{flex:0 0 6.2rem;color:rgba(242,234,211,.7)}
+        .pay__sum dd{min-width:0;overflow-wrap:anywhere;font-weight:400}
+        .pay__note{border-inline-start:3px solid rgba(32,156,180,.6);padding-inline-start:.95rem;margin:1.6rem 0;font-size:1rem;line-height:1.8;text-align:start;overflow-wrap:anywhere}
+        .pay__note b{font-weight:700}
+        .btn-text{display:inline-block;margin-top:1rem;min-height:44px;padding:.4rem .8rem;background:none;border:0;font-family:var(--font-body);font-size:.95rem;color:var(--color-washi);opacity:.85;text-decoration:underline;text-underline-offset:.3em;cursor:pointer}
+
+        .archive-footer{margin-top:3.5rem;padding-top:1.5rem;border-top:1px solid rgba(242,234,211,.08);text-align:center}
+        .archive-footer__links{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:.5rem .75rem;font-family:var(--font-english);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase}
+        .archive-footer__link{color:var(--color-muted);text-decoration:none}
+        .archive-footer__link:hover{color:var(--color-washi)}
+        .archive-footer__sep{color:var(--color-muted);opacity:.3}
+
+        @media(max-width:600px){
+            .event-page{padding:3rem 1.25rem}
+            .event-page__back{margin-bottom:2rem}
+            .cloud-logo__seal{height:132px}
+            .gift-band,.pay__card{padding:1.8rem 1.2rem}
+            .gift-form{padding:1.6rem 1.2rem}
+        }
+        @media(max-width:360px){.field-row{grid-template-columns:1fr;gap:1.1rem}}
+        @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+        .gift-top{display:flex;justify-content:space-between;align-items:center}
+    </style>
+</head>
+<body>
+    <main class="event-page">
+        <div class="gift-top"><a href="/cloud" class="event-page__back">&rarr; חזרה לעמוד קלאוד</a><a href="/cloud-gift-en" class="event-page__back" hreflang="en">EN</a></div>
+
+        <div class="cloud-logo">
+            <img class="cloud-logo__seal" src="assets/cloud/cloud-logo-full.png" alt="CLOUD SPACE" width="284" height="624">
+        </div>
+
+        <div id="giftIntro">
+            <header class="card-hero">
+                <h1 class="card-hero__title">שובר מתנה לשניים</h1>
+                <p class="card-hero__sub">ערב מדיטציית סאונד לשניים בקלאוד ספייס, תל&nbsp;אביב. אתם קונים, הם מחליטים&nbsp;מתי.</p>
+            </header>
+
+            <div class="gift-band">
+                <div class="gift-voucher">
+                    <h2 class="gift-voucher__title">ערב אחד, שני כרטיסים</h2>
+                    <div class="gift-voucher__price">270 ש"ח</div>
+                    <p class="gift-voucher__line gift-voucher__valid">בתוקף עד 31.12.2027</p>
+                </div>
+                <ol class="gift-steps">
+                    <li><span aria-hidden="true">1</span><div>ממלאים כאן למי המתנה, מה לכתוב ומתי&nbsp;לשלוח.</div></li>
+                    <li><span aria-hidden="true">2</span><div>משלמים באיוונטר, על הפרטים&nbsp;שלכם.</div></li>
+                    <li><span aria-hidden="true">3</span><div>במועד שבחרתם יוצא אליהם מייל עם קוד אישי, והם בוחרים&nbsp;ערב.</div></li>
+                </ol>
+            </div>
+        </div>
+
+        <section class="card-section" id="giftFormSection" aria-labelledby="formTitle">
+            <h2 class="card-section__title" id="formTitle" tabindex="-1">פרטי המתנה</h2>
+
+            <form class="gift-form" id="giftForm" novalidate data-endpoint="https://docs.google.com/forms/d/e/1FAIpQLSdy5-LLyM5v4JHmjxX7bzYLT7I-IZvGvsZdrT6JBqIvKhBAxA/formResponse" data-pay-url="https://www.eventer.co.il/1cf4f">
+                <fieldset>
+                    <legend>למי המתנה</legend>
+                    <div class="field">
+                        <label for="recipient_name">שם מקבלי המתנה</label>
+                        <input type="text" id="recipient_name" name="recipient_name" maxlength="60" required autocomplete="off" aria-describedby="recipient_name_hint recipient_name_err">
+                        <p class="field__hint" id="recipient_name_hint">אפשר גם שני שמות, למשל נועה ויואב.</p>
+                        <p class="field__err" id="recipient_name_err"></p>
+                    </div>
+                    <div class="field">
+                        <label for="recipient_email">המייל שאליו יישלח השובר</label>
+                        <input type="email" id="recipient_email" name="recipient_email" maxlength="120" required autocomplete="off" inputmode="email" aria-describedby="recipient_email_err">
+                        <p class="field__err" id="recipient_email_err"></p>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>ממי המתנה</legend>
+                    <div class="field">
+                        <label for="sender_name">השם שלכם, כפי שיופיע במייל</label>
+                        <input type="text" id="sender_name" name="sender_name" maxlength="60" required autocomplete="name" aria-describedby="sender_name_err">
+                        <p class="field__err" id="sender_name_err"></p>
+                    </div>
+                    <div class="field">
+                        <label for="buyer_email">המייל שלכם</label>
+                        <input type="email" id="buyer_email" name="buyer_email" maxlength="120" required autocomplete="email" inputmode="email" aria-describedby="buyer_email_hint buyer_email_err">
+                        <p class="field__err" id="buyer_email_err"></p>
+                        <p class="field__hint field__hint--key" id="buyer_email_hint">חייבים למלא את אותו מייל גם בתשלום באיוונטר. לפיו אנחנו מחברים בין התשלום לשובר, ובלעדיו השובר לא&nbsp;יישלח.</p>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>הברכה שלכם</legend>
+                    <div class="field">
+                        <label for="message">כמה מילים אישיות <span class="field__opt">(לא חובה)</span></label>
+                        <textarea id="message" name="message" maxlength="300" rows="4" aria-describedby="message_count"></textarea>
+                        <p class="field__count" id="message_count"><bdi dir="ltr"><span id="messageLen">0</span> / 300</bdi> תווים</p>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>מתי לשלוח</legend>
+                    <div class="field-row">
+                        <div class="field">
+                            <label for="send_date">תאריך</label>
+                            <input type="date" id="send_date" name="send_date" max="2027-11-30" required aria-describedby="send_date_err send_hint">
+                            <p class="field__err" id="send_date_err"></p>
+                        </div>
+                        <div class="field">
+                            <label for="send_time">שעה</label>
+                            <select id="send_time" name="send_time" required aria-describedby="send_time_err send_hint">
+                                <option value="">בחרו שעה</option>
+                                <option value="08:00">08:00</option>
+                                <option value="08:30">08:30</option>
+                                <option value="09:00">09:00</option>
+                                <option value="09:30">09:30</option>
+                                <option value="10:00">10:00</option>
+                                <option value="10:30">10:30</option>
+                                <option value="11:00">11:00</option>
+                                <option value="11:30">11:30</option>
+                                <option value="12:00">12:00</option>
+                                <option value="12:30">12:30</option>
+                                <option value="13:00">13:00</option>
+                                <option value="13:30">13:30</option>
+                                <option value="14:00">14:00</option>
+                                <option value="14:30">14:30</option>
+                                <option value="15:00">15:00</option>
+                                <option value="15:30">15:30</option>
+                                <option value="16:00">16:00</option>
+                                <option value="16:30">16:30</option>
+                                <option value="17:00">17:00</option>
+                                <option value="17:30">17:30</option>
+                                <option value="18:00">18:00</option>
+                                <option value="18:30">18:30</option>
+                                <option value="19:00">19:00</option>
+                                <option value="19:30">19:30</option>
+                                <option value="20:00">20:00</option>
+                                <option value="20:30">20:30</option>
+                                <option value="21:00">21:00</option>
+                            </select>
+                            <p class="field__err" id="send_time_err"></p>
+                        </div>
+                    </div>
+                    <p class="field__hint" id="send_hint">החל ממחר ועד 30.11.2027, לפי שעון ישראל. השובר בתוקף עד 31.12.2027, והתוקף לא מתארך אם בוחרים מועד שליחה&nbsp;מאוחר.</p>
+                </fieldset>
+
+                <p class="gift-form__terms">השובר תקף להזמנה אחת של שני כרטיסים לאותו ערב, לפי המקומות הפנויים. הזמנה של כרטיס אחד בלבד מנצלת את השובר כולו. השובר מיועד לערבי המדיטציה של קלאוד. סדנאות וריטריטים לא&nbsp;כלולים.</p>
+                <button type="submit" class="btn-main" id="submitBtn">המשך לתשלום</button>
+                <p class="gift-form__status" id="formStatus" role="alert"></p>
+                <p class="gift-form__privacy">הפרטים נשמרים אצלנו כדי לשלוח את השובר ולטפל בהזמנה. המייל של מקבלי המתנה ישמש רק לשליחת השובר ולטיפול בו, ולא יצורף לניוזלטר. טעיתם במייל, או שאתם רוצים לעיין בפרטים או למחוק אותם? כתבו&nbsp;לנו: <a href="mailto:the.sol.therapy@gmail.com"><bdi dir="ltr">the.sol.therapy@gmail.com</bdi></a><br><a href="/cancellation-policy" target="_blank" rel="noopener">מדיניות&nbsp;ביטולים</a></p>
+            </form>
+        </section>
+
+        <section class="pay" id="payScreen" aria-labelledby="payTitle" hidden>
+            <h1 class="card-section__title" id="payTitle" tabindex="-1">שלב אחרון: תשלום</h1>
+            <div class="pay__card">
+                <p class="pay__lead">הפרטים נשלחו. השובר יישלח במועד שבחרתם, אחרי שהתשלום יושלם. אם התשלום ייקלט אצלנו אחרי המועד הזה, השובר יישלח באותו יום או&nbsp;למחרת.</p>
+                <dl class="pay__sum">
+                    <div><dt>למי</dt><dd id="sumName" dir="auto"></dd></div>
+                    <div><dt>יישלח אל</dt><dd><bdi id="sumEmail" dir="ltr"></bdi></dd></div>
+                    <div><dt>מועד השליחה</dt><dd id="sumWhen"></dd></div>
+                    <div><dt>לתשלום</dt><dd>270 ש"ח</dd></div>
+                </dl>
+                <p class="pay__note">בעמוד התשלום ממלאים את הפרטים שלכם, עם אותו מייל בדיוק: <b><bdi id="sumBuyer" dir="ltr"></bdi></b></p>
+                <a class="btn-main" id="payLink" href="#">לתשלום באיוונטר</a>
+                <button type="button" class="btn-text" id="editBtn">לתיקון הפרטים</button>
+            </div>
+        </section>
+
+        <footer class="archive-footer">
+            <div class="archive-footer__links">
+                <a href="/" class="archive-footer__link">home</a>
+                <span class="archive-footer__sep">-</span>
+                <a href="/cloud" class="archive-footer__link">cloud</a>
+                <span class="archive-footer__sep">-</span>
+                <a href="https://www.instagram.com/cloudspacetlv/" target="_blank" rel="noopener" class="archive-footer__link">instagram</a>
+            </div>
+        </footer>
+    </main>
+<script>
+(function(){
+  'use strict';
+  var $=function(id){return document.getElementById(id);};
+  var form=$('giftForm'), btn=$('submitBtn'), statusEl=$('formStatus');
+  var MAX_DATE='2027-11-30', TIMEOUT_MS=20000;
+  var ORDER=['recipient_name','recipient_email','sender_name','buyer_email','message','send_date','send_time'];
+  // מזהי השדות בטופס CLOUD Gift Intake
+  var FIELDS={gift_id:1621477238,recipient_name:2023827245,recipient_email:638143788,sender_name:1797228484,buyer_email:1711791843,message:895783176,send_date:1852014150,send_time:1799581396};
+  var busy=false, tried=false;
+
+  // מזהה אחד לכל טעינת עמוד: ניסיון חוזר ותיקון פרטים נשלחים עם אותו gift_id, והשרת אמור לעדכן את אותה רשומה.
+  function uuid(){
+    if(window.crypto&&crypto.randomUUID) return crypto.randomUUID();
+    // randomUUID לא קיים בדפדפנים ישנים ובכתובת שאינה מאובטחת (למשל בדיקה מהטלפון ברשת המקומית)
+    var b=crypto.getRandomValues(new Uint8Array(16)); b[6]=b[6]&15|64; b[8]=b[8]&63|128;
+    var h=Array.prototype.map.call(b,function(x){return ('0'+x.toString(16)).slice(-2);}).join('');
+    return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20);
+  }
+  var giftId=uuid();
+
+  // מחר לפי שעון ישראל, גם כשהמחשב באזור זמן אחר
+  function minDate(){
+    var p={}; new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Jerusalem',year:'numeric',month:'2-digit',day:'2-digit'})
+      .formatToParts(new Date()).forEach(function(x){p[x.type]=x.value;});
+    return new Date(Date.UTC(+p.year,+p.month-1,+p.day+1)).toISOString().slice(0,10);
+  }
+  function he(d){var a=d.split('-');return +a[2]+'.'+ +a[1]+'.'+a[0];}
+  $('send_date').min=minDate();
+
+  function val(n){return form.elements[n].value.trim();}
+  function errorFor(n){
+    var v=val(n);
+    if(n==='recipient_name') return v?'':'צריך למלא למי המתנה.';
+    if(n==='sender_name') return v?'':'צריך למלא את השם שלכם.';
+    if(n==='recipient_email'||n==='buyer_email'){
+      if(!v) return n==='buyer_email'?'צריך למלא את המייל שלכם.':'צריך למלא את המייל שאליו יישלח השובר.';
+      return /^[^@\s,;]+@[^@\s,;]+\.[^@\s,;.]{2,}$/.test(v)?'':'נראה שכתובת המייל לא שלמה. אפשר לבדוק אותה?';
+    }
+    if(n==='message') return v.length>300?'הברכה ארוכה מדי. אפשר עד 300 תווים.':'';
+    if(n==='send_date'){
+      if(form.elements[n].validity.badInput) return 'התאריך לא שלם.';
+      if(!v) return 'צריך לבחור תאריך.';
+      if(v<minDate()) return 'אפשר לבחור תאריך החל ממחר, '+he(minDate())+'.';
+      return v>MAX_DATE?'אפשר לבחור תאריך עד '+he(MAX_DATE)+'.':'';
+    }
+    if(n==='send_time') return v?'':'צריך לבחור שעה.';
+    return '';
+  }
+  function show(n){
+    var m=errorFor(n), e=$(n+'_err'), f=form.elements[n];
+    if(e&&e.textContent!==m) e.textContent=m;
+    if(m) f.setAttribute('aria-invalid','true'); else f.removeAttribute('aria-invalid');
+    return !m;
+  }
+  ORDER.forEach(function(n){
+    form.elements[n].addEventListener(n==='send_time'?'change':'input',function(){ if(tried) show(n); });
+  });
+  function count(){ $('messageLen').textContent=form.elements.message.value.length; }
+  form.elements.message.addEventListener('input',count); count();
+
+  function setBusy(b){
+    busy=b; btn.setAttribute('aria-disabled',b?'true':'false');
+    form.setAttribute('aria-busy',b?'true':'false');
+    if(b) btn.textContent='שולחים את הפרטים...';
+  }
+
+  function post(data){
+    var ctl=new AbortController(), t=setTimeout(function(){ctl.abort();},TIMEOUT_MS);
+    var url=form.getAttribute('data-endpoint')||'/gift-test', o={method:'POST',signal:ctl.signal};
+    if(url.indexOf('https://docs.google.com/forms/')===0){
+      // טופס גוגל: התשובה אטומה לדפדפן, ולכן כשל רשת מתגלה כאן וכל השאר בריצה היומית (תשלום בלי טופס = לבדיקה)
+      var q=new URLSearchParams(); for(var k in FIELDS) q.append('entry.'+FIELDS[k],data[k]);
+      o.mode='no-cors'; o.body=q;
+      return fetch(url,o).finally(function(){clearTimeout(t);});
+    }
+    o.headers={'Content-Type':'application/json'}; o.body=JSON.stringify(data);
+    return fetch(url,o).then(function(r){
+      if(!r.ok) throw new Error('http '+r.status);
+      return r.json();                                   // תשובה שאינה JSON נחשבת כשל
+    }).then(function(j){
+      if(!j||j.ok===false||j.error) throw new Error('rejected');
+      return j;
+    }).finally(function(){clearTimeout(t);});
+  }
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault(); if(busy) return;
+    tried=true; statusEl.textContent='';
+    var bad=ORDER.filter(function(n){return !show(n);});
+    if(bad.length){ form.elements[bad[0]].focus(); return; }
+    var data={gift_id:giftId}; ORDER.forEach(function(n){data[n]=val(n);});
+    setBusy(true);
+    post(data).then(function(){
+      setBusy(false); btn.textContent='המשך לתשלום'; pay(data);
+    }).catch(function(){
+      setBusy(false); btn.textContent='לנסות שוב';
+      statusEl.textContent='השליחה לא הצליחה. מה שמילאתם נשאר כאן, ואפשר לנסות שוב.';
+    });
+  });
+
+  function screen(isPay){
+    $('giftIntro').hidden=isPay; $('giftFormSection').hidden=isPay; $('payScreen').hidden=!isPay;
+    var h=$(isPay?'payTitle':'formTitle'); h.focus({preventScroll:true});
+    if(isPay) window.scrollTo(0,0); else h.scrollIntoView();
+  }
+  function pay(d){
+    $('sumName').textContent=d.recipient_name; $('sumEmail').textContent=d.recipient_email;
+    $('sumWhen').textContent=he(d.send_date)+' בשעה '+d.send_time; $('sumBuyer').textContent=d.buyer_email;
+    $('payLink').href=form.getAttribute('data-pay-url')||'#';
+    screen(true);
+    try{ if(typeof gtag==='function') gtag('event','gift_details_sent',{page:location.pathname}); }catch(_){}
+  }
+  $('editBtn').addEventListener('click',function(){ screen(false); });
+})();
+</script>
+</body>
+</html>
