@@ -1820,8 +1820,8 @@
   "atar-miner-jan": {
    "event_status": "scheduled",
    "sale_status": "open",
-   "visibility": "listed",
-   "unlisted_reason": "",
+   "visibility": "unlisted",
+   "unlisted_reason": "הוסר מהאתר 24.12 (ירון)",
    "name": "עטר מיינר",
    "date": "7.1",
    "dow": "חמישי",
