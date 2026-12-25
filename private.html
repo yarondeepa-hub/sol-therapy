@@ -226,7 +226,7 @@
                 "name": "איפה המפגש מתקיים - אתם מגיעים למשרד או שצריך מקום מיוחד?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "יש שלל אפשרויות - מהגעה למשרד, במידה שיש חלל מתאים, ועד אירועי חוץ וריטריטים. אנו בקשר עם מוסדות תרבות ומלונות מובילים לאירועים מחוץ למשרד."
+                    "text": "יש שלל אפשרויות - מהגעה למשרד, במידה שיש חלל מתאים, דרך מפגש אצלנו בקלאוד ספייס, ועד אירועי חוץ וריטריטים. אנו בקשר עם מוסדות תרבות ומלונות מובילים לאירועים מחוץ למשרד."
                 }
             },
             {
@@ -1160,44 +1160,6 @@
             letter-spacing: 0.04em;
             color: rgba(242, 234, 211, 0.4);
         }
-        .plexus-container {
-            position: relative;
-            width: 100%;
-            height: 600px;
-            background: radial-gradient(ellipse at 50% 50%, #1a1917 0%, var(--color-dark-deep) 70%);
-            border-radius: 2px;
-            overflow: hidden;
-        }
-        .plexus-canvas {
-            position: absolute;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-        }
-        .plexus-labels {
-            position: absolute;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            pointer-events: none;
-        }
-        .node-label {
-            position: absolute;
-            top: 0; left: 0;
-            font-family: var(--font-display);
-            font-size: 36px;
-            font-weight: 500;
-            letter-spacing: 0.02em;
-            color: rgba(242, 234, 211, 0.55);
-            white-space: nowrap;
-            pointer-events: none;
-            transition: color 600ms ease-in-out, text-shadow 600ms ease-in-out;
-            will-change: transform;
-            user-select: none;
-            -webkit-user-select: none;
-        }
-        .node-label.hovered {
-            color: rgba(242, 234, 211, 0.95);
-            text-shadow: 0 0 12px rgba(184, 149, 107, 0.3);
-        }
         .lineup-footnote {
             font-family: var(--font-body);
             font-weight: 300;
@@ -1211,16 +1173,7 @@
         .lineup-section.lineup--active .lineup-footnote {
             opacity: 0.5;
         }
-        @media (max-width: 768px) {
-            .plexus-container { height: 620px; }
-            .node-label { font-size: 17px; letter-spacing: 0.01em; }
-        }
-        @media (max-width: 480px) {
-            .plexus-container { height: 580px; }
-            .node-label { font-size: 16px; }
-        }
         @media (prefers-reduced-motion: reduce) {
-            .node-label { transition: none; }
             .lineup__intro,
             .plexus-header,
             .lineup-footnote {
@@ -1800,7 +1753,10 @@
     </style>
 <script defer src="/assets/clean-url.js"></script>
 <!--fx--><link rel="stylesheet" href="/assets/facelift/facelift.css?v=815350ed">
-<!--/fx--></head>
+<!--/fx--><link rel="stylesheet" href="/assets/facelift/private-facelift.css?v=b57809e5">
+<link rel="stylesheet" href="/assets/facelift/private-additions.css?v=caca9b5f">
+<link rel="stylesheet" href="/assets/facelift/artists-strings.css?v=97dd9088">
+</head>
 <body>
 
     <!-- NAVIGATION -->
@@ -1828,7 +1784,7 @@
             <div class="hero-private__content fade-in">
                 <p class="hero-private__kicker">Corporate Programs</p>
                 <h1 class="hero-private__title">סדנה לעובדים - מדיטציית סאונד וסאונד הילינג אצלכם בארגון</h1>
-                <p class="hero-private__eventline-sub" style="color:var(--color-washi);font-size:.98rem;font-weight:400;opacity:.85;margin:calc(var(--space-m) * -0.55) auto var(--space-m)">סדנאות לארגונים ולחברות - אצלכם במשרד, בכנס או ביום הגיבוש</p>
+                <p class="hero-private__eventline-sub" style="color:var(--color-washi);font-size:.98rem;font-weight:400;opacity:.85;margin:calc(var(--space-m) * -0.55) auto var(--space-m)">סדנאות לארגונים ולחברות - אצלכם במשרד, בכנס, ביום הגיבוש, או אצלנו בקלאוד ספייס</p>
 <!--fxh:1-->            <!--fx-->    <a class="adf-btn fx-private__cta" href="#contact">לתיאום סדנה<span class="adf-btn__arrow" aria-hidden="true">&larr;</span></a>
             <!--/fx--></div>
         </section><!--fx-->
@@ -1843,9 +1799,34 @@
         ======================================== -->
         <section class="lineup-section fade-in" aria-label="ליינאפ אמנים">
             <div class="plexus-header"><h3>רשת האמנים שלנו</h3></div>
-            <div class="plexus-container" id="plexusContainer">
-                <canvas class="plexus-canvas" id="plexusCanvas"></canvas>
-                <div class="plexus-labels" id="plexusLabels"></div>
+            <div class="wall-scroll" tabindex="0" role="region" aria-label="רשת האמנים שלנו">
+            <ul class="artists-wall">
+                <li class="artists-wall__item"><picture><source type="image/webp" srcset="assets/artists-wall/avishai-cohen-dec-320.webp 320w, assets/artists-wall/avishai-cohen-dec.webp 640w" sizes="(min-width: 1120px) 190px, (min-width: 700px) 17vw, 29vw"><img src="assets/artists-wall/avishai-cohen-dec.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></picture><span class="artists-wall__name">אבישי כהן</span></li>
+                <li class="artists-wall__item"><picture><source type="image/webp" srcset="assets/artists-wall/talmudi-nov-320.webp 320w, assets/artists-wall/talmudi-nov.webp 640w" sizes="(min-width: 1120px) 190px, (min-width: 700px) 17vw, 29vw"><img src="assets/artists-wall/talmudi-nov.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></picture><span class="artists-wall__name">אייל תלמודי</span></li>
+                <li class="artists-wall__item"><picture><source type="image/webp" srcset="assets/artists-wall/eitan-reiter-jan-320.webp 320w, assets/artists-wall/eitan-reiter-jan.webp 640w" sizes="(min-width: 1120px) 190px, (min-width: 700px) 17vw, 29vw"><img src="assets/artists-wall/eitan-reiter-jan.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></picture><span class="artists-wall__name">איתן רייטר</span></li>
+                <li class="artists-wall__item"><picture><source type="image/webp" srcset="assets/artists-wall/haleta-oct-320.webp 320w, assets/artists-wall/haleta-oct.webp 640w" sizes="(min-width: 1120px) 190px, (min-width: 700px) 17vw, 29vw"><img src="assets/artists-wall/haleta-oct.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></picture><span class="artists-wall__name">אנה הלטה</span></li>
+                <li class="artists-wall__item"><picture><source type="image/webp" srcset="assets/artists-wall/astral-duo-320.webp 320w, assets/artists-wall/astral-duo.webp 640w" sizes="(min-width: 1120px) 190px, (min-width: 700px) 17vw, 29vw"><img src="assets/artists-wall/astral-duo.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></picture><span class="artists-wall__name">אסטרל פרוג'קשן</span></li>
+                <li class="artists-wall__item"><picture><source type="image/webp" srcset="assets/artists-wall/amdursky-full-320.webp 320w, assets/artists-wall/amdursky-full.webp 640w" sizes="(min-width: 1120px) 190px, (min-width: 700px) 17vw, 29vw"><img src="assets/artists-wall/amdursky-full.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></picture><span class="artists-wall__name">אסף אמדורסקי</span></li>
+                <li class="artists-wall__item"><picture><source type="image/webp" srcset="assets/artists-wall/asaf-talmudi-oct-320.webp 320w, assets/artists-wall/asaf-talmudi-oct.webp 640w" sizes="(min-width: 1120px) 190px, (min-width: 700px) 17vw, 29vw"><img src="assets/artists-wall/asaf-talmudi-oct.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></picture><span class="artists-wall__name">אסף תלמודי</span></li>
+                <li class="artists-wall__item"><picture><source type="image/webp" srcset="assets/artists-wall/echo-oct-320.webp 320w, assets/artists-wall/echo-oct.webp 640w" sizes="(min-width: 1120px) 190px, (min-width: 700px) 17vw, 29vw"><img src="assets/artists-wall/echo-oct.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></picture><span class="artists-wall__name">אקו</span></li>
+                <li class="artists-wall__item"><picture><source type="image/webp" srcset="assets/artists-wall/ben-aylon-dec-320.webp 320w, assets/artists-wall/ben-aylon-dec.webp 640w" sizes="(min-width: 1120px) 190px, (min-width: 700px) 17vw, 29vw"><img src="assets/artists-wall/ben-aylon-dec.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></picture><span class="artists-wall__name">בן אילון</span></li>
+                <li class="artists-wall__item"><picture><source type="image/webp" srcset="assets/artists-wall/darwish-nov-320.webp 320w, assets/artists-wall/darwish-nov.webp 640w" sizes="(min-width: 1120px) 190px, (min-width: 700px) 17vw, 29vw"><img src="assets/artists-wall/darwish-nov.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></picture><span class="artists-wall__name">דרוויש</span></li>
+                <li class="artists-wall__item"><picture><source type="image/webp" srcset="assets/artists-wall/hadas-kleinman-oct-320.webp 320w, assets/artists-wall/hadas-kleinman-oct.webp 640w" sizes="(min-width: 1120px) 190px, (min-width: 700px) 17vw, 29vw"><img src="assets/artists-wall/hadas-kleinman-oct.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></picture><span class="artists-wall__name">הדס קליינמן</span></li>
+                <li class="artists-wall__item"><picture><source type="image/webp" srcset="assets/artists-wall/ico-full-320.webp 320w, assets/artists-wall/ico-full.webp 640w" sizes="(min-width: 1120px) 190px, (min-width: 700px) 17vw, 29vw"><img src="assets/artists-wall/ico-full.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></picture><span class="artists-wall__name">התזמורת הקאמרית הישראלית</span></li>
+                <li class="artists-wall__item"><picture><source type="image/webp" srcset="assets/artists-wall/daskal-320.webp 320w, assets/artists-wall/daskal.webp 640w" sizes="(min-width: 1120px) 190px, (min-width: 700px) 17vw, 29vw"><img src="assets/artists-wall/daskal.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></picture><span class="artists-wall__name">יונתן דסקל</span></li>
+                <li class="artists-wall__item"><picture><source type="image/webp" srcset="assets/artists-wall/fine-dec-320.webp 320w, assets/artists-wall/fine-dec.webp 640w" sizes="(min-width: 1120px) 190px, (min-width: 700px) 17vw, 29vw"><img src="assets/artists-wall/fine-dec.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></picture><span class="artists-wall__name">יוסי פיין</span></li>
+                <li class="artists-wall__item"><picture><source type="image/webp" srcset="assets/artists-wall/raz-wide-320.webp 320w, assets/artists-wall/raz-wide.webp 640w" sizes="(min-width: 1120px) 190px, (min-width: 700px) 17vw, 29vw"><img src="assets/artists-wall/raz-wide.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></picture><span class="artists-wall__name">יחזקאל רז</span></li>
+                <li class="artists-wall__item"><picture><source type="image/webp" srcset="assets/artists-wall/yitzhak-ventura-jan-320.webp 320w, assets/artists-wall/yitzhak-ventura-jan.webp 640w" sizes="(min-width: 1120px) 190px, (min-width: 700px) 17vw, 29vw"><img src="assets/artists-wall/yitzhak-ventura-jan.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></picture><span class="artists-wall__name">יצחק ונטורה</span></li>
+                <li class="artists-wall__item"><picture><source type="image/webp" srcset="assets/artists-wall/maya-belsitzman-dec-320.webp 320w, assets/artists-wall/maya-belsitzman-dec.webp 640w" sizes="(min-width: 1120px) 190px, (min-width: 700px) 17vw, 29vw"><img src="assets/artists-wall/maya-belsitzman-dec.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></picture><span class="artists-wall__name">מאיה בלזיצמן</span></li>
+                <li class="artists-wall__item"><picture><source type="image/webp" srcset="assets/artists-wall/mark-eliyahu-320.webp 320w, assets/artists-wall/mark-eliyahu.webp 640w" sizes="(min-width: 1120px) 190px, (min-width: 700px) 17vw, 29vw"><img src="assets/artists-wall/mark-eliyahu.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></picture><span class="artists-wall__name">מארק אליהו</span></li>
+                <li class="artists-wall__item"><picture><source type="image/webp" srcset="assets/artists-wall/nitai-hershkovits-dec-320.webp 320w, assets/artists-wall/nitai-hershkovits-dec.webp 640w" sizes="(min-width: 1120px) 190px, (min-width: 700px) 17vw, 29vw"><img src="assets/artists-wall/nitai-hershkovits-dec.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></picture><span class="artists-wall__name">ניתאי הרשקוביץ</span></li>
+                <li class="artists-wall__item"><picture><source type="image/webp" srcset="assets/artists-wall/zisling-oct-320.webp 320w, assets/artists-wall/zisling-oct.webp 640w" sizes="(min-width: 1120px) 190px, (min-width: 700px) 17vw, 29vw"><img src="assets/artists-wall/zisling-oct.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></picture><span class="artists-wall__name">ספי ציזלינג</span></li>
+                <li class="artists-wall__item"><picture><source type="image/webp" srcset="assets/artists-wall/atar-square-320.webp 320w, assets/artists-wall/atar-square.webp 640w" sizes="(min-width: 1120px) 190px, (min-width: 700px) 17vw, 29vw"><img src="assets/artists-wall/atar-square.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></picture><span class="artists-wall__name">עטר מיינר</span></li>
+                <li class="artists-wall__item"><picture><source type="image/webp" srcset="assets/artists-wall/smadar-dec-320.webp 320w, assets/artists-wall/smadar-dec.webp 640w" sizes="(min-width: 1120px) 190px, (min-width: 700px) 17vw, 29vw"><img src="assets/artists-wall/smadar-dec.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></picture><span class="artists-wall__name">עמרי סמדר</span></li>
+                <li class="artists-wall__item"><picture><source type="image/webp" srcset="assets/artists-wall/freedom-fighters-dec-320.webp 320w, assets/artists-wall/freedom-fighters-dec.webp 640w" sizes="(min-width: 1120px) 190px, (min-width: 700px) 17vw, 29vw"><img src="assets/artists-wall/freedom-fighters-dec.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></picture><span class="artists-wall__name">פרידום פייטרס</span></li>
+                <li class="artists-wall__item"><picture><source type="image/webp" srcset="assets/artists-wall/ra-mochiach-nov-320.webp 320w, assets/artists-wall/ra-mochiach-nov.webp 640w" sizes="(min-width: 1120px) 190px, (min-width: 700px) 17vw, 29vw"><img src="assets/artists-wall/ra-mochiach-nov.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></picture><span class="artists-wall__name">רע מוכיח</span></li>
+                <li class="artists-wall__item"><picture><source type="image/webp" srcset="assets/artists-wall/shai-ben-tzur-dec-320.webp 320w, assets/artists-wall/shai-ben-tzur-dec.webp 640w" sizes="(min-width: 1120px) 190px, (min-width: 700px) 17vw, 29vw"><img src="assets/artists-wall/shai-ben-tzur-dec.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></picture><span class="artists-wall__name">שי בן צור</span></li>
+            </ul>
             </div>
         </section>
 
@@ -1905,6 +1886,20 @@
                     </ul>
                     <p>אין חלל מתאים במשרד? אפשר לקיים את המפגש אצלנו בקלאוד ספייס, במוסד תרבות או במלון שאנחנו עובדים איתם.</p>
                 </div>
+            </div>
+        </section>
+
+        <section class="section-text section-text--washi section-text--space dissolve-from-dark fade-in" id="cloud-space" aria-label="סדנה בחלל שלנו, בקלאוד ספייס">
+            <div class="section-text__inner">
+                <p class="section-text__kicker">Cloud Space</p>
+                <h2 class="section-text__title">סדנה בחלל שלנו, בקלאוד&nbsp;ספייס</h2>
+                <div class="section-text__body">
+                    <p>קלאוד ספייס הוא מרחב נשימה אורבני מבית סול תרפי, בקריית המלאכה שבתל אביב. החלל ערוך לשכיבה ולהקשבה, ואפשר להגיע בבוקר, בצהריים או בערב.</p>
+                    <p>אתם מביאים את האנשים - המזרנים, הסאונד, האמן וההנחיה כבר מחכים בחלל.</p>
+                    <p>אפשר לשלב במפגש הרצאה, ולהרחיב אותו לכמה שעות או ליום שלם של הרפיה ולמידה.</p>
+                    <p><a class="section-text__link" href="/cloud-hr">ערב גיבוש ואירוע חברה בקלאוד ספייס</a></p>
+                </div>
+                <picture class="section-text__photo"><source srcset="assets/cloud/gallery/cloud-space-afternoon-900.webp 900w, assets/cloud/gallery/cloud-space-afternoon-1600.webp 1600w" sizes="(min-width: 1120px) 1040px, 100vw" type="image/webp"><img src="assets/cloud/gallery/cloud-space-afternoon-1600.jpg" alt="קלאוד ספייס באור אחר הצהריים: מזרנים וכריות בשורות, רמקולים ורצפת עץ" width="1600" height="1069" loading="lazy"></picture>
             </div>
         </section>
 
@@ -2158,7 +2153,7 @@
             <div class="fade-in">
                 <p class="contact-private__kicker">Contact</p>
                 <h2 class="contact-private__title">מתאימים את התדר לארגון שלכם</h2>
-                <p class="contact-private__about">בין אם מדובר בסשן ממוקד במשרדי החברה, ובין אם בריטריט עומק באחד מהלוקיישנים הייחודיים שלנו ברחבי הארץ ובחו"ל - בואו נדבר. נשמח לבחון יחד את האופציות ולבנות תוכנית המותאמת אישית לצרכי הצוות שלכם.</p>
+                <p class="contact-private__about">בין אם מדובר בסשן ממוקד במשרדי החברה או אצלנו בקלאוד ספייס, ובין אם בריטריט עומק באחד מהלוקיישנים הייחודיים שלנו ברחבי הארץ ובחו"ל - בואו נדבר. נשמח לבחון יחד את האופציות ולבנות תוכנית המותאמת אישית לצרכי הצוות שלכם.</p>
             </div>
 
             <form class="contact-form fade-in" id="corporateForm" data-form-page="private">
@@ -2361,7 +2356,7 @@
                     <details class="faq-item">
                         <summary class="faq-item__q">איפה המפגש מתקיים - אתם מגיעים למשרד או שצריך מקום מיוחד?</summary>
                         <div class="faq-item__a">
-                            <p>יש שלל אפשרויות - מהגעה למשרד, במידה שיש חלל מתאים שנוכל להשתמש בו, ועד אירועי חוץ וריטריטים. אנו בקשר עם מוסדות תרבות ומלונות מובילים לאירועים מחוץ למשרד.</p>
+                            <p>יש שלל אפשרויות - מהגעה למשרד, במידה שיש חלל מתאים שנוכל להשתמש בו, דרך מפגש אצלנו בקלאוד ספייס, ועד אירועי חוץ וריטריטים. אנו בקשר עם מוסדות תרבות ומלונות מובילים לאירועים מחוץ למשרד.</p>
                         </div>
                     </details>
 
@@ -2465,6 +2460,28 @@
 <!--/fx-->
     </main>
 
+    <a class="talk-float" href="#contact">לתיאום שיחה</a>
+    <script>
+        (function () {
+            var fab = document.querySelector('.talk-float'), form = document.getElementById('contact');
+            if (!fab || !form) return;
+            if ('IntersectionObserver' in window) {
+                new IntersectionObserver(function (e) {
+                    fab.classList.toggle('talk-float--off', e[e.length - 1].isIntersecting);
+                }, { rootMargin: '-64px 0px -88px 0px' }).observe(form);
+            }
+            fab.addEventListener('click', function (e) {
+                var title = form.querySelector('h2') || form;
+                title.setAttribute('tabindex', '-1');
+                title.focus({ preventScroll: true });
+                if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                    e.preventDefault(); e.stopImmediatePropagation();
+                    form.scrollIntoView({ behavior: 'instant', block: 'start' });
+                }
+            });
+        })();
+    </script>
+
     <!-- Scroll animations -->
     <script>
         // Intersection Observer for fade-in animations
@@ -2481,363 +2498,6 @@
         });
 
         document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-
-        // Artist lineup - Plexus Network Animation
-        (function() {
-            var ARTISTS = [
-                '\u05D0\u05E1\u05E3 \u05D0\u05DE\u05D3\u05D5\u05E8\u05E1\u05E7\u05D9', '\u05E9\u05DC\u05D5\u05DE\u05D9 \u05E9\u05D1\u05DF', '\u05D4\u05EA\u05D6\u05DE\u05D5\u05E8\u05EA \u05D4\u05E7\u05D0\u05DE\u05E8\u05D9\u05EA', '\u05E8\u05D3 \u05D0\u05E7\u05E1\u05E1',
-                '\u05E2\u05DE\u05E8\u05D9 \u05E1\u05DE\u05D3\u05E8', '\u05D9\u05D5\u05E0\u05EA\u05DF \u05D3\u05E1\u05E7\u05DC', '\u05D0\u05E1\u05D8\u05E8\u05DC \u05E4\u05E8\u05D5\u05D2\'\u05E7\u05E9\u05DF', '\u05E2\u05D8\u05E8 \u05DE\u05D9\u05D9\u05E0\u05E8',
-                '\u05D9\u05D7\u05D6\u05E7\u05DC \u05E8\u05D6', '\u05E8\u05DF \u05E1\u05DC\u05D5\u05D9\u05DF', '\u05D0\u05E0\u05D4 \u05D4\u05DC\u05D8\u05D4', '\u05E0\u05E2\u05D4 \u05D0\u05E8\u05D2\u05D5\u05D1',
-                '\u05D9\u05D5\u05EA\u05DD \u05D0\u05D1\u05E0\u05D9', '\u05D9\u05D5\u05E1\u05D9 \u05E4\u05D9\u05D9\u05DF', '\u05D8\u05DC \u05E4\u05D5\u05E1\u05DE\u05DF', '\u05D3\u05D5\u05E8 \u05E6\u05D9\u05E4\u05D5\u05E8\u05D9'
-            ];
-            var CONFIG = {
-                nodeRadius: 3,
-                nodeFill: 'rgba(184, 149, 107, 0.8)',
-                nodeGlowBlur: 10,
-                nodeGlowColor: 'rgba(184, 149, 107, 0.25)',
-                maxConnectionDist: 320,
-                lineWidth: 1,
-                lineColor: [184, 149, 107],
-                lineMaxOpacity: 0.25,
-                speedMin: 0.08,
-                speedMax: 0.18,
-                boundaryPadding: 100,
-                bounceMultiplier: 0.5,
-                attractionRadius: 120,
-                attractionForce: 0.015,
-                hoverRadius: 60,
-                textOffsetX: 8,
-                connectionRecalcInterval: 2
-            };
-
-            function createDriftParams() {
-                var layers = [];
-                for (var i = 0; i < 4; i++) {
-                    layers.push({
-                        freqX: 0.0003 + Math.random() * 0.0008,
-                        freqY: 0.0003 + Math.random() * 0.0008,
-                        ampX: 0.3 + Math.random() * 0.5,
-                        ampY: 0.3 + Math.random() * 0.5,
-                        phaseX: Math.random() * Math.PI * 2,
-                        phaseY: Math.random() * Math.PI * 2
-                    });
-                }
-                return layers;
-            }
-            function computeDrift(layers, time) {
-                var dx = 0, dy = 0;
-                for (var i = 0; i < layers.length; i++) {
-                    var l = layers[i];
-                    dx += Math.sin(time * l.freqX + l.phaseX) * l.ampX;
-                    dy += Math.sin(time * l.freqY + l.phaseY) * l.ampY;
-                }
-                return { x: dx, y: dy };
-            }
-
-            var container = document.getElementById('plexusContainer');
-            if (!container) return;
-            var canvas = document.getElementById('plexusCanvas');
-            var labelsDiv = document.getElementById('plexusLabels');
-            var ctx = canvas.getContext('2d');
-            var nodes = [], labels = [];
-            var mouseX = -9999, mouseY = -9999;
-            var hoveredIndex = -1, frameCount = 0, connections = [];
-            var isVisible = false, isReducedMotion = false;
-            var canvasW = 0, canvasH = 0, dpr = 1, animId = null;
-            var tapHighlightIndex = -1, tapHighlightEnd = 0, isMobile = false, startTime = 0;
-            var plexusStarted = false;
-
-            if (window.matchMedia) {
-                var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-                isReducedMotion = mq.matches;
-                mq.addEventListener('change', function(e) { isReducedMotion = e.matches; });
-            }
-            function checkMobile() { isMobile = window.innerWidth <= 768; }
-            checkMobile();
-
-            function resizeCanvas() {
-                checkMobile();
-                dpr = window.devicePixelRatio || 1;
-                var rect = container.getBoundingClientRect();
-                canvasW = rect.width; canvasH = rect.height;
-                canvas.width = canvasW * dpr; canvas.height = canvasH * dpr;
-                canvas.style.width = canvasW + 'px'; canvas.style.height = canvasH + 'px';
-                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            }
-
-            function initNodes() {
-                nodes = []; labels = []; labelsDiv.innerHTML = '';
-                var activeArtists = ARTISTS;
-                if (isMobile) {
-                    CONFIG.boundaryPadding = 30;
-                    CONFIG.maxConnectionDist = 120;
-                    CONFIG.speedMin = 0.05;
-                    CONFIG.speedMax = 0.11;
-                } else {
-                    CONFIG.boundaryPadding = 100;
-                    CONFIG.maxConnectionDist = 320;
-                    CONFIG.speedMin = 0.08;
-                    CONFIG.speedMax = 0.18;
-                }
-                var pad = CONFIG.boundaryPadding + (isMobile ? 8 : 30);
-                var cols = 4, rows = 4;
-                var cellW = (canvasW - pad * 2) / cols;
-                var cellH = (canvasH - pad * 2) / rows;
-                for (var i = 0; i < activeArtists.length; i++) {
-                    var col = i % cols, row = Math.floor(i / cols);
-                    var cx = pad + cellW * col + cellW * 0.5;
-                    var cy = pad + cellH * row + cellH * 0.5;
-                    var jitterMul = isMobile ? 0.4 : 0.6;
-                    var jitterX = (Math.random() - 0.5) * cellW * jitterMul;
-                    var jitterY = (Math.random() - 0.5) * cellH * jitterMul;
-                    var speed = CONFIG.speedMin + Math.random() * (CONFIG.speedMax - CONFIG.speedMin);
-                    var angle = Math.random() * Math.PI * 2;
-                    nodes.push({
-                        x: cx + jitterX, y: cy + jitterY,
-                        baseVx: Math.cos(angle) * speed, baseVy: Math.sin(angle) * speed,
-                        vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
-                        drift: createDriftParams(), speed: speed
-                    });
-                    var span = document.createElement('span');
-                    span.className = 'node-label';
-                    span.textContent = activeArtists[i];
-                    labelsDiv.appendChild(span);
-                    labels.push(span);
-                }
-            }
-
-            function calcConnections() {
-                connections = [];
-                var maxDist = CONFIG.maxConnectionDist, maxDistSq = maxDist * maxDist;
-                for (var i = 0; i < nodes.length; i++) {
-                    for (var j = i + 1; j < nodes.length; j++) {
-                        var dx = nodes[i].x - nodes[j].x, dy = nodes[i].y - nodes[j].y;
-                        var distSq = dx * dx + dy * dy;
-                        if (distSq < maxDistSq) {
-                            var dist = Math.sqrt(distSq);
-                            connections.push({ a: i, b: j, dist: dist, opacity: CONFIG.lineMaxOpacity * (1 - dist / maxDist) });
-                        }
-                    }
-                }
-            }
-
-            function updateNodes(time) {
-                var pad = CONFIG.boundaryPadding;
-                for (var i = 0; i < nodes.length; i++) {
-                    var n = nodes[i];
-                    var drift = computeDrift(n.drift, time);
-                    var driftMul = isMobile ? 0.04 : 0.08;
-                    n.vx = n.baseVx + drift.x * driftMul;
-                    n.vy = n.baseVy + drift.y * driftMul;
-                    var dmx = mouseX - n.x, dmy = mouseY - n.y;
-                    var mouseDist = Math.sqrt(dmx * dmx + dmy * dmy);
-                    if (mouseDist < CONFIG.attractionRadius && mouseDist > 1) {
-                        var force = CONFIG.attractionForce * (1 - mouseDist / CONFIG.attractionRadius);
-                        n.vx += (dmx / mouseDist) * force;
-                        n.vy += (dmy / mouseDist) * force;
-                    }
-                    var vel = Math.sqrt(n.vx * n.vx + n.vy * n.vy);
-                    var maxVel = CONFIG.speedMax * 1.5;
-                    if (vel > maxVel) { n.vx = (n.vx / vel) * maxVel; n.vy = (n.vy / vel) * maxVel; }
-                    n.x += n.vx; n.y += n.vy;
-                    if (n.x < pad) { n.x = pad; n.vx = Math.abs(n.vx) * CONFIG.bounceMultiplier; n.baseVx = Math.abs(n.baseVx) * CONFIG.bounceMultiplier; }
-                    else if (n.x > canvasW - pad) { n.x = canvasW - pad; n.vx = -Math.abs(n.vx) * CONFIG.bounceMultiplier; n.baseVx = -Math.abs(n.baseVx) * CONFIG.bounceMultiplier; }
-                    if (n.y < pad) { n.y = pad; n.vy = Math.abs(n.vy) * CONFIG.bounceMultiplier; n.baseVy = Math.abs(n.baseVy) * CONFIG.bounceMultiplier; }
-                    else if (n.y > canvasH - pad) { n.y = canvasH - pad; n.vy = -Math.abs(n.vy) * CONFIG.bounceMultiplier; n.baseVy = -Math.abs(n.baseVy) * CONFIG.bounceMultiplier; }
-                    if (frameCount % 300 === 0) {
-                        var newAngle = Math.atan2(n.baseVy, n.baseVx) + (Math.random() - 0.5) * 0.3;
-                        n.baseVx = Math.cos(newAngle) * n.speed;
-                        n.baseVy = Math.sin(newAngle) * n.speed;
-                    }
-                }
-            }
-
-            // QA 11.11.2026: החפיפה נבדקת על המלבן שהתווית באמת מצוירת בו - אותה הצמדה לשוליים כמו ב-draw והגובה בפועל.
-            // קודם נבדק מלבן משוער בלי ההצמדה, ותווית שנצמדה לשוליים חפפה לשכנה בלי שהבדיקה ראתה. גם מחזירה כמה חפיפות נשארו.
-            function labelBoxes() {
-                var out = [];
-                for (var k = 0; k < nodes.length; k++) {
-                    var n = nodes[k], lw = labels[k].offsetWidth || 80, lh = labels[k].offsetHeight || (isMobile ? 20 : 38);
-                    var lx = n.x - lw - CONFIG.textOffsetX;
-                    if (lx < 4) lx = 4;
-                    if (lx + lw > canvasW - 4) lx = canvasW - lw - 4;
-                    var ly = n.y - 12;
-                    if (ly < 2) ly = 2;
-                    if (ly + 24 > canvasH - 2) ly = canvasH - 26;
-                    out.push({ x1: lx, y1: ly, x2: lx + lw, y2: ly + lh, w: lw });
-                }
-                return out;
-            }
-
-            function separateLabels(passes) {
-                var gap = isMobile ? 4 : 6, push = isMobile ? 1.8 : 0.5, bPad = CONFIG.boundaryPadding;
-                passes = passes || (isMobile ? 3 : 1);
-                var hits = 0;
-                for (var p = 0; p < passes; p++) {
-                    hits = 0;
-                    var B = labelBoxes();
-                    for (var i = 0; i < nodes.length; i++) {
-                        var ni = nodes[i];
-                        for (var j = i + 1; j < nodes.length; j++) {
-                            var nj = nodes[j], bi = B[i], bj = B[j];
-                            if (bi.x1 < bj.x2 + gap && bi.x2 + gap > bj.x1 && bi.y1 < bj.y2 + gap && bi.y2 + gap > bj.y1) {
-                                hits++;
-                                var dy = ni.y - nj.y;
-                                if (Math.abs(dy) < 1) dy = (i % 2 === 0) ? 1 : -1;
-                                var sign = dy > 0 ? 1 : -1;
-                                ni.y += sign * push; nj.y -= sign * push;
-                                var dx = ni.x - nj.x;
-                                if (Math.abs(dx) < Math.max(bi.w, bj.w) * 0.3) {
-                                    var signX = dx > 0 ? 1 : -1;
-                                    ni.x += signX * push * 0.4; nj.x -= signX * push * 0.4;
-                                }
-                            }
-                        }
-                        ni.x = Math.max(bPad, Math.min(canvasW - bPad, ni.x));
-                        ni.y = Math.max(bPad, Math.min(canvasH - bPad, ni.y));
-                    }
-                    if (!hits) break;
-                }
-                return hits;
-            }
-
-            function updateHover() {
-                hoveredIndex = -1;
-                var closestDist = CONFIG.hoverRadius;
-                for (var i = 0; i < nodes.length; i++) {
-                    var dx = mouseX - nodes[i].x, dy = mouseY - nodes[i].y;
-                    var dist = Math.sqrt(dx * dx + dy * dy);
-                    if (dist < closestDist) { closestDist = dist; hoveredIndex = i; }
-                }
-                var now = performance.now();
-                if (tapHighlightIndex >= 0 && now < tapHighlightEnd) { hoveredIndex = tapHighlightIndex; } else { tapHighlightIndex = -1; }
-                for (var j = 0; j < labels.length; j++) {
-                    if (j === hoveredIndex) { if (!labels[j].classList.contains('hovered')) labels[j].classList.add('hovered'); }
-                    else { if (labels[j].classList.contains('hovered')) labels[j].classList.remove('hovered'); }
-                }
-            }
-
-            function draw() {
-                ctx.clearRect(0, 0, canvasW, canvasH);
-                var lc = CONFIG.lineColor;
-                ctx.lineWidth = CONFIG.lineWidth; ctx.lineCap = 'round';
-                for (var c = 0; c < connections.length; c++) {
-                    var conn = connections[c], a = nodes[conn.a], b = nodes[conn.b];
-                    ctx.beginPath();
-                    ctx.strokeStyle = 'rgba(' + lc[0] + ',' + lc[1] + ',' + lc[2] + ',' + conn.opacity.toFixed(4) + ')';
-                    ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-                }
-                ctx.shadowBlur = CONFIG.nodeGlowBlur; ctx.shadowColor = CONFIG.nodeGlowColor;
-                ctx.fillStyle = CONFIG.nodeFill;
-                for (var i = 0; i < nodes.length; i++) {
-                    ctx.beginPath(); ctx.arc(nodes[i].x, nodes[i].y, CONFIG.nodeRadius, 0, Math.PI * 2); ctx.fill();
-                }
-                ctx.shadowBlur = 0; ctx.shadowColor = 'transparent';
-                for (var j = 0; j < nodes.length; j++) {
-                    var n = nodes[j];
-                    var lw = labels[j].offsetWidth || 80;
-                    var lx = n.x - lw - CONFIG.textOffsetX;
-                    if (lx < 4) lx = 4;
-                    if (lx + lw > canvasW - 4) lx = canvasW - lw - 4;
-                    var ly = n.y - 12;
-                    if (ly < 2) ly = 2;
-                    if (ly + 24 > canvasH - 2) ly = canvasH - 26;
-                    labels[j].style.transform = 'translate(' + lx.toFixed(1) + 'px, ' + ly.toFixed(1) + 'px)';
-                }
-            }
-
-            function animate(timestamp) {
-                if (!isVisible) { animId = requestAnimationFrame(animate); return; }
-                if (isReducedMotion) { calcConnections(); draw(); return; }
-                if (!startTime) startTime = timestamp;
-                var elapsed = timestamp - startTime;
-                frameCount++;
-                updateNodes(elapsed);
-                separateLabels();
-                if (frameCount % CONFIG.connectionRecalcInterval === 0) calcConnections();
-                updateHover(); draw();
-                animId = requestAnimationFrame(animate);
-            }
-
-            function onMouseMove(e) { var rect = container.getBoundingClientRect(); mouseX = e.clientX - rect.left; mouseY = e.clientY - rect.top; }
-            function onMouseLeave() { mouseX = -9999; mouseY = -9999; }
-            function onTouchStart(e) {
-                if (e.touches.length > 0) {
-                    var rect = container.getBoundingClientRect();
-                    mouseX = e.touches[0].clientX - rect.left; mouseY = e.touches[0].clientY - rect.top;
-                    var closestDist = CONFIG.hoverRadius, closestIdx = -1;
-                    for (var i = 0; i < nodes.length; i++) {
-                        var dx = mouseX - nodes[i].x, dy = mouseY - nodes[i].y;
-                        var dist = Math.sqrt(dx * dx + dy * dy);
-                        if (dist < closestDist) { closestDist = dist; closestIdx = i; }
-                    }
-                    if (closestIdx >= 0) { tapHighlightIndex = closestIdx; tapHighlightEnd = performance.now() + 3000; }
-                }
-            }
-            function onTouchMove(e) {
-                if (e.touches.length > 0) { var rect = container.getBoundingClientRect(); mouseX = e.touches[0].clientX - rect.left; mouseY = e.touches[0].clientY - rect.top; }
-            }
-            function onTouchEnd() { mouseX = -9999; mouseY = -9999; }
-
-            var resizeTimer, wasMobile = isMobile;
-            function onResize() {
-                clearTimeout(resizeTimer);
-                resizeTimer = setTimeout(function() {
-                    var prevMobile = wasMobile;
-                    var oldW = canvasW, oldH = canvasH;
-                    resizeCanvas();
-                    wasMobile = isMobile;
-                    if (prevMobile !== isMobile) {
-                        initNodes(); separateLabels(400); calcConnections();
-                        draw();
-                        return;
-                    }
-                    if (oldW > 0 && oldH > 0) {
-                        var scaleX = canvasW / oldW, scaleY = canvasH / oldH;
-                        for (var i = 0; i < nodes.length; i++) {
-                            nodes[i].x *= scaleX; nodes[i].y *= scaleY;
-                            nodes[i].x = Math.max(CONFIG.boundaryPadding, Math.min(canvasW - CONFIG.boundaryPadding, nodes[i].x));
-                            nodes[i].y = Math.max(CONFIG.boundaryPadding, Math.min(canvasH - CONFIG.boundaryPadding, nodes[i].y));
-                        }
-                    }
-                    calcConnections();
-                    if (isReducedMotion) draw();
-                }, 150);
-            }
-
-            function startPlexus() {
-                if (plexusStarted) return;
-                plexusStarted = true;
-                resizeCanvas(); initNodes(); separateLabels(400); calcConnections();
-                container.addEventListener('mousemove', onMouseMove);
-                container.addEventListener('mouseleave', onMouseLeave);
-                container.addEventListener('touchstart', onTouchStart, { passive: true });
-                container.addEventListener('touchmove', onTouchMove, { passive: true });
-                container.addEventListener('touchend', onTouchEnd);
-                window.addEventListener('resize', onResize);
-                // QA 11.11.2026: התוויות מקבלות מיקום מיד (בלי פריים שבו כולן יושבות בפינה), ומופרדות שוב כשהגופן נטען ורוחבן משתנה
-                draw();
-                if (!isReducedMotion) { animId = requestAnimationFrame(animate); }
-                if (document.fonts && document.fonts.ready) { document.fonts.ready.then(function() { separateLabels(400); draw(); }); }
-            }
-
-            // Scroll-triggered: activate section + start plexus on visibility
-            var lineupSection = document.querySelector('.lineup-section');
-            if (lineupSection) {
-                var plexusObserver = new IntersectionObserver(function(entries) {
-                    entries.forEach(function(entry) {
-                        if (entry.isIntersecting) {
-                            entry.target.classList.add('lineup--active');
-                            isVisible = true;
-                            startPlexus();
-                        } else {
-                            isVisible = false;
-                        }
-                    });
-                }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-                plexusObserver.observe(lineupSection);
-            }
-        })();
 
         // QA 11.11.2026: פוסטר הדוקומנטרי נטען כשהוא מתקרב למסך (1500 פיקסלים לפני), וסרטון הוויניל במדבר נטען כמו הדוקומנטרי -
         // רק כשהוא מתקרב, ולא בטעינה הראשונה (כ-660 קילו פחות בכניסה). המראה לא משתנה.
@@ -2887,5 +2547,6 @@
         });
     </script>
 <!--fx--><script defer src="/assets/facelift/facelift.js?v=815350ed"></script>
-<!--/fx--></body>
+<!--/fx--><script src="/assets/facelift/artists-strings.js?v=c83f12ce" defer></script>
+</body>
 </html>

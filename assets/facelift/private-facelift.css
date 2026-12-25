@@ -1,0 +1,216 @@
+/* מתיחת פנים לעמוד הארגונים (/private). שכבת עיצוב בלבד: בלי שינוי בטקסט, במבנה או בסדר.
+   נטען אחרון. כל כלל תחת html.fx-private, ולכן אין השפעה על עמוד אחר. */
+
+/* ---------- 1. גוון כהה אחד, גוון נייר אחד, רוחב אחד, קצב אחד ---------- */
+html.fx-private{
+  --color-dark: var(--ad-ink);
+  --color-dark-deep: var(--ad-ink);
+  --color-washi: var(--ad-washi);
+  --color-washi-warm: var(--ad-washi);
+  --pf-w: 1040px;                                             /* רוחב התוכן בכל המקטעים */
+  --pf-read: 47rem;                                           /* אורך שורה לקריאה */
+  --pf-x: max(var(--gutter), calc((100% - var(--pf-w)) / 2)); /* ציר ימין וציר שמאל אחידים */
+  --pf-y: clamp(3.5rem, 2.7rem + 3.2vw, 5.75rem);             /* ריווח אנכי אחיד */
+  --pf-h1: clamp(1.5rem, .9rem + 2.5vw, 3.4rem);
+  --pf-h2: clamp(1.75rem, 1.35rem + 1.7vw, 2.875rem);
+  --pf-h3: clamp(1.375rem, 1.2rem + .75vw, 1.875rem);
+  --pf-gap: clamp(1.5rem, 1.25rem + 1vw, 2.25rem);            /* מכותרת לתוכן */
+}
+
+/* שני משטחים בלבד */
+html.fx-private :is(.fx-private-intro, .lineup-section, .press-wrap, .press-quotes, .blog-teaser, .gallery-captioned){
+  background: var(--ad-ink); color: var(--ad-on-ink); --pf-line: var(--ad-line-ink); --pf-soft: var(--ad-on-ink-2);
+}
+html.fx-private :is(.section-text, .video-feature, .partners, .events-grid, .contact-private, .faq-section){
+  background: var(--ad-washi); color: var(--ad-on-washi); --pf-line: var(--ad-line-washi); --pf-soft: var(--ad-on-washi-2);
+}
+
+/* ---------- 2. בלי פינות, צללים ומעברים מטושטשים: מקטע יושב ישר אחרי מקטע ---------- */
+html.fx-private main > :is(section, div):not(.hero-private){
+  position: relative; box-sizing: border-box; width: auto; max-width: none;
+  margin: 0; padding: var(--pf-y) var(--pf-x); border-radius: 0; text-align: right;
+}
+html.fx-private main > .press-wrap > .cloud-press{ margin: 0; }
+html.fx-private .gallery-captioned::after,
+html.fx-private .press-quotes::after{ content: none; }
+
+/* קו דק אחד בין שני מקטעים על אותו משטח; במקום שהמשטח מתחלף אין קו */
+html.fx-private main > section:nth-child(n)::before{
+  content: ''; position: absolute; z-index: 3; top: 0; bottom: auto; left: var(--pf-x); right: var(--pf-x);
+  width: auto; height: 1px; transform: none; border-radius: 0; opacity: 1; background: var(--pf-line); pointer-events: none;
+}
+html.fx-private main > .hero-private:nth-child(n)::before,
+html.fx-private main > .lineup-section + .section-text:nth-child(n)::before,
+html.fx-private main > .contact-private:nth-child(n)::before{ content: none; }
+html.fx-private main > .press-wrap::before{ content: none; }
+
+/* המשטח עצמו לא נעלם בזמן הגלילה, רק התוכן שעליו נכנס ברכות */
+html.fx-private main > section.fade-in{ opacity: 1; transform: none; transition: none; }
+html.fx-private main > section.fade-in > *{ transition: opacity .8s var(--ease-ink), transform .8s var(--ease-out); }
+html.fx-private main > section.fade-in:not(.fade-in--visible) > *{ opacity: 0; transform: translateY(16px); }
+@media (prefers-reduced-motion: reduce){
+  html.fx-private main > section.fade-in:not(.fade-in--visible) > *{ opacity: 1; transform: none; }
+  html.fx-private main > section.fade-in > *{ transition: none; }
+}
+
+/* ---------- 3. סולם אותיות אחד, יישור אחד ---------- */
+html.fx-private :is(.section-text__title, .events-grid__title, .cloud-press__title, .gallery-captioned__title, .contact-private__title, .faq-section__title, .plexus-header h3){
+  font-family: var(--font-display); font-size: var(--pf-h2); font-weight: 600; line-height: 1.15; letter-spacing: 0;
+  color: inherit; opacity: 1; text-align: right; text-wrap: balance; margin: 0 0 var(--pf-gap);
+}
+html.fx-private :is(.section-text__kicker, .events-grid__kicker, .cloud-press__kicker, .blog-teaser__kicker, .gallery-captioned__kicker, .contact-private__kicker, .faq-section__kicker, .partners__label){
+  font-family: var(--font-english); font-size: .75rem; font-weight: 500; line-height: 1.3; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--pf-soft); opacity: 1; text-align: right; margin: 0 0 .9rem;
+}
+html.fx-private :is(.section-text__body, .event-card__desc, .blog-teaser__excerpt, .contact-private__about, .faq-item__a){
+  font-size: clamp(1rem, .97rem + .12vw, 1.0625rem); font-weight: 300; line-height: 1.75; opacity: 1; text-wrap: pretty;
+}
+html.fx-private :is(.events-grid__header, .gallery-captioned__header){ max-width: none; margin: 0; padding: 0; text-align: right; }
+
+/* ---------- 4. פתיחה ומשפטי הפתיחה ---------- */
+html.fx-private .hero-private__content{ max-width: 860px; }
+html.fx-private .hero-private__title{ font-size: var(--pf-h1); line-height: 1.12; text-wrap: balance; }
+html.fx-private .hero-private__kicker{ font-size: .75rem; font-weight: 500; letter-spacing: .14em; color: var(--ad-on-ink); opacity: .85; }
+html.fx-private .hero-private__bg img{ filter: saturate(.8) contrast(1.03) brightness(.64); }
+html.fx-private .hero-private__bg::after{
+  content: ''; position: absolute; inset: 72% 0 0; background: linear-gradient(to top, var(--ad-ink), rgba(21,29,29,0)); pointer-events: none;
+}
+html.fx-private .fx-private-intro__inner{ max-width: none; margin: 0; }
+html.fx-private .fx-private-intro p{ max-width: var(--pf-read); color: var(--ad-on-ink); }
+
+/* ---------- 5. רשת האמנים ---------- */
+html.fx-private main > .lineup-section{ padding-bottom: calc(var(--pf-y) * .2); }
+html.fx-private .plexus-header{ margin: 0; text-align: right; }
+html.fx-private .plexus-header h3{ margin-bottom: .5rem; }
+html.fx-private .plexus-container{ background: none; border-radius: 0; }
+html.fx-private .node-label{ color: rgba(242,234,211,.68); }
+html.fx-private .node-label.hovered{ color: var(--ad-on-ink); text-shadow: none; }
+
+/* ---------- 6. מקטעי הטקסט ---------- */
+html.fx-private .section-text .section-text__inner{ max-width: none; margin: 0; }
+html.fx-private .section-text .section-text__body{ max-width: var(--pf-read); color: var(--ad-ink); }
+html.fx-private .section-text__body strong{ font-weight: 500; color: var(--ad-ink); }
+html.fx-private .research-stats li{ padding-right: 1.25rem; line-height: 1.7; }
+html.fx-private .research-stats li::before{ top: .72em; width: 5px; height: 5px; opacity: 1; }
+
+/* ---------- 7. סרטון ושותפים ---------- */
+html.fx-private .video-feature__wrapper{ max-width: none; border-radius: var(--ad-r-ui); background: var(--ad-ink); }
+html.fx-private .video-feature__wrapper iframe{ border-radius: var(--ad-r-ui); }
+html.fx-private .partners__label{ margin-bottom: var(--pf-gap); }
+html.fx-private .partners__grid{ max-width: none; margin: 0; }
+html.fx-private .partners__item{ opacity: .78; }
+html.fx-private .partners__item:hover{ opacity: 1; }
+@media (min-width: 641px){ html.fx-private .partners__grid{ justify-content: space-between; gap: 1.5rem; } }
+
+/* ---------- 8. סוגי אירועים ---------- */
+html.fx-private .events-grid__items{ max-width: none; margin: 0; gap: clamp(1rem, 2vw, 1.5rem); }
+html.fx-private .event-card{ padding: clamp(1.5rem, 2.6vw, 2.25rem); border: 1px solid var(--ad-line-washi); border-radius: var(--ad-r-ui); background: none; }
+html.fx-private .event-card:hover{ border-color: var(--ad-line-washi-strong); }
+html.fx-private .event-card__icon{ filter: brightness(0) saturate(100%) invert(28%) sepia(13%) saturate(885%) hue-rotate(110deg) brightness(94%) contrast(86%); opacity: 1; }
+html.fx-private .event-card__number{ font-size: .75rem; font-weight: 500; letter-spacing: .14em; color: var(--ad-on-washi-2); opacity: 1; margin-bottom: .75rem; }
+html.fx-private .event-card__title{ font-size: var(--pf-h3); line-height: 1.2; }
+html.fx-private .event-card__desc{ color: var(--ad-ink); }
+
+/* ---------- 9. כתבו עלינו ---------- */
+html.fx-private .cloud-press__card{ border-radius: var(--ad-r-ui); }
+html.fx-private .cloud-press__screen{ border-color: var(--ad-line-ink-strong); box-shadow: none; background: var(--ad-ink); }
+html.fx-private .cloud-press__outlet{ font-size: .9375rem; font-weight: 500; color: var(--ad-on-ink); }
+html.fx-private .cloud-press__month{ font-size: .8125rem; color: var(--ad-on-ink-2); }
+@media (min-width: 901px){
+  html.fx-private .cloud-press__strip{ justify-content: space-between; gap: 20px; }
+  html.fx-private .cloud-press__card{ flex: 1 1 0; width: auto; min-width: 0; }
+  html.fx-private .cloud-press__strip .cloud-press__card:nth-child(n){ transform: none; }
+  html.fx-private .cloud-press__strip .cloud-press__card:hover{ transform: translateY(-4px); }
+}
+@media (max-width: 900px){
+  html.fx-private .cloud-press__strip{ margin-inline: calc(var(--gutter) * -1); padding: 0 var(--gutter); scroll-padding-inline: var(--gutter); }
+  html.fx-private .cloud-press__strip .cloud-press__card{ scroll-snap-align: start; }
+}
+
+/* ---------- 10. ציטוטים ---------- */
+html.fx-private .press-quotes__inner, html.fx-private .press-quotes__grid{ max-width: none; margin: 0; }
+html.fx-private .press-quotes .press-quotes__item{ padding: 0; }
+html.fx-private .press-quotes .press-quotes__item::before{ content: none; }
+html.fx-private .press-quotes .press-quotes__item .press-quotes__text{ font-size: clamp(1.125rem, 1.05rem + .35vw, 1.3125rem); line-height: 1.75; color: var(--ad-on-ink); opacity: 1; margin-bottom: 1.4rem; }
+html.fx-private .press-quotes .press-quotes__source{ padding-top: 1rem; border-top-color: var(--ad-line-ink); }
+html.fx-private .press-quotes .press-quotes__author{ font-size: 1.0625rem; color: var(--ad-on-ink); opacity: 1; }
+html.fx-private .press-quotes .press-quotes__pub{ font-size: .9375rem; color: var(--ad-on-ink-2); opacity: 1; letter-spacing: 0; }
+@media (min-width: 641px){
+  html.fx-private .press-quotes .press-quotes__grid .press-quotes__item:first-child{ padding-inline-end: clamp(1.5rem, 3.5vw, 3rem); }
+  html.fx-private .press-quotes .press-quotes__grid .press-quotes__item:last-child:last-child{ padding-inline-start: clamp(1.5rem, 3.5vw, 3rem); border-inline-start: 1px solid var(--ad-line-ink) !important; }
+  html.fx-private .press-quotes .press-quotes__item{ display: flex; flex-direction: column; justify-content: space-between; }
+  html.fx-private .press-quotes .press-quotes__grid{ align-items: stretch; }
+}
+@media (max-width: 640px){
+  html.fx-private .press-quotes .press-quotes__grid::before{ content: none; }
+  html.fx-private .press-quotes .press-quotes__item:last-child{ margin-top: 2.75rem; }
+}
+
+/* ---------- 11. הבלוג ---------- */
+html.fx-private .blog-teaser__link{ padding: 0; border: 0; }
+html.fx-private .blog-teaser__title{ font-size: var(--pf-h3); line-height: 1.3; max-width: 34ch; color: var(--ad-on-ink); }
+html.fx-private .blog-teaser__excerpt{ max-width: var(--pf-read); color: var(--ad-on-ink-2); }
+html.fx-private .blog-teaser__cta{ font-size: .9375rem; letter-spacing: 0; color: var(--ad-on-ink); opacity: 1; border-bottom-color: var(--ad-line-ink-strong); }
+
+/* ---------- 12. גלריה: אותם צילומים, דירוג צבע אחד ---------- */
+html.fx-private .gallery-captioned__grid{ max-width: none; margin: 0; gap: 6px; }
+html.fx-private .gallery-captioned__item :is(img, video){ filter: saturate(.62) sepia(.14) contrast(1.02) brightness(.9); }
+html.fx-private .gallery-captioned__item:hover :is(img, video){ filter: saturate(.8) sepia(.08) contrast(1.02) brightness(.97); transform: none; }
+html.fx-private .gallery-captioned__item:nth-child(2) img{ filter: saturate(.5) sepia(.1) contrast(1.02) brightness(.88); }
+html.fx-private .gallery-captioned__item:nth-child(3) img,
+html.fx-private .gallery-captioned__item:nth-child(4) img{ filter: saturate(.48) sepia(.2) contrast(1.02) brightness(.92); }
+html.fx-private .gallery-captioned__item:nth-child(5) img{ filter: saturate(.24) sepia(.26) contrast(1.04) brightness(1); }
+html.fx-private .gallery-captioned__item:nth-child(7) :is(img, video){ filter: saturate(.62) sepia(.3) contrast(1.02) brightness(.86); }
+html.fx-private .gallery-captioned__item--fullvideo:nth-child(8) video{ filter: saturate(.5) sepia(.12) contrast(1.02) brightness(.86); }
+html.fx-private .gallery-captioned__caption{ font-family: var(--font-body); font-weight: 400; font-size: .9375rem; line-height: 1.4; color: var(--ad-on-ink); }
+@media (min-width: 641px){
+  html.fx-private .gallery-captioned__caption{ padding: 3rem 1.1rem .9rem; background: linear-gradient(to top, rgba(21,29,29,.88) 0%, rgba(21,29,29,.62) 45%, rgba(21,29,29,0) 100%); }
+}
+@media (max-width: 640px){
+  html.fx-private .gallery-captioned__grid{ gap: 1.1rem .75rem; }
+  html.fx-private .gallery-captioned__item .gallery-captioned__caption{ position: static; padding: .5rem 0 0; background: none; font-size: .875rem; }
+  html.fx-private .gallery-captioned__item--wide:first-child{ grid-column: 1 / -1; }
+  html.fx-private .gallery-captioned__item--wide:first-child img{ aspect-ratio: 16 / 9; }
+  /* הסרטון והתמונה הקבועה שלו יושבים זה על זה במקום זה מתחת לזה */
+  html.fx-private .gallery-captioned__item:nth-child(7) video{ position: absolute; inset: 0 0 auto; }
+  html.fx-private .gallery-captioned__item--fullvideo{ aspect-ratio: auto; overflow: visible; }
+  html.fx-private .gallery-captioned__item--fullvideo video{ aspect-ratio: 16 / 9; }
+}
+
+/* ---------- 13. טופס ---------- */
+html.fx-private .contact-private > *{ max-width: none; margin-inline: 0; }
+html.fx-private .contact-private .contact-private__about{ max-width: var(--pf-read); margin: 0 0 var(--pf-gap); color: var(--ad-ink); opacity: 1; }
+html.fx-private .contact-private :is(.contact-form, .contact-form__status){ max-width: var(--pf-read); margin-inline: 0; }
+html.fx-private .contact-private .contact-form__label{ font-size: .9375rem; color: var(--ad-on-washi); opacity: 1; }
+html.fx-private .contact-private :is(.contact-form__input, .contact-form__textarea){
+  min-height: 48px; font-size: 1rem; font-weight: 400; color: var(--ad-ink); background: transparent; border: 1px solid var(--ad-line-washi-strong); border-radius: var(--ad-r-ui);
+}
+html.fx-private .contact-private :is(.contact-form__input, .contact-form__textarea):focus{ border-color: var(--ad-on-washi); box-shadow: 0 0 0 1px var(--ad-on-washi); }
+html.fx-private .contact-private :is(.contact-form__input, .contact-form__textarea)::placeholder{ color: rgba(59,81,75,.85); font-weight: 300; opacity: 1; }
+html.fx-private .contact-private .contact-form__submit{ min-height: 52px; font-size: 1.0625rem; letter-spacing: 0; border-radius: var(--ad-r-ui); }
+html.fx-private .contact-private :is(.contact-form__note, .contact-form__alt){ font-size: .875rem; }
+html.fx-private .contact-private .contact-form__alt{ margin-top: 2rem; text-align: right; font-size: 1rem; }
+html.fx-private .contact-private .contact-private__direct{ justify-content: flex-start; gap: .75rem; margin-top: 1.25rem; }
+html.fx-private .contact-private .contact-private__btn{ min-height: 48px; font-size: .9375rem; border-color: var(--ad-line-washi-strong); border-radius: var(--ad-r-ui); opacity: 1; }
+@media (max-width: 640px){ html.fx-private .contact-private .contact-private__direct{ flex-direction: row; } }
+
+/* ---------- 14. שאלות נפוצות ---------- */
+html.fx-private .faq-section__inner{ max-width: none; margin: 0; }
+html.fx-private .faq-section__title{ margin-bottom: 1rem; }
+html.fx-private .faq-item{ border-bottom-color: var(--ad-line-washi); }
+html.fx-private .faq-item__q{ min-height: 56px; padding: 1rem 0; font-size: clamp(1rem, .97rem + .2vw, 1.125rem); line-height: 1.5; color: var(--ad-ink); }
+html.fx-private .faq-item__q::after{ color: var(--ad-on-washi-2); }
+html.fx-private .faq-item__a{ max-width: var(--pf-read); padding-bottom: 1.5rem; color: var(--ad-ink); }
+html.fx-private .faq-item__a a{ color: var(--ad-on-washi); }
+html.fx-private :is(#contact, #faq){ scroll-margin-top: calc(var(--adf-h, 56px) - 1px); }
+
+/* ---------- ליטושים אחרי שומר הסף ---------- */
+html.fx-private .plexus-header{ position: relative; z-index: 1; pointer-events: none; }
+html.fx-private .plexus-container{ margin-block: -64px -72px; }
+html.fx-private .contact-private .contact-form__status{ text-align: right; font-size: 1rem; }
+@media (max-width: 768px){
+  html.fx-private .plexus-container{ margin-block: -48px -72px; }
+  html.fx-private .contact-private .contact-form__group{ margin-bottom: 0; }
+  html.fx-private .contact-private .contact-form__row{ row-gap: 24px; margin-bottom: 24px; }
+  html.fx-private .contact-private .contact-form > .contact-form__group{ margin-bottom: 24px; }
+}

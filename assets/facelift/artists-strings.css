@@ -1,0 +1,43 @@
+/* קיר קומפקטי: תא זהה לכל 25. מחשב: 9-8-8 כמו לבנים. נייד וטאבלט: שתי שורות שנגללות לרוחב. זו גם התצוגה בלי סקריפט ובהפחתת תנועה. */
+html.fx-private .lineup-section .plexus-header{ display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-bottom: 26px; }
+html.fx-private .lineup-section .plexus-header h3{ margin-bottom: 0; }
+html.fx-private .lineup-section .plexus-header, html.fx-private .wall-scroll{ position: relative; z-index: 2; pointer-events: auto; }
+html.fx-private .wall-scroll{ --edge: max(0px, calc((100vw - 100%) / 2)); margin-inline: calc(var(--edge) * -1); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: var(--pf-x, 24px); scrollbar-width: none; }
+html.fx-private .wall-scroll::-webkit-scrollbar{ display: none; }
+html.fx-private .wall-scroll:focus-visible{ outline: 2px solid var(--ad-on-ink); outline-offset: 4px; }
+html.fx-private .artists-wall{ width: max-content; padding-inline: 24px; grid-template-columns: none; grid-template-rows: auto auto; grid-auto-flow: column; grid-auto-columns: 124px; gap: 16px 12px; }
+html.fx-private .artists-wall__item, html.fx-private .artists-wall__item:nth-child(5n+4){ grid-column: auto; scroll-snap-align: start; }
+html.fx-private .artists-wall__name{ margin-top: 7px; font-size: .875rem; line-height: 1.25; }
+@media (min-width: 1000px){
+  html.fx-private .wall-scroll{ --edge: calc((min(1240px, 100vw - 72px) - 100%) / 2); overflow: visible; }
+  html.fx-private .artists-wall{ width: auto; padding: 0; grid-auto-flow: row; grid-auto-columns: auto; grid-template-rows: none; grid-template-columns: repeat(18, minmax(0, 1fr)); gap: 20px 14px; }
+  html.fx-private .artists-wall__item, html.fx-private .artists-wall__item:nth-child(5n+4){ grid-column: span 2; }
+  html.fx-private .artists-wall__item:nth-child(10), html.fx-private .artists-wall__item:nth-child(18){ grid-column: 2 / span 2; }
+  html.fx-private .artists-wall__name{ font-size: .9375rem; }
+}
+html.fx-private .wall-ctrl{ display: flex; align-items: center; gap: 4px; margin-inline-end: -10px; }
+html.fx-private .wall-ctrl button{ display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 10px; background: none; border: 0; cursor: pointer; font-family: var(--font-body); font-size: .9375rem; color: var(--ad-on-ink); }
+html.fx-private .wall-ctrl button span{ border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+html.fx-private .wall-ctrl button:focus-visible{ outline: 2px solid var(--ad-on-ink); outline-offset: -4px; }
+html.fx-private .wall-ctrl svg{ width: 16px; height: 16px; fill: currentColor; }
+html.fx-private .wall-ctrl [hidden]{ display: none; }
+/* הדגמה ה: מיתרים. הכלי מצויר בקנבס, ומתחתיו כל השמות כשורת קרדיטים. זו אותה רשימה אחת, גם לקורא מסך. */
+html.fx-private main > .lineup-section:has(.harp){ padding-bottom: clamp(2.25rem, 3.5vw, 3rem); }
+html.fx-private .lineup-section:has(.harp) .plexus-header{ margin-bottom: 8px; }
+html.fx-private .harp{ position: relative; z-index: 2; width: 100vw; margin-inline: calc((100% - 100vw) / 2); direction: ltr; touch-action: pan-y; -webkit-user-select: none; user-select: none; cursor: default; }
+html.fx-private .harp canvas{ display: block; width: 100%; height: 306px; }
+html.fx-private .wall-scroll.is-strings{ margin: 6px -12px 0; overflow: visible; }
+html.fx-private .is-strings .artists-wall{ display: flex; flex-wrap: wrap; justify-content: center; gap: 0 14px; width: auto; margin-inline: auto; padding: 0; }
+html.fx-private .is-strings .artists-wall__item{ display: block; flex: none; width: auto; }
+html.fx-private .is-strings .artists-wall__item picture{ display: none; }
+html.fx-private .is-strings .artists-wall__name{ margin: 0; font-size: inherit; line-height: inherit; }
+html.fx-private .harp-name{ display: block; min-height: 30px; margin: 0; padding: 0; background: none; border: 0; border-radius: 0; cursor: pointer; white-space: nowrap; font-family: var(--font-body); font-size: .9375rem; font-weight: 500; line-height: 30px; color: rgb(150,147,134); -webkit-tap-highlight-color: transparent; }
+html.fx-private .harp-name:focus-visible{ outline: 2px solid var(--ad-on-ink); outline-offset: 2px; }
+@media (max-width: 359px){ html.fx-private .is-strings .artists-wall{ gap: 0 11px; } }
+@media (min-width: 700px){
+  html.fx-private .harp canvas{ height: 372px; }
+  html.fx-private .wall-scroll.is-strings{ margin: 14px 0 0; }
+  html.fx-private .is-strings .artists-wall{ gap: 0 24px; }
+  html.fx-private .harp-name{ min-height: 38px; font-size: 1.125rem; line-height: 38px; }
+}
+@media (min-width: 1000px){ html.fx-private .wall-scroll.is-strings{ margin-inline: 0; } html.fx-private .is-strings .artists-wall{ gap: 0 30px; } }
