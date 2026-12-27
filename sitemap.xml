@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://sol-therapy.com/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://sol-therapy.com/cloud</loc>
@@ -394,7 +394,7 @@
   </url>
   <url>
     <loc>https://sol-therapy.com/cloud-morning</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://sol-therapy.com/event-sol-therapy-tlv-museum.html</loc>
@@ -567,5 +567,9 @@
   <url>
     <loc>https://sol-therapy.com/share/kimel-jan.html</loc>
     <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://sol-therapy.com/share/torok-jan.html</loc>
+    <lastmod>2026-12-27</lastmod>
   </url>
 </urlset>

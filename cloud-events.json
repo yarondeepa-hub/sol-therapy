@@ -2068,6 +2068,23 @@
    "evening_sold": false,
    "evening_open_slug": "kimel-jan",
    "name_en": "Karin Kimel"
+  },
+  "torok-jan": {
+   "event_status": "scheduled",
+   "sale_status": "open",
+   "visibility": "listed",
+   "unlisted_reason": "",
+   "name": "עינת טורוק",
+   "date": "22.1",
+   "dow": "שישי",
+   "time": "10:00",
+   "iso": "2027-01-22 10:00",
+   "state": "open",
+   "left": 130,
+   "eventer": "c1f4f",
+   "evening_sold": false,
+   "evening_open_slug": "torok-jan",
+   "name_en": "Einat Torok"
   }
  }
 }
