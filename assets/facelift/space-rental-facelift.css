@@ -1,0 +1,143 @@
+/* מתיחת פנים לעמוד השכרת החלל (/space-rental). שכבת עיצוב בלבד: בלי שינוי בטקסט, במבנה או בסדר.
+   נטען אחרי facelift.css. כל כלל תחת html.fx-rental, ולכן אין השפעה על עמוד אחר (גם לא על cloud-hr, שחולק את fx-orgs).
+   אותה שפה כמו private-facelift.css. */
+
+/* ---------- 1. גוון כהה אחד, גוון נייר אחד, רוחב אחד, קצב אחד ---------- */
+html.fx-rental{
+  --color-dark: var(--ad-ink);
+  --color-dark-deep: var(--ad-ink);
+  --color-washi: var(--ad-washi);
+  --color-washi-warm: var(--ad-washi);
+  --pf-w: 1040px;                                             /* רוחב התוכן בכל המקטעים */
+  --pf-read: 47rem;                                           /* אורך שורה לקריאה */
+  --pf-x: max(var(--gutter), calc((100% - var(--pf-w)) / 2)); /* ציר ימין וציר שמאל אחידים */
+  --pf-y: clamp(3.5rem, 2.7rem + 3.2vw, 5.75rem);             /* ריווח אנכי אחיד */
+  --pf-h1: clamp(1.5rem, .9rem + 2.5vw, 3.4rem);
+  --pf-h2: clamp(1.75rem, 1.35rem + 1.7vw, 2.875rem);
+  --pf-gap: clamp(1.5rem, 1.25rem + 1vw, 2.25rem);            /* מכותרת לתוכן */
+}
+
+/* שני משטחים בלבד */
+html.fx-rental .gallery-captioned{
+  background: var(--ad-ink); color: var(--ad-on-ink); --pf-line: var(--ad-line-ink); --pf-soft: var(--ad-on-ink-2);
+}
+html.fx-rental :is(.section-text, .contact-private, .faq-section){
+  background: var(--ad-washi); color: var(--ad-on-washi); --pf-line: var(--ad-line-washi); --pf-soft: var(--ad-on-washi-2);
+}
+
+/* ---------- 2. בלי פינות, צללים ומעברים מטושטשים: מקטע יושב ישר אחרי מקטע ---------- */
+html.fx-rental main > section:not(.hero-private){
+  position: relative; box-sizing: border-box; width: auto; max-width: none; overflow: visible;
+  margin: 0; padding: var(--pf-y) var(--pf-x); border-radius: 0; text-align: right;
+}
+html.fx-rental .gallery-captioned::after{ content: none; }
+
+/* קו דק אחד בין שני מקטעים על אותו משטח; במקום שהמשטח מתחלף אין קו */
+html.fx-rental main > section:nth-child(n)::before{
+  content: ''; position: absolute; z-index: 3; top: 0; bottom: auto; left: var(--pf-x); right: var(--pf-x);
+  width: auto; height: 1px; transform: none; border-radius: 0; opacity: 1; background: var(--pf-line); pointer-events: none;
+}
+html.fx-rental main > :is(.hero-private, .gallery-captioned):nth-child(n)::before,
+html.fx-rental main > :is(.hero-private, .gallery-captioned) + .section-text:nth-child(n)::before{ content: none; }
+
+/* המשטח עצמו לא נעלם בזמן הגלילה, רק התוכן שעליו נכנס ברכות */
+html.fx-rental main > section.fade-in{ opacity: 1; transform: none; transition: none; }
+html.fx-rental main > section.fade-in > *{ transition: opacity .8s var(--ease-ink), transform .8s var(--ease-out); }
+html.fx-rental main > section.fade-in:not(.fade-in--visible) > *{ opacity: 0; transform: translateY(16px); }
+@media (prefers-reduced-motion: reduce){
+  html.fx-rental main > section.fade-in:not(.fade-in--visible) > *{ opacity: 1; transform: none; }
+  html.fx-rental main > section.fade-in > *{ transition: none; }
+}
+
+/* ---------- 3. סולם אותיות אחד, יישור אחד ---------- */
+html.fx-rental :is(.section-text__title, .faq-section__title){
+  font-family: var(--font-display); font-size: var(--pf-h2); font-weight: 600; line-height: 1.15; letter-spacing: 0;
+  color: inherit; opacity: 1; text-align: right; text-wrap: balance; margin: 0 0 var(--pf-gap);
+}
+html.fx-rental :is(.contact-private__kicker, .faq-section__kicker){
+  font-family: var(--font-english); font-size: .75rem; font-weight: 500; line-height: 1.3; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--pf-soft); opacity: 1; text-align: right; margin: 0 0 .9rem;
+}
+html.fx-rental :is(.section-text__body, .faq-item__a){
+  font-size: clamp(1rem, .97rem + .12vw, 1.0625rem); font-weight: 300; line-height: 1.75; opacity: 1; text-wrap: pretty;
+}
+
+/* ---------- 4. פתיחה ---------- */
+html.fx-rental .hero-private{ padding: calc(var(--adf-h, 56px) + 2.5rem) var(--gutter) 2.5rem; }
+html.fx-rental .hero-private__content{ max-width: 860px; }
+html.fx-rental .hero-private__title{ font-size: var(--pf-h1); line-height: 1.12; max-width: 13em; margin-inline: auto; text-wrap: balance; color: var(--ad-on-ink); }
+html.fx-rental .hero-private__eventline-sub{ font-size: clamp(1rem, .97rem + .12vw, 1.0625rem) !important; line-height: 1.6; opacity: 1 !important; text-wrap: balance; }
+html.fx-rental .hero-private__bg img{ filter: saturate(.92) contrast(1.02) brightness(.64); }
+
+/* כפתור אחד בכל העמוד: אותו ירוק כמו כפתור השליחה והפס הצף */
+html.fx-rental .hero-private__cta{
+  min-height: 52px; padding: 0 2.25rem; border: 1px solid var(--ad-on-washi); border-radius: var(--ad-r-ui);
+  background: var(--ad-on-washi); color: var(--ad-on-ink); font-size: 1.0625rem; font-weight: 500; letter-spacing: 0; opacity: 1;
+}
+html.fx-rental .hero-private .hero-private__cta{ border-color: var(--ad-line-ink-strong); }
+html.fx-rental .hero-private__cta:is(:hover, :active){ background: #2F423D; color: var(--ad-on-ink); }
+html.fx-rental .hero-private .hero-private__cta:is(:hover, :active){ border-color: var(--ad-on-ink); }
+html.fx-rental .hero-private .hero-private__cta:focus-visible{ outline: 2px solid var(--ad-on-ink); outline-offset: 3px; }
+
+/* ---------- 5. מקטעי הטקסט ---------- */
+html.fx-rental .section-text .section-text__inner{ max-width: none; margin: 0; }
+html.fx-rental .section-text .section-text__body{ max-width: var(--pf-read); color: var(--ad-ink); }
+html.fx-rental .section-text__body a:not(.hero-private__cta){ color: var(--ad-on-washi); font-weight: 400; text-underline-offset: .3em; text-decoration-thickness: 1px; }
+html.fx-rental .section-text__body .hero-private__cta-row{ margin: 2rem 0 1.75rem; }
+html.fx-rental .research-stats{ margin: 1.25rem 0; }
+html.fx-rental .research-stats:last-child{ margin-bottom: 0; }
+html.fx-rental .research-stats li{ padding-right: 1.25rem; line-height: 1.7; }
+html.fx-rental .research-stats li::before{ top: .72em; width: 5px; height: 5px; opacity: 1; }
+html.fx-rental .research-stats a{ padding-block: 10px; }
+/* פסקאות הפתיחה, בגודל של משפטי הפתיחה בעמוד הארגונים */
+html.fx-rental .hero-private + .section-text .section-text__body{ font-size: clamp(1.0625rem, 1rem + .3vw, 1.25rem); line-height: 1.8; }
+
+/* ---------- 6. גלריה: אותם צילומים, דירוג צבע אחד ---------- */
+html.fx-rental .gallery-captioned__grid{ max-width: none; margin: 0; gap: 6px; }
+html.fx-rental .gallery-captioned__item img{ filter: saturate(.8) sepia(.08) contrast(1.02) brightness(1); }
+html.fx-rental .gallery-captioned__item:nth-child(2) img{ filter: saturate(.68) sepia(.22) contrast(1.02) brightness(1.04); }
+html.fx-rental .gallery-captioned__item:nth-child(3) img{ filter: saturate(.72) sepia(.1) contrast(1.02) brightness(.98); }
+html.fx-rental .gallery-captioned__item:nth-child(n):hover img{ transform: none; }
+
+/* ---------- 7. טופס ---------- */
+html.fx-rental .contact-private .contact-private__kicker{ margin-bottom: 1.5rem; }
+html.fx-rental .contact-private > *{ max-width: none; margin-inline: 0; }
+html.fx-rental .contact-private :is(.contact-form, .contact-form__status){ max-width: var(--pf-read); margin-inline: 0; }
+html.fx-rental .contact-private .contact-form__label{ font-size: .9375rem; color: var(--ad-on-washi); opacity: 1; }
+html.fx-rental .contact-private :is(.contact-form__input, .contact-form__textarea){
+  min-height: 48px; font-size: 1rem; font-weight: 400; color: var(--ad-ink); background: transparent; border: 1px solid var(--ad-line-washi-strong); border-radius: var(--ad-r-ui);
+}
+html.fx-rental .contact-private :is(.contact-form__input, .contact-form__textarea):focus{ border-color: var(--ad-on-washi); box-shadow: 0 0 0 1px var(--ad-on-washi); }
+html.fx-rental .contact-private :is(.contact-form__input, .contact-form__textarea)::placeholder{ color: rgba(59,81,75,.85); font-weight: 300; opacity: 1; }
+html.fx-rental .contact-private .contact-form__submit{ min-height: 52px; font-size: 1.0625rem; letter-spacing: 0; border-radius: var(--ad-r-ui); color: var(--ad-on-ink); }
+html.fx-rental .contact-private .contact-form__note{ font-size: .875rem; }
+html.fx-rental .contact-private .contact-form__alt{ margin-top: 2rem; text-align: right; font-size: 1rem; }
+html.fx-rental .contact-private .contact-private__direct{ justify-content: flex-start; gap: .75rem; margin-top: 1.25rem; }
+html.fx-rental .contact-private .contact-private__btn{ min-height: 48px; font-size: .9375rem; border-color: var(--ad-line-washi-strong); border-radius: var(--ad-r-ui); opacity: 1; }
+html.fx-rental .contact-private .contact-private__btn:hover{ background: var(--ad-on-washi); border-color: var(--ad-on-washi); color: var(--ad-on-ink); }
+html.fx-rental .contact-private .contact-form__status{ text-align: right; font-size: 1rem; }
+@media (max-width: 640px){ html.fx-rental .contact-private .contact-private__direct{ flex-direction: row; } }
+@media (max-width: 768px){
+  html.fx-rental .contact-private .contact-form__group{ margin-bottom: 0; }
+  html.fx-rental .contact-private .contact-form__row{ row-gap: 24px; margin-bottom: 24px; }
+  html.fx-rental .contact-private .contact-form > .contact-form__group{ margin-bottom: 24px; }
+}
+
+/* ---------- 8. שאלות נפוצות ---------- */
+html.fx-rental .faq-section__inner{ max-width: none; margin: 0; }
+html.fx-rental .faq-section__title{ margin-bottom: 1rem; }
+html.fx-rental .faq-item{ border-bottom-color: var(--ad-line-washi); }
+html.fx-rental .faq-item__q{ min-height: 56px; padding: 1rem 0; font-size: clamp(1rem, .97rem + .2vw, 1.125rem); line-height: 1.5; color: var(--ad-ink); }
+html.fx-rental .faq-item__q::after{ color: var(--ad-on-washi-2); }
+html.fx-rental .faq-item__a{ max-width: var(--pf-read); padding-bottom: 1.5rem; color: var(--ad-ink); }
+html.fx-rental .faq-item__a a{ color: var(--ad-on-washi); }
+/* שדה או שאלה שמקבלים מיקוד לא נעצרים מתחת לפס העליון; הקפיצה לטופס ולשאלות נשארת צמודה לפס */
+html.fx-rental{ scroll-padding-top: calc(var(--adf-h, 56px) + 12px); }
+html.fx-rental :is(#contact, #faq){ scroll-margin-top: -13px; }
+
+/* ---------- 9. הפס הצף בנייד: בלי צל ---------- */
+html.fx-rental .hr-sticky{ background: var(--ad-on-washi); box-shadow: none; border-top: 1px solid var(--ad-line-ink); }
+html.fx-rental .hr-sticky a{ color: var(--ad-on-ink); font-weight: 500; font-size: 1.0625rem; }
+html.fx-rental .hr-sticky a:focus-visible{ outline: 2px solid var(--ad-on-ink); outline-offset: -5px; }
+/* שדה או כפתור שמקבלים מיקוד לא נעצרים מתחת לפס הצף */
+@media (max-width: 700px){ html.fx-rental{ scroll-padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px)); } }
