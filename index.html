@@ -3355,6 +3355,40 @@
             "ticketUrl": "https://www.eventer.co.il/soltherapy16",
             "ticketPrice": "",
             "status": "past"
+          },
+          {
+            "slug": "jaffa-port-jan-13",
+            "name": "מדיטציות סאונד בנמל יפו",
+            "nameEn": "Sound Meditations at Jaffa Port",
+            "date": "2027-01-13T18:30",
+            "dateDisplay": "13.01.2027 / יום רביעי / 18:30 + 20:30",
+            "dateShort": "13 JAN 2027 / 18:30 + 20:30",
+            "venue": "בית המכולות, מחסן 3, נמל יפו",
+            "venueEn": "Beit HaMecholot, Jaffa Port",
+            "address": "מחסן 3, נמל יפו, תל אביב-יפו",
+            "image": "assets/events/jaffa-port-jan.webp",
+            "imageAlt": "סול תרפי x בית המכולות - מדיטציות סאונד בנמל יפו",
+            "description": "18:30 אנה הלטה. 20:30 מיכל דוברובינסקי ואורי שיניצקי, הרצאה ומדיטציית סאונד.",
+            "pageUrl": "/jaffa-port#d13",
+            "ticketPrice": "100",
+            "status": "upcoming"
+          },
+          {
+            "slug": "jaffa-port-jan-27",
+            "name": "מדיטציות סאונד בנמל יפו",
+            "nameEn": "Sound Meditations at Jaffa Port",
+            "date": "2027-01-27T18:30",
+            "dateDisplay": "27.01.2027 / יום רביעי / 18:30 + 20:30",
+            "dateShort": "27 JAN 2027 / 18:30 + 20:30",
+            "venue": "בית המכולות, מחסן 3, נמל יפו",
+            "venueEn": "Beit HaMecholot, Jaffa Port",
+            "address": "מחסן 3, נמל יפו, תל אביב-יפו",
+            "image": "assets/events/jaffa-port-jan.webp",
+            "imageAlt": "סול תרפי x בית המכולות - מדיטציות סאונד בנמל יפו",
+            "description": "18:30 ספי ציזלינג. 20:30 אקו.",
+            "pageUrl": "/jaffa-port#d27",
+            "ticketPrice": "100",
+            "status": "upcoming"
           }
         ]
         </script>
@@ -4399,9 +4433,12 @@
             var isSoldout = status === 'soldout';
             var cardClass = 'events-card' + (isSoldout ? ' events-card--soldout' : '');
 
+            // pageUrl: event with its own landing page (several rounds) - one button to that page instead of ticketUrl + event-<slug>.html
             var ctaHtml;
             if (isSoldout) {
                 ctaHtml = '<span class="events-card__cta events-card__cta--soldout">Sold Out</span>';
+            } else if (event.pageUrl) {
+                ctaHtml = '<a href="' + event.pageUrl + '" class="events-card__cta">לפרטים ולכרטיסים</a>';
             } else {
                 ctaHtml = '<a href="' + event.ticketUrl + '" class="events-card__cta" target="_blank" rel="noopener">כרטיסים</a>';
             }
@@ -4424,7 +4461,7 @@
                     descHtml +
                     '<div class="events-card__actions">' +
                         ctaHtml +
-                        '<a href="event-' + event.slug + '.html" class="events-card__details-link">פרטים נוספים &#8592;</a>' +
+                        (event.pageUrl && !isSoldout ? '' : '<a href="' + (event.pageUrl || 'event-' + event.slug + '.html') + '" class="events-card__details-link">פרטים נוספים &#8592;</a>') +
                     '</div>' +
                 '</div>' +
             '</article>';
@@ -4440,11 +4477,13 @@
                 var ticketHtml;
                 if (isSoldout) {
                     ticketHtml = '<span class="events-compact-row__ticket events-compact-row__ticket--soldout">Sold Out</span>';
+                } else if (event.pageUrl) {
+                    ticketHtml = '<a href="' + event.pageUrl + '" class="events-compact-row__ticket">לפרטים ולכרטיסים &#8592;</a>';
                 } else {
                     ticketHtml = '<a href="' + event.ticketUrl + '" class="events-compact-row__ticket" target="_blank" rel="noopener">כרטיסים &#8592;</a>';
                 }
                 actionsHtml = ticketHtml +
-                    '<a href="event-' + event.slug + '.html" class="events-compact-row__details">פרטים &#8592;</a>';
+                    (event.pageUrl && !isSoldout ? '' : '<a href="' + (event.pageUrl || 'event-' + event.slug + '.html') + '" class="events-compact-row__details">פרטים &#8592;</a>');
             }
 
             var dateShort = event.dateShort || event.dateDisplay;
