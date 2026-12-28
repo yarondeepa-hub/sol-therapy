@@ -2,7 +2,124 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex,nofollow">
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  // 14.11.2026: test traffic -> traffic_type=internal for the GA4 internal-traffic filter (localhost / 127.0.0.1, or qa-test / lead-mail-test in the URL; kept for the rest of the visit). Measurement only.
+  try{var solQA=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)||/qa-test|lead-mail-test/i.test(location.search);try{if(solQA)sessionStorage.setItem('solQA','1');else solQA=sessionStorage.getItem('solQA')==='1';}catch(_){}if(solQA)gtag('set',{traffic_type:'internal'});}catch(_){}
+  gtag('config', 'G-C5VRCQ9M6V');
+  gtag('config', 'AW-1040664815');
+  (function(){
+    function loadGtag(){ if(window.__gtagLoaded) return; window.__gtagLoaded=1;
+      var s=document.createElement('script'); s.async=true;
+      s.src='https://www.googletagmanager.com/gtag/js?id=G-C5VRCQ9M6V';
+      document.head.appendChild(s); }
+    if(document.readyState==='complete'){ setTimeout(loadGtag,1); }
+    else { window.addEventListener('load', function(){ ('requestIdleCallback' in window) ? requestIdleCallback(loadGtag,{timeout:3000}) : setTimeout(loadGtag,1500); }); }
+    ['scroll','pointerdown','keydown','touchstart'].forEach(function(e){ window.addEventListener(e, loadGtag, {once:true, passive:true}); });
+  })();
+</script>
+<!-- Meta Pixel 902345231064039 - deferred like gtag above; events queue in the fbq stub so nothing is lost. -->
+<script>
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[]}(window);
+  fbq('init', '902345231064039');
+  fbq('track', 'PageView');
+  fbq('track', 'ViewContent', {content_name: 'jaffa-port', content_category: 'jaffa_port'});
+  (function(){
+    function loadFbq(){ if(window.__fbqLoaded) return; window.__fbqLoaded=1;
+      var s=document.createElement('script'); s.async=true;
+      s.src='https://connect.facebook.net/en_US/fbevents.js';
+      document.head.appendChild(s); }
+    if(document.readyState==='complete'){ setTimeout(loadFbq,1); }
+    else { window.addEventListener('load', function(){ ('requestIdleCallback' in window) ? requestIdleCallback(loadFbq,{timeout:3000}) : setTimeout(loadFbq,1500); }); }
+    ['scroll','pointerdown','keydown','touchstart'].forEach(function(e){ window.addEventListener(e, loadFbq, {once:true, passive:true}); });
+  })();
+</script>
+<!-- Outbound Eventer tagging: utm + saved fbclid on live clicks only (JSON-LD untouched). Fails open. Same script as cloud-morning.html; click_location reads data-loc. -->
+<script>
+  (function(){
+    try{
+      var KEY='solAttr', attr={};
+      try{ attr=JSON.parse(sessionStorage.getItem(KEY)||'{}'); }catch(_){ attr={}; }
+      try{
+        var qs=new URLSearchParams(location.search), changed=false;
+        qs.forEach(function(v,k){ if(k==='fbclid'||k.indexOf('utm_')===0){ attr[k]=v; changed=true; } });
+        if(changed) sessionStorage.setItem(KEY,JSON.stringify(attr));
+      }catch(_){}
+      // sol_src = source/medium of the first entry to the site (landing UTM, else referrer, else direct).
+      // A custom param for our own reporting - NOT utm. utm_* is never added or changed here (5.9.2026 incident).
+      // sessionStorage = first entry of this visit (a real source replaces direct); localStorage = first non-direct entry, kept 30 days.
+      var solSrc='';
+      try{
+        var SK='solSrc', now=Date.now(), cur='', ss='', ls=null, rh='';
+        var sq=new URLSearchParams(location.search), us=(sq.get('utm_source')||'').trim(), um=(sq.get('utm_medium')||'').trim();
+        try{ rh=document.referrer?new URL(document.referrer).hostname.toLowerCase():''; }catch(_){ rh=''; }
+        var internal=!!rh&&(rh===location.hostname||/(^|\.)(sol-therapy\.com|eventer\.co\.il)$/.test(rh));
+        if(us){ cur=us+'/'+(um||'(not set)'); }
+        else if(rh&&!internal){
+          var se=rh.match(/(^|\.)(google|bing|yahoo|duckduckgo|yandex|baidu|ecosia)\./);
+          cur=se?se[2]+'/organic':rh.replace(/^(www|m|l|lm|mobile)\./,'')+'/referral';
+        }
+        else if(!rh){ cur='(direct)/(none)'; }
+        cur=cur.slice(0,100);
+        try{ ss=sessionStorage.getItem(SK)||''; }catch(_){}
+        if(cur&&(!ss||(ss==='(direct)/(none)'&&cur!==ss))){ ss=cur; try{ sessionStorage.setItem(SK,ss); }catch(_){} }
+        try{ ls=JSON.parse(localStorage.getItem(SK)||'null'); if(!ls||!ls.v||!(now-ls.t<2592e6)) ls=null; }catch(_){ ls=null; }
+        if(!ls&&cur&&cur!=='(direct)/(none)'){ ls={v:cur,t:now}; try{ localStorage.setItem(SK,JSON.stringify(ls)); }catch(_){} }
+        solSrc=(ss&&ss!=='(direct)/(none)')?ss:(ls?ls.v:(ss||'(direct)/(none)'));
+      }catch(_){}
+      // 14.11.2026: the same sol_src also as an event parameter on the Eventer-intent click events (GA4 custom dimension "sol_src"). Measurement only - links unchanged.
+      try{
+        var SOL_EV={eventer_click:1,ticket_click:1,ticket_click_artist:1,sticky_tickets_click:1,recording_to_event:1,artist_to_event:1,share_next_click:1,upcoming_click:1}, g0=window.gtag;
+        if(solSrc&&typeof g0==='function'&&!g0.solSrcWrap){
+          var gw=function(c,n,p){
+            if(c==='event'&&SOL_EV[n]&&arguments.length<4){
+              var q={}; if(p&&typeof p==='object'){ for(var k in p){ if(Object.prototype.hasOwnProperty.call(p,k)) q[k]=p[k]; } }
+              if(!q.sol_src) q.sol_src=solSrc;
+              return g0.call(this,c,n,q);
+            }
+            return g0.apply(this,arguments);
+          };
+          gw.solSrcWrap=1; window.gtag=gw;
+        }
+      }catch(_){}
+      document.addEventListener('click',function(e){
+        try{
+          if(!e.target||!e.target.closest) return;
+          var a=e.target.closest('a[href*="eventer.co.il"]'); if(!a) return;
+          var u=new URL(a.href,location.href);
+          var set=function(k,v){ if(v&&!u.searchParams.has(k)) u.searchParams.set(k,v); };
+          set('utm_source',attr.utm_source);
+          set('utm_medium',attr.utm_medium);
+          set('utm_campaign',attr.utm_campaign);
+          set('utm_content',attr.utm_content);
+          set('utm_term',attr.utm_term);
+          var solPage=/(^|\/)share\//.test(location.pathname)?'share':(location.pathname.split('/').pop()||'index').replace(/\.html?$/,'');
+          if(!solPage||solPage==='index') solPage='home';
+          set('sol_page',solPage);
+          var card=a.closest('[data-slug]');
+          var slug=(card&&card.getAttribute('data-slug'))||(location.pathname.split('/').pop()||'index').replace(/\.html?$/,'')||'index';
+          set('ref',slug); var solCode=(u.pathname.replace(/\/+$/,'').split('/').pop()||''); var solLoc=a.getAttribute('data-loc')||('other'); try{ if(typeof window.gtag==='function'){ window.gtag('event','eventer_click',{event_category:'cloud_outbound',source_page:solPage,event_slug:slug,event_code:solCode,artist:slug.replace(/-(b|early)$/,''),click_location:solLoc,page_path:location.pathname}); } }catch(_g){}
+          set('fbclid',attr.fbclid);
+          set('sol_src',solSrc);
+          a.href=u.toString();
+        }catch(_){}
+      },true);
+    }catch(_){}
+  })();
+</script>
+<!-- Meta: TicketClick, content_name = the round slug. eventer_click for GA4 is sent by the script above. -->
+<script>
+  document.addEventListener('click',function(e){
+    try{
+      if(!e.target||!e.target.closest) return;
+      var a=e.target.closest('a[href*="eventer.co.il"]'); if(!a) return;
+      var c=a.closest('[data-slug]'),slug=(c&&c.getAttribute('data-slug'))||'jaffa-port';
+      if(typeof window.fbq==='function') fbq('trackCustom','TicketClick',{content_name:slug});
+    }catch(_){}
+  },true);
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>מדיטציית סאונד בנמל יפו | סול תרפי x בית המכולות</title>
 <meta name="description" content="סאונד הילינג בתל אביב-יפו: מדיטציות סאונד בבית המכולות בנמל יפו. 13.1 אנה הלטה, מיכל דוברובינסקי ואורי שיניצקי. 27.1 ספי ציזלינג ואקו.">
@@ -69,7 +186,7 @@
     "price": "100",
     "priceCurrency": "ILS",
     "availability": "https://schema.org/InStock",
-    "url": "https://sol-therapy.com/jaffa-port#jaffa-haleta"
+    "url": "https://www.eventer.co.il/wvf4f"
    }
   },
   {
@@ -120,7 +237,7 @@
     "price": "100",
     "priceCurrency": "ILS",
     "availability": "https://schema.org/InStock",
-    "url": "https://sol-therapy.com/jaffa-port#jaffa-brain"
+    "url": "https://www.eventer.co.il/xvf4f"
    }
   },
   {
@@ -167,7 +284,7 @@
     "price": "100",
     "priceCurrency": "ILS",
     "availability": "https://schema.org/InStock",
-    "url": "https://sol-therapy.com/jaffa-port#jaffa-zisling"
+    "url": "https://www.eventer.co.il/dvf4f"
    }
   },
   {
@@ -214,7 +331,7 @@
     "price": "100",
     "priceCurrency": "ILS",
     "availability": "https://schema.org/InStock",
-    "url": "https://sol-therapy.com/jaffa-port#jaffa-echo"
+    "url": "https://www.eventer.co.il/01f4f"
    }
   },
   {
@@ -446,28 +563,28 @@ summary::-webkit-details-marker{display:none}
 <p class="type">מדיטציית סאונד</p>
 <p class="short">מהדמויות המרכזיות בסצנת הטכנו והאנדרגראונד בישראל וממייסדות קולקטיב פקוטק. מאחוריה למעלה משני עשורים בעמדה, במועדונים ובפסטיבלים בארץ ובעולם.</p>
 <details><summary>עוד על המפגש</summary><p>במפגש הקרוב נארח את אנה הלטה, מהדמויות המרכזיות והמוערכות ביותר בסצנת הטכנו והאנדרגראונד בישראל וממייסדות קולקטיב פקוטק (Pacotek). עם ניסיון של למעלה משני עשורים מאחורי העמדה במועדונים ובפסטיבלים הנחשבים ביותר בארץ ובעולם, אנה מובילה קו מוזיקלי ייחודי, עמוק ובלתי מתפשר. הסטים שלה הם מסעות סוחפים אל מחוזות הטכנו האיכותי וההיפנוטי, שבהם היא אורגת במיומנות צלילים ותדרים המאתגרים את התודעה ומזמינים להתמסרות מלאה, תוך ניקוי רעשי הרקע של הנפש.</p></details>
-<div class="buy"><p class="price"><b><span class="nw">100 ש"ח</span></b><span>לחברי דיגיתל <span class="nw">70 ש"ח</span></span></p><a class="btn btn--ticket" href="#" data-pending data-slug="jaffa-haleta" data-loc="round-card" aria-label="לרכישת כרטיסים: אנה הלטה, 13/01, סבב ראשון">לרכישת כרטיסים</a></div>
+<div class="buy"><p class="price"><b><span class="nw">100 ש"ח</span></b><span>לחברי דיגיתל <span class="nw">70 ש"ח</span></span></p><a class="btn btn--ticket" href="https://www.eventer.co.il/wvf4f" target="_blank" rel="noopener" data-slug="jaffa-haleta" data-loc="round-card" aria-label="לרכישת כרטיסים: אנה הלטה, 13/01, סבב ראשון">לרכישת כרטיסים</a></div>
 </article><article class="round" id="jaffa-brain" data-slug="jaffa-brain" data-event-date="2027-01-13" data-event-iso="2027-01-13T20:30">
 <p class="meta"><span>סבב שני</span><span class="t"><span>דלתות <bdi>20:00</bdi></span><b><bdi>20:30-22:30</bdi></b></span></p>
 <h3>איך המוח הופך צלילים לסיפור?</h3>
 <p class="type"><span class="hosts">מיכל דוברובינסקי ואורי שיניצקי</span>הרצאה ומדיטציית סאונד</p>
 <p class="short">שני חוקרי מוח לוקחים אותנו אל המוזיקה הקלאסית. נעקוב אחר הצליל מהרגע שבו הוא מרעיד את עור התוף, ועד לרגע שבו המוח הופך אותו לסיפור.</p>
 <details><summary>עוד על המפגש</summary><p class='plan'><span class="nw">הרצאה <bdi class="nw">20:30-21:15</bdi></span>, הפסקה, מדיטציית <span class="nw">סאונד <bdi class="nw">21:30-22:30</bdi></span>.</p><p>במפגש הקרוב נארח את מיכל דוברובינסקי ואורי שיניצקי, חוקרי מוח שיקחו אותנו לליל צלילה אל המוזיקה הקלאסית: הרצאה ומדיטציית סאונד.</p><p>נשמע את הכינורות של ויוואלדי הופכים לרוח חורפית, נלך עם בטהובן לצד פלגי מים ונרגיש איך ראוול מצייר את הזריחה.</p><p>היצירות שבחרנו מספרות סיפורים עוצמתיים של טבע וסערות, עולם רגשי בתוך הזמן.</p><p>מיכל ואורי יציידו אותנו במפת אוצר לשפת המוזיקה הקלאסית: נעקוב אחר הצליל מהרגע שבו הוא מרעיד את עור התוף, ועד לרגע שבו המוח הופך אותו לסיפור שמעורר בנו רגשות.</p><p>ברגע שלומדים לקרוא שפה חדשה, שומעים בה פתאום הרבה יותר.</p></details>
-<div class="buy"><p class="price"><b><span class="nw">100 ש"ח</span></b><span>לחברי דיגיתל <span class="nw">70 ש"ח</span></span></p><a class="btn btn--ticket" href="#" data-pending data-slug="jaffa-brain" data-loc="round-card" aria-label="לרכישת כרטיסים: איך המוח הופך צלילים לסיפור?, 13/01, סבב שני">לרכישת כרטיסים</a></div>
+<div class="buy"><p class="price"><b><span class="nw">100 ש"ח</span></b><span>לחברי דיגיתל <span class="nw">70 ש"ח</span></span></p><a class="btn btn--ticket" href="https://www.eventer.co.il/xvf4f" target="_blank" rel="noopener" data-slug="jaffa-brain" data-loc="round-card" aria-label="לרכישת כרטיסים: איך המוח הופך צלילים לסיפור?, 13/01, סבב שני">לרכישת כרטיסים</a></div>
 </article></section><div class="strips" aria-hidden="true"><div class="strip"></div><div class="strip"></div></div><section class="eve" aria-labelledby="d27"><p class="d" id="d27"><strong><bdi>27/01</bdi></strong> <small>רביעי</small></p><article class="round" id="jaffa-zisling" data-slug="jaffa-zisling" data-event-date="2027-01-27" data-event-iso="2027-01-27T18:30">
 <p class="meta"><span>סבב ראשון</span><span class="t"><span>דלתות <bdi>18:00</bdi></span><b><bdi>18:30-19:45</bdi></b></span></p>
 <h3>ספי ציזלינג</h3>
 <p class="type">מדיטציית סאונד</p>
 <p class="short">מהחצוצרנים, המלחינים והיוצרים המוערכים בסצנת הג'אז בישראל. במרחב המדיטטיבי הוא מייצר מרבדי ג'אז רוחני, ומשלב בהם מלודיות נוסטלגיות עם אלתור חופשי.</p>
 <details><summary>עוד על המפגש</summary><p>במפגש הקרוב נארח את ספי ציזלינג, מהחצוצרנים, המלחינים והיוצרים המוערכים והמשפיעים ביותר בסצנת הג'אז, <span class="nw">ה-Afrobeat</span> והמוזיקה השחורה העכשווית בישראל. ציזלינג, ששחרר את אלבום הבכורה שלו בקולקטיב המוזיקלי המוביל <span class="nw">Raw Tapes</span> וחתום כיום בלייבל הבריטי הנחשב <span class="nw">Tru Thoughts</span>, מוכר בזכות חתימת סאונד חמה, אנלוגית ורוחנית במיוחד. הנגינה שלו בחצוצרה היא צינור להעברת רגש חשוף, אוויר ונשימה. במרחב המדיטטיבי, ציזלינג מייצר מרבדי ג'אז רוחני (<span class="nw">Spiritual Jazz</span>) עשירים, השוזר מלודיות נוסטלגיות עם אלתור חופשי ומזמין את הקהל לצלילה עמוקה.</p></details>
-<div class="buy"><p class="price"><b><span class="nw">100 ש"ח</span></b><span>לחברי דיגיתל <span class="nw">70 ש"ח</span></span></p><a class="btn btn--ticket" href="#" data-pending data-slug="jaffa-zisling" data-loc="round-card" aria-label="לרכישת כרטיסים: ספי ציזלינג, 27/01, סבב ראשון">לרכישת כרטיסים</a></div>
+<div class="buy"><p class="price"><b><span class="nw">100 ש"ח</span></b><span>לחברי דיגיתל <span class="nw">70 ש"ח</span></span></p><a class="btn btn--ticket" href="https://www.eventer.co.il/dvf4f" target="_blank" rel="noopener" data-slug="jaffa-zisling" data-loc="round-card" aria-label="לרכישת כרטיסים: ספי ציזלינג, 27/01, סבב ראשון">לרכישת כרטיסים</a></div>
 </article><article class="round" id="jaffa-echo" data-slug="jaffa-echo" data-event-date="2027-01-27" data-event-iso="2027-01-27T20:30">
 <p class="meta"><span>סבב שני</span><span class="t"><span>דלתות <bdi>20:00</bdi></span><b><bdi>20:30-21:45</bdi></b></span></p>
 <h3>אקו</h3>
 <p class="type">מדיטציית סאונד</p>
 <p class="short">מהזמרות, היוצרות והראפריות המוערכות במוזיקה הישראלית, מקימת הלייבל "מיצי". במפגש זה היא פושטת את המקצבים המהירים וחוקרת את התדרים העמוקים של הסאונד.</p>
 <details><summary>עוד על המפגש</summary><p>במפגש הקרוב נארח את אקו (Echo), מהזמרות, היוצרות והראפריות המוערכות והטוטאליות במוזיקה הישראלית, מקימת הלייבל ״מיצי״ ועוד. אקו, המוכרת בזכות נוכחות בימתית מחשמלת והגשה ווקאלית עוצמתית, פושטת במפגש זה את המקצבים המהירים ומגיעה לחקור את התדרים העמוקים של הסאונד כצינור ישיר להעברת אנרגיה, רגש וריפוי. היא תייצר מרחב <span class="nw">אודיו-אטמוספרי</span> מהפנט ומזמינה את השוכבים בחלל למסע לא שגרתי, היפנוטי וחשוף של נשימה והקשבה פנימית.</p></details>
-<div class="buy"><p class="price"><b><span class="nw">100 ש"ח</span></b><span>לחברי דיגיתל <span class="nw">70 ש"ח</span></span></p><a class="btn btn--ticket" href="#" data-pending data-slug="jaffa-echo" data-loc="round-card" aria-label="לרכישת כרטיסים: אקו, 27/01, סבב שני">לרכישת כרטיסים</a></div>
+<div class="buy"><p class="price"><b><span class="nw">100 ש"ח</span></b><span>לחברי דיגיתל <span class="nw">70 ש"ח</span></span></p><a class="btn btn--ticket" href="https://www.eventer.co.il/01f4f" target="_blank" rel="noopener" data-slug="jaffa-echo" data-loc="round-card" aria-label="לרכישת כרטיסים: אקו, 27/01, סבב שני">לרכישת כרטיסים</a></div>
 </article></section></div></section>
 <section class="flow" aria-labelledby="ft"><svg class="sea" viewBox="0 0 1440 120" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><filter id="cut" x="-2%" y="-10%" width="104%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035 .09" numOctaves="3" seed="6"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter><g filter="url(#cut)"><path fill="#fdf5dc" d="M-20,-20 L-20,34 L0,36.5 12,38.2 24,39.6 36,40.5 48,40.8 60,40.4 72,39.3 84,37.7 96,35.6 108,33.4 120,31.3 132,29.6 144,28.6 156,28.3 168,28.8 180,30.1 192,32.0 204,34.2 216,36.3 228,38.0 240,39.1 252,39.2 264,38.3 276,36.4 288,33.9 300,31.0 312,28.1 324,25.8 336,24.4 348,24.3 360,25.6 372,28.2 384,32.1 396,36.6 408,41.2 420,45.3 432,48.4 444,49.8 456,49.4 468,47.1 480,43.1 492,37.7 504,31.8 516,25.9 528,20.9 540,17.5 552,16.0 564,16.8 576,19.6 588,24.3 600,30.0 612,36.2 624,41.9 636,46.4 648,49.1 660,49.6 672,48.0 684,44.4 696,39.5 708,33.9 720,28.4 732,23.9 744,21.0 756,20.1 768,21.4 780,24.5 792,29.2 804,34.7 816,40.2 828,45.0 840,48.3 852,49.6 864,48.8 876,46.0 888,41.5 900,35.9 912,30.0 924,24.6 936,20.3 948,17.7 960,17.1 972,18.5 984,21.7 996,26.3 1008,31.6 1020,36.9 1032,41.7 1044,45.2 1056,47.3 1068,47.6 1080,46.4 1092,43.8 1104,40.4 1116,36.6 1128,32.9 1140,29.8 1152,27.7 1164,26.7 1176,26.8 1188,28.0 1200,29.8 1212,32.0 1224,34.2 1236,36.1 1248,37.3 1260,37.7 1272,37.4 1284,36.4 1296,34.9 1308,33.1 1320,31.4 1332,30.1 1344,29.2 1356,28.9 1368,29.3 1380,30.4 1392,31.9 1404,33.7 1416,35.5 1428,37.2 1440,38.6 L1460,34 L1460,-20Z"/><path fill="none" stroke="#bb3355" stroke-width="4.5" opacity="1" d="M0,62.7 12,63.7 24,64.2 36,64.2 48,63.6 60,62.5 72,60.9 84,58.9 96,56.9 108,55.0 120,53.5 132,52.5 144,52.2 156,52.7 168,53.8 180,55.4 192,57.4 204,59.4 216,61.2 228,62.4 240,62.9 252,62.5 264,61.3 276,59.3 288,56.9 300,54.3 312,51.9 324,50.2 336,49.4 348,49.8 360,51.4 372,54.1 384,57.6 396,61.7 408,65.7 420,69.1 432,71.6 444,72.5 456,71.9 468,69.6 480,65.8 492,60.9 504,55.5 516,50.2 528,45.6 540,42.3 552,40.8 564,41.2 576,43.6 588,47.6 600,52.8 612,58.5 624,64.0 636,68.7 648,71.9 660,73.3 672,72.8 684,70.4 696,66.4 708,61.5 720,56.3 732,51.5 744,47.7 756,45.5 768,45.0 780,46.5 792,49.6 804,53.9 816,58.8 828,63.7 840,67.9 852,70.8 864,72.0 876,71.3 888,68.9 900,65.1 912,60.3 924,55.1 936,50.2 948,46.2 960,43.6 972,42.6 984,43.4 996,45.9 1008,49.6 1020,54.1 1032,58.9 1044,63.4 1056,67.1 1068,69.7 1080,70.8 1092,70.4 1104,68.8 1116,66.2 1128,63.0 1140,59.5 1152,56.3 1164,53.7 1176,51.9 1188,51.1 1200,51.2 1212,52.2 1224,53.7 1236,55.6 1248,57.5 1260,59.1 1272,60.2 1284,60.7 1296,60.7 1308,60.1 1320,59.0 1332,57.7 1344,56.4 1356,55.3 1368,54.5 1380,54.2 1392,54.4 1404,55.1 1416,56.2 1428,57.5 1440,59.0"/><path fill="none" stroke="#fdf5dc" stroke-width="2.6" opacity="0.55" d="M0,83.1 12,83.3 24,83.1 36,82.3 48,81.2 60,79.8 72,78.1 84,76.5 96,74.9 108,73.7 120,72.9 132,72.7 144,73.0 156,74.0 168,75.3 180,77.0 192,78.7 204,80.3 216,81.6 228,82.3 240,82.3 252,81.6 264,80.3 276,78.4 288,76.3 300,74.3 312,72.5 324,71.3 336,71.0 348,71.6 360,73.1 372,75.6 384,78.6 396,81.9 408,85.1 420,87.8 432,89.7 444,90.3 456,89.7 468,87.7 480,84.5 492,80.4 504,75.9 516,71.4 528,67.4 540,64.5 552,62.9 564,62.9 576,64.5 588,67.5 600,71.6 612,76.4 624,81.3 636,85.8 648,89.3 660,91.4 672,92.0 684,90.9 696,88.4 708,84.7 720,80.4 732,75.9 744,71.9 756,68.8 768,66.9 780,66.6 792,67.8 804,70.3 816,73.8 828,77.8 840,81.9 852,85.5 864,88.1 876,89.4 888,89.3 900,87.8 912,85.0 924,81.4 936,77.2 948,73.1 960,69.5 972,66.9 984,65.4 996,65.4 1008,66.6 1020,69.1 1032,72.4 1044,76.2 1056,80.1 1068,83.6 1080,86.4 1092,88.3 1104,89.0 1116,88.6 1128,87.2 1140,85.0 1152,82.3 1164,79.5 1176,76.9 1188,74.6 1200,73.0 1212,72.1 1224,72.0 1236,72.5 1248,73.6 1260,74.9 1272,76.4 1284,77.8 1296,78.9 1308,79.6 1320,79.9 1332,79.7 1344,79.2 1356,78.5 1368,77.6 1380,76.8 1392,76.1 1404,75.7 1416,75.6 1428,75.9 1440,76.5"/><path fill="none" stroke="#fdf5dc" stroke-width="1.8" opacity="0.3" d="M0,99.9 12,99.5 24,98.8 36,97.8 48,96.7 60,95.4 72,94.2 84,93.1 96,92.3 108,91.7 120,91.6 132,92.0 144,92.7 156,93.8 168,95.0 180,96.4 192,97.7 204,98.7 216,99.4 228,99.6 240,99.2 252,98.4 264,97.2 276,95.7 288,94.1 300,92.7 312,91.6 324,90.9 336,90.9 348,91.7 360,93.0 372,95.0 384,97.3 396,99.7 408,102.0 420,103.8 432,105.0 444,105.3 456,104.6 468,103.0 480,100.5 492,97.4 504,94.0 516,90.7 528,87.7 540,85.4 552,84.1 564,84.0 576,85.0 588,87.1 600,90.2 612,93.8 624,97.6 636,101.2 648,104.2 660,106.3 672,107.4 684,107.2 696,105.8 708,103.5 720,100.4 732,97.0 744,93.6 756,90.6 768,88.3 780,87.1 792,87.0 804,87.9 816,89.8 828,92.5 840,95.5 852,98.5 864,101.2 876,103.3 888,104.4 900,104.5 912,103.6 924,101.8 936,99.3 948,96.3 960,93.3 972,90.6 984,88.4 996,87.0 1008,86.5 1020,87.1 1032,88.5 1044,90.6 1056,93.2 1068,96.1 1080,98.8 1092,101.2 1104,103.0 1116,104.1 1128,104.4 1140,103.9 1152,102.7 1164,101.1 1176,99.1 1188,97.0 1200,95.1 1212,93.4 1224,92.2 1236,91.5 1248,91.3 1260,91.5 1272,92.2 1284,93.1 1296,94.1 1308,95.1 1320,96.0 1332,96.7 1344,97.0 1356,97.1 1368,97.0 1380,96.7 1392,96.2 1404,95.7 1416,95.3 1428,94.9 1440,94.8"/></g></svg><div class="wrap"><h2 id="ft">מהלך הערב</h2><ol><li><h3>פתיחת דלתות</h3><p><span class="nw">בשעה <bdi class="nw">18:00</bdi></span> לסבב הראשון, <span class="nw">ובשעה <bdi class="nw">20:00</bdi></span> לסבב השני.</p></li><li><h3>התמקמות על המזרנים</h3><p>כל אחד מוצא את המקום שלו, בשכיבה או בישיבה.</p></li><li><h3>ההתחלה</h3><p><span class="nw">בשעה <bdi class="nw">18:30</bdi></span> בסבב הראשון, <span class="nw">ובשעה <bdi class="nw">20:30</bdi></span> בסבב השני. פותחים בהנחיה קצרה, ואחריה סשן בשכיבה. הסבב השני של <bdi class="nw">13/01</bdi> נפתח בהרצאה (<bdi class="nw">20:30-21:15</bdi>), אחריה הפסקה קצרה, והמדיטציה <span class="nw">בשעה <bdi class="nw">21:30</bdi></span>.</p></li><li><h3>סיום</h3><p>הנחתה רכה, בשקט. הסבב הראשון מסתיים <span class="nw">בשעה <bdi class="nw">19:45</bdi></span>, והערב כולו <span class="nw">בשעה <bdi class="nw">23:00</bdi></span>.</p></li></ol></div></section>
 <section class="info wrap" aria-labelledby="pt"><h2 id="pt">פרטים מעשיים</h2><dl><div><dt>מתי</dt><dd>רביעי <bdi class="nw">13/01</bdi> ורביעי <bdi class="nw">27/01</bdi>, <span class="nw">בין <bdi class="nw">18:00</bdi></span> <span class="nw">ל-<bdi class="nw">23:00</bdi></span>. סבב ראשון <span class="nw">בשעה <bdi class="nw">18:30</bdi></span> (<span class="nw">דלתות <bdi class="nw">18:00</bdi></span>), סבב שני <span class="nw">בשעה <bdi class="nw">20:30</bdi></span> (<span class="nw">דלתות <bdi class="nw">20:00</bdi></span>).</dd></div><div><dt>איפה</dt><dd>בית המכולות, מחסן 3, נמל&nbsp;יפו.</dd></div><div><dt>מחיר</dt><dd><span class="nw">100 ש"ח</span> לכרטיס. לחברי דיגיתל <span class="nw">70 ש"ח</span>, עם קוד הטבה שמזינים ברכישה.</dd></div><div><dt>מה להביא</dt><dd>בגדים נוחים. מזרנים, סדינים וכריות יהיו במקום.</dd></div><div><dt>כרטיסים</dt><dd>כרטיס נפרד לכל&nbsp;סבב.</dd></div></dl></section>
