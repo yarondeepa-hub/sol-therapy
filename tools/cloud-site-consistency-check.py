@@ -36,7 +36,7 @@ def read(rel):
             with urllib.request.urlopen(LIVE+"/"+rel, timeout=20) as r: return r.read().decode("utf-8")
         except Exception as e: return None
     p=os.path.join(LOCAL,rel); return open(p,encoding="utf-8").read() if os.path.exists(p) else None
-errors=[]; warns=[]
+errors=[]; warns=[]; notes=[]   # notes = מידע על מה שלא נבדק, לא התראה
 ev_raw=json.loads(read("cloud-events.json") or "{}")
 events={}
 if isinstance(ev_raw,dict):
@@ -151,7 +151,10 @@ for slug,eslug in pairs().items():
 # הצלבה עם איוונטר
 try:
     snap=json.load(open(SNAP)) if os.path.exists(SNAP) else {"events":{}}; sev=snap.get("events",{})
-    if not sev: warns.append("אין סנאפשוט איוונטר (ריצה מחוץ למחשב של ירון) - הצלבת המלאי דולגה")
+    if not sev:
+        # בלי תיקיית הכספת זו ריצה מחוץ למחשב של ירון: צפוי, לא תקלה. במחשב עצמו סנאפשוט חסר נשאר אזהרה.
+        if os.path.isdir(BASE): warns.append("אין סנאפשוט איוונטר - הצלבת המלאי דולגה")
+        else: notes.append("ריצה מחוץ למחשב של ירון, אין סנאפשוט איוונטר - הצלבת המלאי דולגה")
     for slug,e in events.items():
         key=slug if slug in sev else {"freedom-fighters-early":"freedom-fighters-early"}.get(slug,slug)
         v=sev.get(key)
@@ -292,6 +295,29 @@ for _f,_h in _pages.items():
             errors.append(f"{_f}: המחלקה {_c} בשימוש אבל אין לה חוק CSS בעמוד - תוצג בעיצוב דפדפן גולמי (QA-09)")
 
 # 14. QA-04: תאריך שעבר ליד קישור הרשמה/רכישה בעמודי התוכן (מחוץ ל-script) - אזהרה.
+_DOW={"שני":0,"שלישי":1,"רביעי":2,"חמישי":3,"שישי":4,"שבת":5,"ראשון":6,
+      "mon":0,"tue":1,"wed":2,"thu":3,"fri":4,"sat":5,"sun":6}
+def _resolve_date(dd,mm,before):
+    """תאריך בלי שנה: השנה שבה יום השבוע הכתוב לפני התאריך מתאים; בלי יום בשבוע - המועד הקרוב ביותר להיום.
+    (28.12.2026: "שלישי 5.1" נקרא כינואר 2026 במקום ינואר 2027)"""
+    today=_dt.date.today(); cands=[]
+    for y in (today.year-1,today.year,today.year+1):
+        try: cands.append(_dt.date(y,mm,dd))
+        except ValueError: pass
+    w=re.search(r'(שני|שלישי|רביעי|חמישי|שישי|שבת|ראשון|\b(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*)[\s,]*$',before,re.I)
+    if w:
+        dow=_DOW[w.group(1) if w.group(1) in _DOW else w.group(1)[:3].lower()]
+        cands=[d for d in cands if d.weekday()==dow] or cands
+    return min(cands,key=lambda d:abs((d-today).days)) if cands else None
+_DATE=re.compile(r'(?<![\d.])(\d{1,2})\.(\d{1,2})(?:\.(\d{2,4}))?(?![\d.])')
+def _scopes(h):
+    """כרטיס (article) עם תאריך משלו נבדק לבד, כדי שקישור של כרטיס שכן לא ייוחס אליו; כל השאר נבדק יחד."""
+    cards_=[]
+    def _take(m):
+        if not _DATE.search(re.sub(r'<[^>]*>'," ",m.group(0))): return m.group(0)
+        cards_.append(m.group(0)); return " "
+    rest=re.sub(r'<article\b.*?</article>',_take,h,flags=re.S)
+    return cards_+[rest]
 if live:
     _scan=["cloud-hr.html","private.html","retreat.html","cloud-card.html"]
 else:
@@ -309,25 +335,30 @@ for _f in sorted(set(_scan)):
     if not _h: continue
     _noscript=re.sub(r'<script[^>]*>.*?</script>'," ",_h,flags=re.S)
     _noscript=re.sub(r'<style[^>]*>.*?</style>'," ",_noscript,flags=re.S)
-    # מסמנים קישורי הרשמה/רכישה, ואז מפשיטים את כל התגיות - נשאר טקסט גלוי בלבד
-    _noscript=re.sub(r'<a\s[^>]*(?:eventer\.co\.il|docs\.google\.com/forms|reg-link)[^>]*>'," [REGLINK] ",_noscript)
-    _noscript=re.sub(r'<[^>]*>'," ",_noscript)
-    for _m in re.finditer(r'(?<![\d.])(\d{1,2})\.(\d{1,2})(?:\.(\d{2,4}))?(?![\d.])',_noscript):
-        _dd,_mm=int(_m.group(1)),int(_m.group(2))
-        if not (1<=_dd<=31 and 1<=_mm<=12): continue
-        _yy=int(_m.group(3)) if _m.group(3) else _dt.date.today().year
-        if _yy<100: _yy+=2000
-        try: _d=_dt.date(_yy,_mm,_dd)
-        except ValueError: continue
-        if _d>=_dt.date.today()-_dt.timedelta(days=3): continue
-        _win=_noscript[max(0,_m.start()-400):_m.end()+400]
-        if "[REGLINK]" in _win:
-            warns.append(f"{_f}: תאריך שעבר {_dd}.{_mm}.{_yy} ליד קישור הרשמה/רכישה - עמוד חי מקדם אירוע שחלף? (QA-04)")
+    for _part in _scopes(_noscript):
+        # מסמנים קישורי הרשמה/רכישה, ואז מפשיטים את כל התגיות - נשאר טקסט גלוי בלבד
+        _txt=re.sub(r'<a\s[^>]*(?:eventer\.co\.il|docs\.google\.com/forms|reg-link)[^>]*>'," [REGLINK] ",_part)
+        _txt=re.sub(r'<[^>]*>'," ",_txt)
+        for _m in _DATE.finditer(_txt):
+            _dd,_mm=int(_m.group(1)),int(_m.group(2))
+            if not (1<=_dd<=31 and 1<=_mm<=12): continue
+            if _m.group(3):
+                _yy=int(_m.group(3)); _yy+=2000 if _yy<100 else 0
+                try: _d=_dt.date(_yy,_mm,_dd)
+                except ValueError: continue
+            else:
+                _d=_resolve_date(_dd,_mm,_txt[max(0,_m.start()-20):_m.start()])
+                if not _d: continue
+            if _d>=_dt.date.today()-_dt.timedelta(days=3): continue
+            if "[REGLINK]" in _txt[max(0,_m.start()-400):_m.end()+400]:
+                warns.append(f"{_f}: תאריך שעבר {_dd}.{_mm}.{_d.year} ליד קישור הרשמה/רכישה - עמוד חי מקדם אירוע שחלף? (QA-04)")
 
 src="האתר החי" if live else "העותק המקומי"
 
 # 12. (15.9.2026, אחרי ביקורת יועץ) סכמת עמוד השיתוף מול הכרטיסים - לפי קוד איוונטר, לא לפי שם:
-#     לכל Offer בעמוד שיתוח עתידי: שעת האירוע = שעת הכרטיס שנושא את הקוד; זמינות = תווית הכרטיס; מחיר 135 (מסיבה 70).
+#     לכל Offer בעמוד שיתוח עתידי: שעת האירוע = שעת הכרטיס שנושא את הקוד; זמינות = תווית הכרטיס; מחיר לפי PRICES.
+# מחיר כרטיס: 135, חוץ מסדרות עם מחיר משלהן (לפי תחילת ה-slug). סדרה חדשה במחיר אחר - להוסיף כאן.
+PRICES={"brain-sister":"145","rak-house":"100"}
 _cards_by_code={}
 _h=read("cloud.html") or ""
 for m in re.finditer(r'<article class="lp-card(?: [^"]*)?"[^>]*data-slug="([^"]+)"',_h):
@@ -360,7 +391,7 @@ for fn in _share_files:
                 if st and c["time"] and st!=c["time"]: errors.append(f"share/{fn}: ההצעה {code} תחת אירוע שמתחיל ב-{st} אבל הכרטיס ({c['slug']}) בשעה {c['time']}")
                 av=str(o.get("availability","")).split("/")[-1]
                 if av!=c["av"]: errors.append(f"share/{fn}: זמינות {av} להצעה {code} אבל הכרטיס ({c['slug']}) אומר {c['av']}")
-                price=str(o.get("price","")); exp="70" if "rak-house" in fn else "135"
+                price=str(o.get("price","")); exp=next((v for k,v in PRICES.items() if fn.startswith(k)),"135")
                 if price and price!=exp: errors.append(f"share/{fn}: מחיר {price} להצעה {code} (צפוי {exp})")
 # 13. גיל מקור המלאי: סנאפשוט ישן מ-12 שעות = אזהרה (הבדיקה מצליבה מול מקור שהתיישן)
 try:
@@ -374,5 +405,6 @@ except Exception: pass
 print(f"בדיקת עקביות קלאוד ({src}): {len(events)} אירועים ב-json, {len(cards)} כרטיסים")
 for x in errors: print("  שגיאה:",x)
 for x in warns: print("  אזהרה:",x)
+for x in notes: print("  הערה:",x)
 if not errors and not warns: print("  תקין - אין סתירות")
 sys.exit(1 if errors else 0)
