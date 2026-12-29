@@ -370,8 +370,13 @@ body[data-state="live"] .session-page{padding-bottom:7.5rem}
         <p class="session-page__lead">פסנתר מינימליסטי ומרחבי אמביינט</p>
         <div class="sp-hero"><picture><source srcset="/assets/cloud/artists-bw/raz-jan.webp" type="image/webp"><img src="/assets/cloud/artists-bw/raz-jan.jpg" fetchpriority="high" alt="יחזקאל רז - מדיטציית סאונד ב-CLOUD SPACE תל אביב" width="760" height="950"></picture></div>
 
-        <section class="upcoming" data-has-upcoming="1">
-            <h2 class="session-page__section-title">המפגש הקרוב</h2>
+        <section class="upcoming" data-has-upcoming="1" data-ext-one="המפגש הקרוב">
+            <h2 class="session-page__section-title">מפגשים קרובים</h2>
+            <div class="upcoming__item" data-until="2027-01-07T21:30:00+02:00" data-slug="jerusalem-raz" data-click-location="artist-page">
+                <span class="upcoming__when">חמישי <span dir="ltr">7.1</span></span>
+                <div class="upcoming__body"><a class="upcoming__name" href="/jerusalem" data-track="artist_to_event" data-placement="upcoming_list" data-event-slug="jerusalem-raz">מדיטציית סאונד עמוקה</a><p class="upcoming__sub">הספרייה הלאומית, ירושלים · 125 ש&quot;ח</p></div>
+                <div class="upcoming__round"><span class="upcoming__rtime"><span dir="ltr">20:00</span> ו-<span dir="ltr">21:30</span></span><a class="upcoming__book" href="https://www.nli.org.il/he/visit/events/soul-therapy-raz" target="_blank" rel="noopener" data-ext-ticket="nli-2027-01-07">כרטיסים</a></div>
+            </div>
             <div class="upcoming__item" data-date="2027-01-16" data-slug="raz-jan" data-click-location="artist-page">
                 <span class="upcoming__when">שבת <span dir="ltr">16.1</span> · <span dir="ltr">10:30</span></span>
                 <div class="upcoming__body"><a class="upcoming__name" href="/share/raz-jan.html" data-track="artist_to_event" data-placement="upcoming_list" data-event-slug="raz-jan">מדיטציית סאונד עמוקה</a><p class="upcoming__sub">פסנתר מינימליסטי ומרחבי אמביינט</p></div>
@@ -526,6 +531,22 @@ body[data-state="live"] .session-page{padding-bottom:7.5rem}
     }
     var st = document.querySelector('.sp-sticky[data-date]');
     if (st && now > new Date(st.getAttribute('data-date') + 'T23:59:59')) st.remove();
+    // ערבים מחוץ לקלאוד
+    document.querySelectorAll('.upcoming [data-until]').forEach(function(it){ if (Date.now() >= Date.parse(it.getAttribute('data-until'))) it.remove(); });
+    document.querySelectorAll('.upcoming[data-ext-one]').forEach(function(sec){
+        var n = [].filter.call(sec.children, function(c){ return c.classList.contains('upcoming__item'); }).length;
+        var h = sec.querySelector('h2'), none = sec.querySelector('[data-ext-none]');
+        if (n === 1) h.textContent = sec.getAttribute('data-ext-one');
+        if (!n && none) { h.textContent = 'ערבים קרובים'; none.hidden = false; }
+    });
+    document.addEventListener('click', function(e){
+        try {
+            var b = e.target.closest('a[data-ext-ticket]'); if (!b) return;
+            var slug = b.closest('[data-slug]').getAttribute('data-slug');
+            if (typeof window.gtag === 'function') gtag('event', 'ticket_click', { event_category: 'jerusalem_outbound', source_page: ARTIST, event_slug: slug, event_code: b.getAttribute('data-ext-ticket'), artist: ARTIST, click_location: 'artist-page', page_path: location.pathname });
+            if (typeof window.fbq === 'function') fbq('trackCustom', 'TicketClick', { content_name: slug });
+        } catch(_){}
+    }, true);
     // ---- 15.12.2026: "יש מקום בערבים האלה" - שני הערבים הקרובים שיש בהם מקום, נטענים בכל כניסה.
     // אותם מקורות ואותם כללים כמו /assets/session-upcoming.js: /cloud-events.json = המצב (listed, open, scheduled, והשעה עוד לא עברה);
     // גריד הליינאפ ב-/cloud.html = השם, שורת הכרטיס, התמונה והקישור לעמוד הערב; כרטיס עם "אזל" לא נכנס; שורה אחת לכל ערב.
