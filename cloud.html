@@ -1561,6 +1561,7 @@
               "cardstrip cardstrip"
               "tickets tickets"
               "news news"
+              "special special"
               "session session"
               "workshops workshops"
               "video   video"
@@ -1961,6 +1962,69 @@ a.lp-card__more{line-height:normal;text-align:center}a.lp-card__more:focus-visib
                 </form>
             </div>
         </section>
+
+        <!-- CLOUD: אירועים מיוחדים בקרוב (29.12.2026). מקומות שאינם שוקן 27, ולכן מחוץ ללוח הערבים. ברשת של המחשב נוספה השורה "special special".
+             מועד שעבר יורד לבד לפי שעון ישראל, כמו בעמוד הבית: 0107 = ירושלים ירדה, 0113 = נשאר 27 בינואר, 0127 = המקטע כולו יורד. בלי סקריפט הכול נשאר גלוי. -->
+        <div class="cloud-special" data-nosnippet>
+        <script>
+        (function(){var d=document.documentElement,n=Date.now();
+        [['0107','2027-01-07T21:30:00+02:00'],['0113','2027-01-13T20:30:00+02:00'],['0127','2027-01-27T20:30:00+02:00']]
+        .forEach(function(x){if(n>=Date.parse(x[1]))d.classList.add('cs-x'+x[0]);});})();
+        </script>
+        <style>
+        .cloud-special{width:100vw;margin:2.4rem calc(50% - 50vw) 0;text-align:center}
+        .cloud-special__title{font-family:var(--font-display);font-weight:600;font-size:1.6rem;line-height:1.2;color:var(--color-washi)}
+        .cloud-special__stage{margin-top:.5rem}
+        .cloud-special__art img{display:block;width:100%;height:auto}
+        .cloud-special__art--2{display:none}
+        .cloud-special__list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:38.6fr 28.2fr 26.2fr;padding-inline:3.5%}
+        .cloud-special__place{position:relative;padding-top:.55rem;min-width:0}
+        .cloud-special__name{display:block;font-family:var(--font-display);font-weight:600;font-size:1.12rem;line-height:1.3;color:var(--color-washi);text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:rgba(242,234,211,.35);text-underline-offset:.28em;transition:color .2s ease,text-decoration-color .2s ease}
+        .cloud-special__name::after{content:'';position:absolute;inset:-4.4rem 0 0}
+        .cloud-special__name span{white-space:nowrap}
+        .cloud-special__when{display:block;margin-top:.35rem;font-family:var(--font-body);font-weight:400;font-size:.95rem;line-height:1.4;color:#209CB4;white-space:nowrap}
+        .cloud-special__name:hover{color:#209CB4;text-decoration-color:currentColor}
+        .cloud-special__name:focus-visible{outline:none}.cloud-special__name:focus-visible::after{outline:2px solid var(--color-washi);outline-offset:-2px;border-radius:4px}
+        .cs-x0107 .cloud-special__art--1,.cs-x0107 .cloud-special__place--lib,.cs-x0113 .cloud-special__d13,.cs-x0127 .cloud-special{display:none}
+        .cs-x0107 .cloud-special__art--2{display:block}
+        .cs-x0107 .cloud-special__list{grid-template-columns:1fr 1fr;padding-inline:5%}
+        @media(max-width:411px){.cloud-special__name{font-size:1rem}.cloud-special__when{font-size:.9rem}}
+        @media(max-width:339px){.cloud-special__name{font-size:.875rem}}
+        @media(min-width:561px){
+          .cloud-special{width:100%;margin-inline:0}
+          .cloud-special__title{font-size:1.9rem}
+          .cloud-special__stage{margin-top:.9rem}
+          .cloud-special__list{grid-template-columns:40fr 31fr 29fr;padding-inline:0}
+          .cs-x0107 .cloud-special__list{grid-template-columns:1fr 1fr;padding-inline:11%}
+          .cloud-special__place{padding-top:.8rem}
+          .cloud-special__name::after{top:-6rem}
+        }
+        @media(min-width:980px){
+          .cloud-special{grid-area:special;width:100%;margin-top:3.6rem}
+          .cloud-special__name{font-size:1.25rem}.cloud-special__name::after{top:-9.5rem}.cloud-special__when{font-size:1rem}
+        }
+        @media(prefers-reduced-motion:reduce){.cloud-special__name{transition:none}}
+        </style>
+        <section aria-labelledby="cloudSpecialTitle">
+            <div class="cloud-special__title" id="cloudSpecialTitle">אירועים מיוחדים בקרוב</div>
+            <div class="cloud-special__stage">
+                <picture class="cloud-special__art cloud-special__art--1"><source media="(max-width:560px)" srcset="assets/cloud/special/now-m-780.webp 780w, assets/cloud/special/now-m-1170.webp 1170w" sizes="100vw" width="1170" height="212"><img src="assets/cloud/special/now-d-1060.webp" srcset="assets/cloud/special/now-d-1060.webp 1060w, assets/cloud/special/now-d-1590.webp 1590w, assets/cloud/special/now-d-2120.webp 2120w" sizes="(max-width:979px) 632px, 1060px" width="2120" height="338" alt="" loading="lazy" decoding="async"></picture>
+                <picture class="cloud-special__art cloud-special__art--2"><source media="(max-width:560px)" srcset="assets/cloud/special/jan8-m-780.webp 780w, assets/cloud/special/jan8-m-1170.webp 1170w" sizes="100vw" width="1170" height="336"><img src="assets/cloud/special/jan8-d-1060.webp" srcset="assets/cloud/special/jan8-d-1060.webp 1060w, assets/cloud/special/jan8-d-1590.webp 1590w, assets/cloud/special/jan8-d-2120.webp 2120w" sizes="(max-width:979px) 632px, 1060px" width="2120" height="412" alt="" loading="lazy" decoding="async"></picture>
+                <ul class="cloud-special__list">
+                    <li class="cloud-special__place cloud-special__place--lib"><a class="cloud-special__name" href="/jerusalem" data-ev="jerusalem"><span>הספרייה הלאומית,</span> <span>ירושלים</span></a><span class="cloud-special__when">5-7 בינואר</span></li>
+                    <li class="cloud-special__place"><a class="cloud-special__name" href="/jaffa-port" data-ev="jaffa-port"><span>בית המכולות,</span> <span>נמל יפו</span></a><span class="cloud-special__when"><span class="cloud-special__d13">13 ו-</span>27 בינואר</span></li>
+                    <li class="cloud-special__place"><a class="cloud-special__name" href="#newsletter" data-ev="retreats">ריטריטים</a><span class="cloud-special__when">בקרוב</span></li>
+                </ul>
+            </div>
+        </section>
+        <script>
+        /* measurement: the site's existing upcoming_click, same parameters as the homepage section */
+        (function(){var s=document.querySelector('.cloud-special');if(!s)return;s.addEventListener('click',function(e){try{
+          var a=e.target.closest('a[data-ev]');if(!a||typeof window.gtag!=='function')return;
+          window.gtag('event','upcoming_click',{click_location:'upcoming_lineup',target_slug:a.getAttribute('data-ev'),source_page:'cloud',link:a.href});
+        }catch(_){}});})();
+        </script>
+        </div>
 
         <section class="cloud-session" aria-label="מה מחכה לכם בסשן">
             <h2 class="cloud-session__title">מה מחכה לכם בסשן?</h2>
