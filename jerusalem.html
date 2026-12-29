@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  // 14.11.2026: test traffic -> traffic_type=internal for the GA4 internal-traffic filter (localhost / 127.0.0.1, or qa-test / lead-mail-test in the URL; kept for the rest of the visit). Measurement only.
+  try{var solQA=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)||/qa-test|lead-mail-test/i.test(location.search);try{if(solQA)sessionStorage.setItem('solQA','1');else solQA=sessionStorage.getItem('solQA')==='1';}catch(_){}if(solQA)gtag('set',{traffic_type:'internal'});}catch(_){}
+  gtag('config', 'G-C5VRCQ9M6V');
+  gtag('config', 'AW-1040664815');
+  (function(){
+    function loadGtag(){ if(window.__gtagLoaded) return; window.__gtagLoaded=1;
+      var s=document.createElement('script'); s.async=true;
+      s.src='https://www.googletagmanager.com/gtag/js?id=G-C5VRCQ9M6V';
+      document.head.appendChild(s); }
+    if(document.readyState==='complete'){ setTimeout(loadGtag,1); }
+    else { window.addEventListener('load', function(){ ('requestIdleCallback' in window) ? requestIdleCallback(loadGtag,{timeout:3000}) : setTimeout(loadGtag,1500); }); }
+    ['scroll','pointerdown','keydown','touchstart'].forEach(function(e){ window.addEventListener(e, loadGtag, {once:true, passive:true}); });
+  })();
+</script>
+<!-- Meta Pixel 902345231064039 - deferred like gtag above; events queue in the fbq stub so nothing is lost. -->
+<script>
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[]}(window);
+  fbq('init', '902345231064039');
+  fbq('track', 'PageView');
+  fbq('track', 'ViewContent', {content_name: 'jerusalem', content_category: 'jerusalem'});
+  (function(){
+    function loadFbq(){ if(window.__fbqLoaded) return; window.__fbqLoaded=1;
+      var s=document.createElement('script'); s.async=true;
+      s.src='https://connect.facebook.net/en_US/fbevents.js';
+      document.head.appendChild(s); }
+    if(document.readyState==='complete'){ setTimeout(loadFbq,1); }
+    else { window.addEventListener('load', function(){ ('requestIdleCallback' in window) ? requestIdleCallback(loadFbq,{timeout:3000}) : setTimeout(loadFbq,1500); }); }
+    ['scroll','pointerdown','keydown','touchstart'].forEach(function(e){ window.addEventListener(e, loadFbq, {once:true, passive:true}); });
+  })();
+</script>
+<!-- Clicks to the National Library box office: ticket_click (GA4) with the same parameters as eventer_click on /jaffa-port, + sol_src. The links themselves are never changed (utm is already in the href). Fails open. -->
+<script>
+  (function(){
+    try{
+      var KEY='solAttr', attr={};
+      try{ attr=JSON.parse(sessionStorage.getItem(KEY)||'{}'); }catch(_){ attr={}; }
+      try{
+        var qs=new URLSearchParams(location.search), changed=false;
+        qs.forEach(function(v,k){ if(k==='fbclid'||k.indexOf('utm_')===0){ attr[k]=v; changed=true; } });
+        if(changed) sessionStorage.setItem(KEY,JSON.stringify(attr));
+      }catch(_){}
+      // sol_src = source/medium of the first entry to the site (landing UTM, else referrer, else direct).
+      // A custom param for our own reporting - NOT utm. utm_* is never added or changed here (5.9.2026 incident).
+      // sessionStorage = first entry of this visit (a real source replaces direct); localStorage = first non-direct entry, kept 30 days.
+      var solSrc='';
+      try{
+        var SK='solSrc', now=Date.now(), cur='', ss='', ls=null, rh='';
+        var sq=new URLSearchParams(location.search), us=(sq.get('utm_source')||'').trim(), um=(sq.get('utm_medium')||'').trim();
+        try{ rh=document.referrer?new URL(document.referrer).hostname.toLowerCase():''; }catch(_){ rh=''; }
+        var internal=!!rh&&(rh===location.hostname||/(^|\.)(sol-therapy\.com|nli\.smarticket\.co\.il)$/.test(rh));
+        if(us){ cur=us+'/'+(um||'(not set)'); }
+        else if(rh&&!internal){
+          var se=rh.match(/(^|\.)(google|bing|yahoo|duckduckgo|yandex|baidu|ecosia)\./);
+          cur=se?se[2]+'/organic':rh.replace(/^(www|m|l|lm|mobile)\./,'')+'/referral';
+        }
+        else if(!rh){ cur='(direct)/(none)'; }
+        cur=cur.slice(0,100);
+        try{ ss=sessionStorage.getItem(SK)||''; }catch(_){}
+        if(cur&&(!ss||(ss==='(direct)/(none)'&&cur!==ss))){ ss=cur; try{ sessionStorage.setItem(SK,ss); }catch(_){} }
+        try{ ls=JSON.parse(localStorage.getItem(SK)||'null'); if(!ls||!ls.v||!(now-ls.t<2592e6)) ls=null; }catch(_){ ls=null; }
+        if(!ls&&cur&&cur!=='(direct)/(none)'){ ls={v:cur,t:now}; try{ localStorage.setItem(SK,JSON.stringify(ls)); }catch(_){} }
+        solSrc=(ss&&ss!=='(direct)/(none)')?ss:(ls?ls.v:(ss||'(direct)/(none)'));
+      }catch(_){}
+      // 14.11.2026: the same sol_src also as an event parameter on the Eventer-intent click events (GA4 custom dimension "sol_src"). Measurement only - links unchanged.
+      try{
+        var SOL_EV={eventer_click:1,ticket_click:1,ticket_click_artist:1,sticky_tickets_click:1,recording_to_event:1,artist_to_event:1,share_next_click:1,upcoming_click:1}, g0=window.gtag;
+        if(solSrc&&typeof g0==='function'&&!g0.solSrcWrap){
+          var gw=function(c,n,p){
+            if(c==='event'&&SOL_EV[n]&&arguments.length<4){
+              var q={}; if(p&&typeof p==='object'){ for(var k in p){ if(Object.prototype.hasOwnProperty.call(p,k)) q[k]=p[k]; } }
+              if(!q.sol_src) q.sol_src=solSrc;
+              return g0.call(this,c,n,q);
+            }
+            return g0.apply(this,arguments);
+          };
+          gw.solSrcWrap=1; window.gtag=gw;
+        }
+      }catch(_){}
+      document.addEventListener('click',function(e){
+        try{
+          if(!e.target||!e.target.closest) return;
+          var a=e.target.closest('a[href*="nli.smarticket.co.il"]'); if(!a) return;
+          var c=a.closest('[data-slug]'), slug=(c&&c.getAttribute('data-slug'))||'jerusalem';
+          if(typeof window.gtag==='function') window.gtag('event','ticket_click',{event_category:'jerusalem_outbound',source_page:'jerusalem',event_slug:slug,event_code:'nli-'+((c&&c.getAttribute('data-event-iso'))||''),artist:(c&&c.getAttribute('data-artist'))||'',click_location:a.getAttribute('data-loc')||'other',page_path:location.pathname});
+        }catch(_){}
+      },true);
+    }catch(_){}
+  })();
+</script>
+<!-- Meta: TicketClick, content_name = the evening slug (jerusalem-haleta / jerusalem-zisling / jerusalem-raz). -->
+<script>
+  document.addEventListener('click',function(e){
+    try{
+      if(!e.target||!e.target.closest) return;
+      var a=e.target.closest('a[href*="nli.smarticket.co.il"]'); if(!a) return;
+      var c=a.closest('[data-slug]'),slug=(c&&c.getAttribute('data-slug'))||'jerusalem';
+      if(typeof window.fbq==='function') fbq('trackCustom','TicketClick',{content_name:slug});
+    }catch(_){}
+  },true);
+</script>
+
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>מדיטציית סאונד בספרייה הלאומית בירושלים | סול תרפי</title>
+<meta name="description" content="חוויה מוזיקלית-מדיטטיבית בשכיבה, עם מוזיקאים מובילים. 5-7 בינואר 2027, במסגרת פסטיבל החורף &quot;אורות גבוהים&quot;.">
+<meta name="theme-color" content="#ebe8e4">
+<link rel="canonical" href="https://sol-therapy.com/jerusalem">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="Sol Therapy">
+<meta property="og:title" content="מדיטציית סאונד בספרייה הלאומית בירושלים | סול תרפי">
+<meta property="og:description" content="חוויה מוזיקלית-מדיטטיבית בשכיבה, עם מוזיקאים מובילים. 5-7 בינואר 2027, במסגרת פסטיבל החורף &quot;אורות גבוהים&quot;.">
+<meta property="og:image" content="https://sol-therapy.com/assets/jerusalem/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="משתתפים שוכבים במפגש מדיטציית סאונד בספרייה הלאומית בירושלים">
+<meta property="og:url" content="https://sol-therapy.com/jerusalem">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="font" type="font/woff2" href="assets/jerusalem/Masada-Bold.woff2" crossorigin>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "MusicEvent",
+   "@id": "https://sol-therapy.com/jerusalem#jerusalem-haleta-1",
+   "url": "https://sol-therapy.com/jerusalem#jerusalem-haleta",
+   "name": "מדיטציית סאונד בהשתתפות אנה הלטה בספרייה הלאומית",
+   "description": "אנה הלטה מהדמויות המרכזיות בסצנת הטכנו והאנדרגראונד בישראל וממייסדות קולקטיב פקוטק.",
+   "image": "https://sol-therapy.com/assets/jerusalem/og.jpg",
+   "startDate": "2027-01-05T20:00:00+02:00",
+   "endDate": "2027-01-05T21:00:00+02:00",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "location": {
+    "@type": "Place",
+    "name": "הספרייה הלאומית",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "קפלן 1",
+     "addressLocality": "ירושלים",
+     "addressCountry": "IL"
+    }
+   },
+   "performer": {
+    "@type": "Person",
+    "name": "אנה הלטה",
+    "@id": "https://sol-therapy.com/artists/anna-haleta#artist",
+    "url": "https://sol-therapy.com/artists/anna-haleta"
+   },
+   "organizer": {
+    "@type": "Organization",
+    "name": "Sol Therapy",
+    "alternateName": "סול תרפי",
+    "url": "https://sol-therapy.com"
+   },
+   "superEvent": {
+    "@type": "Festival",
+    "name": "אורות גבוהים",
+    "location": {
+     "@type": "Place",
+     "name": "הספרייה הלאומית",
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "קפלן 1",
+      "addressLocality": "ירושלים",
+      "addressCountry": "IL"
+     }
+    }
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "125",
+    "priceCurrency": "ILS",
+    "availability": "https://schema.org/InStock",
+    "url": "https://nli.smarticket.co.il/%D7%A1%D7%95%D7%9C_%D7%AA_%D7%A8%D7%A4%D7%99_x_%D7%90%D7%95%D7%A8%D7%95%D7%AA_%D7%92%D7%91%D7%95%D7%94%D7%99%D7%9D_%7C_%D7%90%D7%A0%D7%94_%D7%94%D7%9C%D7%98%D7%94/"
+   }
+  },
+  {
+   "@type": "MusicEvent",
+   "@id": "https://sol-therapy.com/jerusalem#jerusalem-haleta-2",
+   "url": "https://sol-therapy.com/jerusalem#jerusalem-haleta",
+   "name": "מדיטציית סאונד בהשתתפות אנה הלטה בספרייה הלאומית",
+   "description": "אנה הלטה מהדמויות המרכזיות בסצנת הטכנו והאנדרגראונד בישראל וממייסדות קולקטיב פקוטק.",
+   "image": "https://sol-therapy.com/assets/jerusalem/og.jpg",
+   "startDate": "2027-01-05T21:30:00+02:00",
+   "endDate": "2027-01-05T22:30:00+02:00",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "location": {
+    "@type": "Place",
+    "name": "הספרייה הלאומית",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "קפלן 1",
+     "addressLocality": "ירושלים",
+     "addressCountry": "IL"
+    }
+   },
+   "performer": {
+    "@type": "Person",
+    "name": "אנה הלטה",
+    "@id": "https://sol-therapy.com/artists/anna-haleta#artist",
+    "url": "https://sol-therapy.com/artists/anna-haleta"
+   },
+   "organizer": {
+    "@type": "Organization",
+    "name": "Sol Therapy",
+    "alternateName": "סול תרפי",
+    "url": "https://sol-therapy.com"
+   },
+   "superEvent": {
+    "@type": "Festival",
+    "name": "אורות גבוהים",
+    "location": {
+     "@type": "Place",
+     "name": "הספרייה הלאומית",
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "קפלן 1",
+      "addressLocality": "ירושלים",
+      "addressCountry": "IL"
+     }
+    }
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "125",
+    "priceCurrency": "ILS",
+    "availability": "https://schema.org/InStock",
+    "url": "https://nli.smarticket.co.il/%D7%A1%D7%95%D7%9C_%D7%AA_%D7%A8%D7%A4%D7%99_x_%D7%90%D7%95%D7%A8%D7%95%D7%AA_%D7%92%D7%91%D7%95%D7%94%D7%99%D7%9D_%7C_%D7%90%D7%A0%D7%94_%D7%94%D7%9C%D7%98%D7%94/"
+   }
+  },
+  {
+   "@type": "MusicEvent",
+   "@id": "https://sol-therapy.com/jerusalem#jerusalem-zisling-1",
+   "url": "https://sol-therapy.com/jerusalem#jerusalem-zisling",
+   "name": "מדיטציית סאונד בהשתתפות ספי ציזלינג בספרייה הלאומית",
+   "description": "ספי ציזלינג מהחצוצרנים, המלחינים והיוצרים המוערכים בסצנת הג'אז בישראל.",
+   "image": "https://sol-therapy.com/assets/jerusalem/og.jpg",
+   "startDate": "2027-01-06T20:00:00+02:00",
+   "endDate": "2027-01-06T21:00:00+02:00",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "location": {
+    "@type": "Place",
+    "name": "הספרייה הלאומית",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "קפלן 1",
+     "addressLocality": "ירושלים",
+     "addressCountry": "IL"
+    }
+   },
+   "performer": {
+    "@type": "Person",
+    "name": "ספי ציזלינג",
+    "@id": "https://sol-therapy.com/artists/sefi-zisling#artist",
+    "url": "https://sol-therapy.com/artists/sefi-zisling"
+   },
+   "organizer": {
+    "@type": "Organization",
+    "name": "Sol Therapy",
+    "alternateName": "סול תרפי",
+    "url": "https://sol-therapy.com"
+   },
+   "superEvent": {
+    "@type": "Festival",
+    "name": "אורות גבוהים",
+    "location": {
+     "@type": "Place",
+     "name": "הספרייה הלאומית",
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "קפלן 1",
+      "addressLocality": "ירושלים",
+      "addressCountry": "IL"
+     }
+    }
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "125",
+    "priceCurrency": "ILS",
+    "availability": "https://schema.org/InStock",
+    "url": "https://nli.smarticket.co.il/%D7%A1%D7%95%D7%9C_%D7%AA_%D7%A8%D7%A4%D7%99_x_%D7%90%D7%95%D7%A8%D7%95%D7%AA_%D7%92%D7%91%D7%95%D7%94%D7%99%D7%9D_%7C_%D7%A1%D7%A4%D7%99_%D7%A6%D7%99%D7%96%D7%9C%D7%99%D7%A0%D7%92/"
+   }
+  },
+  {
+   "@type": "MusicEvent",
+   "@id": "https://sol-therapy.com/jerusalem#jerusalem-zisling-2",
+   "url": "https://sol-therapy.com/jerusalem#jerusalem-zisling",
+   "name": "מדיטציית סאונד בהשתתפות ספי ציזלינג בספרייה הלאומית",
+   "description": "ספי ציזלינג מהחצוצרנים, המלחינים והיוצרים המוערכים בסצנת הג'אז בישראל.",
+   "image": "https://sol-therapy.com/assets/jerusalem/og.jpg",
+   "startDate": "2027-01-06T21:30:00+02:00",
+   "endDate": "2027-01-06T22:30:00+02:00",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "location": {
+    "@type": "Place",
+    "name": "הספרייה הלאומית",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "קפלן 1",
+     "addressLocality": "ירושלים",
+     "addressCountry": "IL"
+    }
+   },
+   "performer": {
+    "@type": "Person",
+    "name": "ספי ציזלינג",
+    "@id": "https://sol-therapy.com/artists/sefi-zisling#artist",
+    "url": "https://sol-therapy.com/artists/sefi-zisling"
+   },
+   "organizer": {
+    "@type": "Organization",
+    "name": "Sol Therapy",
+    "alternateName": "סול תרפי",
+    "url": "https://sol-therapy.com"
+   },
+   "superEvent": {
+    "@type": "Festival",
+    "name": "אורות גבוהים",
+    "location": {
+     "@type": "Place",
+     "name": "הספרייה הלאומית",
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "קפלן 1",
+      "addressLocality": "ירושלים",
+      "addressCountry": "IL"
+     }
+    }
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "125",
+    "priceCurrency": "ILS",
+    "availability": "https://schema.org/InStock",
+    "url": "https://nli.smarticket.co.il/%D7%A1%D7%95%D7%9C_%D7%AA_%D7%A8%D7%A4%D7%99_x_%D7%90%D7%95%D7%A8%D7%95%D7%AA_%D7%92%D7%91%D7%95%D7%94%D7%99%D7%9D_%7C_%D7%A1%D7%A4%D7%99_%D7%A6%D7%99%D7%96%D7%9C%D7%99%D7%A0%D7%92/"
+   }
+  },
+  {
+   "@type": "MusicEvent",
+   "@id": "https://sol-therapy.com/jerusalem#jerusalem-raz-1",
+   "url": "https://sol-therapy.com/jerusalem#jerusalem-raz",
+   "name": "מדיטציית סאונד בהשתתפות יחזקאל רז בספרייה הלאומית",
+   "description": "יחזקאל רז מוזיקאי, פסנתרן ומפיק שיצירותיו זכו להכרה בינלאומית.",
+   "image": "https://sol-therapy.com/assets/jerusalem/og.jpg",
+   "startDate": "2027-01-07T20:00:00+02:00",
+   "endDate": "2027-01-07T21:00:00+02:00",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "location": {
+    "@type": "Place",
+    "name": "הספרייה הלאומית",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "קפלן 1",
+     "addressLocality": "ירושלים",
+     "addressCountry": "IL"
+    }
+   },
+   "performer": {
+    "@type": "Person",
+    "name": "יחזקאל רז",
+    "@id": "https://sol-therapy.com/artists/yehezkel-raz#artist",
+    "url": "https://sol-therapy.com/artists/yehezkel-raz"
+   },
+   "organizer": {
+    "@type": "Organization",
+    "name": "Sol Therapy",
+    "alternateName": "סול תרפי",
+    "url": "https://sol-therapy.com"
+   },
+   "superEvent": {
+    "@type": "Festival",
+    "name": "אורות גבוהים",
+    "location": {
+     "@type": "Place",
+     "name": "הספרייה הלאומית",
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "קפלן 1",
+      "addressLocality": "ירושלים",
+      "addressCountry": "IL"
+     }
+    }
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "125",
+    "priceCurrency": "ILS",
+    "availability": "https://schema.org/InStock",
+    "url": "https://nli.smarticket.co.il/%D7%A1%D7%95%D7%9C_%D7%AA_%D7%A8%D7%A4%D7%99_x_%D7%90%D7%95%D7%A8%D7%95%D7%AA_%D7%92%D7%91%D7%95%D7%94%D7%99%D7%9D_%7C_%D7%99%D7%97%D7%96%D7%A7%D7%90%D7%9C_%D7%A8%D7%96/"
+   }
+  },
+  {
+   "@type": "MusicEvent",
+   "@id": "https://sol-therapy.com/jerusalem#jerusalem-raz-2",
+   "url": "https://sol-therapy.com/jerusalem#jerusalem-raz",
+   "name": "מדיטציית סאונד בהשתתפות יחזקאל רז בספרייה הלאומית",
+   "description": "יחזקאל רז מוזיקאי, פסנתרן ומפיק שיצירותיו זכו להכרה בינלאומית.",
+   "image": "https://sol-therapy.com/assets/jerusalem/og.jpg",
+   "startDate": "2027-01-07T21:30:00+02:00",
+   "endDate": "2027-01-07T22:30:00+02:00",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "location": {
+    "@type": "Place",
+    "name": "הספרייה הלאומית",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "קפלן 1",
+     "addressLocality": "ירושלים",
+     "addressCountry": "IL"
+    }
+   },
+   "performer": {
+    "@type": "Person",
+    "name": "יחזקאל רז",
+    "@id": "https://sol-therapy.com/artists/yehezkel-raz#artist",
+    "url": "https://sol-therapy.com/artists/yehezkel-raz"
+   },
+   "organizer": {
+    "@type": "Organization",
+    "name": "Sol Therapy",
+    "alternateName": "סול תרפי",
+    "url": "https://sol-therapy.com"
+   },
+   "superEvent": {
+    "@type": "Festival",
+    "name": "אורות גבוהים",
+    "location": {
+     "@type": "Place",
+     "name": "הספרייה הלאומית",
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "קפלן 1",
+      "addressLocality": "ירושלים",
+      "addressCountry": "IL"
+     }
+    }
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "125",
+    "priceCurrency": "ILS",
+    "availability": "https://schema.org/InStock",
+    "url": "https://nli.smarticket.co.il/%D7%A1%D7%95%D7%9C_%D7%AA_%D7%A8%D7%A4%D7%99_x_%D7%90%D7%95%D7%A8%D7%95%D7%AA_%D7%92%D7%91%D7%95%D7%94%D7%99%D7%9D_%7C_%D7%99%D7%97%D7%96%D7%A7%D7%90%D7%9C_%D7%A8%D7%96/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "סול תרפי",
+     "item": "https://sol-therapy.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "מדיטציית סאונד בספרייה הלאומית בירושלים",
+     "item": "https://sol-therapy.com/jerusalem"
+    }
+   ]
+  }
+ ]
+}</script>
+<style>
+@font-face{font-family:'Masada';src:url('assets/jerusalem/Masada-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Masada';src:url('assets/jerusalem/Masada-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Hadassah Friedlaender';src:url('assets/jerusalem/HadassahFriedlaender-Light.woff2') format('woff2');font-weight:300;font-display:swap}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+/* הקיר מהצילום, השחור והאדום מהגרפיקה הרשמית */
+:root{--wall:#ebe8e4;--ink:#191919;--soft:#55504b;--coral:#ff4f4f;--line:rgba(25,25,25,.28);--line-d:rgba(235,232,228,.26);--edge:1.25rem;--max:1312px;--serif:'Hadassah Friedlaender','Frank Ruhl Libre',serif}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Masada','Heebo',Arial,sans-serif;font-weight:500;font-size:1.125rem;line-height:1.5;color:var(--ink);background:var(--wall);overflow-x:clip}
+body.lock{overflow:hidden}
+img{display:block;width:100%;height:auto}
+a{color:inherit}
+bdi{unicode-bidi:isolate;direction:ltr;white-space:nowrap}
+.nw{white-space:nowrap}
+h1,h2{font-weight:700}
+p{text-wrap:pretty}
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--edge)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.skip{position:absolute;inset-inline-start:1rem;top:-6rem;background:var(--ink);color:var(--wall);padding:.7rem 1rem;z-index:60}
+.skip:focus{top:1rem}
+.btn{display:flex;align-items:center;justify-content:center;min-height:54px;padding:.55rem 1.6rem .7rem;background:var(--coral);color:var(--ink);font:inherit;font-weight:700;font-size:1.25rem;line-height:1.2;text-decoration:none;transition:background-color .2s,color .2s}
+.btn:hover{background:var(--ink);color:var(--wall)}
+
+/* פס עליון */
+.bar{display:flex;align-items:center;justify-content:space-between;padding:.4rem var(--edge);max-width:var(--max);margin-inline:auto}
+.lockup{display:flex;width:max-content;align-items:center;gap:12px;min-height:48px;direction:ltr;text-decoration:none}
+.lockup i{display:block;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.lockup .mk{--m:url('assets/jerusalem/lockup-mark.png');width:17px;height:40px}
+.lockup .nm{--m:url('assets/jerusalem/lockup-name.png');width:132px;height:10.6px}
+.burger{width:48px;height:48px;background:none;border:0;color:inherit;cursor:pointer;display:grid;place-content:center;gap:7px;margin-inline-end:-10px}
+.burger span{display:block;width:26px;height:2px;background:currentColor}
+.menu{position:fixed;inset:0;z-index:50;background:var(--ink);color:var(--wall);display:none;flex-direction:column;overflow:auto}
+.menu.on{display:flex}
+.menu>.bar{width:100%}
+.menu ul{list-style:none;width:100%;max-width:var(--max);margin:auto;padding:1rem var(--edge) 3rem}
+.menu li a{display:inline-block;padding:.45rem 0;font-weight:700;font-size:clamp(1.9rem,4.6vw,2.7rem);line-height:1.2;text-decoration:none}
+.menu li a:hover{color:var(--coral)}
+.menu :focus-visible,.eves :focus-visible,.foot :focus-visible{outline-color:var(--wall)}
+.menu .burger span{grid-area:1/1}.menu .burger span:first-child{transform:rotate(45deg)}.menu .burger span:last-child{transform:rotate(-45deg)}
+
+/* פתיח: הצילום, ומתחתיו הכותרת כשתי שורות באותו רוחב, כמו בגרפיקה של הפסטיבל */
+.hall{position:relative}
+.hall img{aspect-ratio:3/2;object-fit:cover}
+.credit{font-size:.875rem;line-height:1.3;color:var(--soft);padding-top:.45rem;padding-bottom:.1rem;text-align:left}
+.title{padding-block:.55rem 2.6rem}
+.lock-w{container-type:inline-size}
+h1 span{display:block;white-space:nowrap;line-height:.98}
+h1 .a{font-size:15vw;font-size:calc(100cqi/var(--ra))}
+h1 .b{font-size:8.4vw;font-size:calc(100cqi/var(--rb));margin-top:.16em}
+.sub{margin-top:.95rem;font-size:1.125rem;line-height:1.4}
+.when{margin-top:.5rem;font-size:1.125rem;line-height:1.4}
+.when strong{display:block;font-size:1.6rem;line-height:1.25;font-weight:700}
+.title .btn{margin-top:1.15rem}
+
+/* פסקה וצילום מקרוב */
+.intro .text{padding-bottom:2.8rem}
+.intro .text p{font-family:var(--serif);font-weight:300;font-size:1.3125rem;line-height:1.62}
+.intro .text p+p{margin-top:1.1rem}
+
+/* שלושת הערבים: החדר החשוך */
+.eves{background:var(--ink);color:var(--wall);padding-block:2.4rem 3rem}
+.rounds{font-size:1.25rem;line-height:1.5}
+.rounds b{display:block;font-weight:700}
+.rounds span{display:block}
+.eve{padding-top:1.7rem;margin-top:1.9rem;border-top:1px solid var(--line-d)}
+.eve .d{color:var(--coral);font-weight:700;font-size:1.5rem;line-height:1.2}
+.eve h2{font-size:3.1rem;line-height:1;margin:.3rem 0 .55rem}
+.eve .t{font-family:var(--serif);font-weight:300;font-size:1.25rem;line-height:1.55}
+.eve .btn{margin-top:1.25rem;width:max-content;padding-inline:2.6rem}
+.eves .btn:hover{background:var(--wall);color:var(--ink)}
+.sold{margin-top:1.25rem;min-height:54px;display:flex;align-items:center;font-weight:700;font-size:1.25rem}
+
+/* פרטים והגרפיקה */
+.info{padding-block:2.6rem 3.4rem}
+.info li{list-style:none;padding:1.05rem 0 1.15rem;border-top:1px solid var(--line);font-size:1.1875rem;line-height:1.5}
+.info li:first-child{border-top:0;padding-top:0}
+.info li b{display:block;text-wrap:balance;font-weight:700;font-size:1.4375rem;line-height:1.35}
+.poster{margin-top:1.6rem}
+
+/* פוטר, לפי האתר */
+.foot{background:var(--ink);color:var(--wall);padding:3rem 0 2rem}
+.foot .main{display:flex;flex-direction:column;gap:2.2rem}
+.foot .mail{display:inline-flex;align-items:center;min-height:48px;margin-top:1rem;padding:.4rem 1.3rem .55rem;border:1px solid rgba(235,232,228,.6);text-decoration:none;font-weight:700}
+.foot .mail:hover{background:var(--wall);color:var(--ink)}
+.foot .links{display:grid;grid-template-columns:1fr 1fr;column-gap:1rem}
+.foot ul{list-style:none}
+.foot li a{display:inline-block;min-height:44px;padding:.62rem 0;font-size:1.05rem;line-height:1.3;text-decoration:none}
+.foot li a:hover{text-decoration:underline;text-underline-offset:.3em}
+.foot .base{display:flex;flex-direction:column-reverse;gap:.4rem;margin-top:1.8rem;padding-top:.9rem;border-top:1px solid var(--line-d);font-size:1rem}
+.foot .copy{direction:ltr;text-align:right}
+.foot .social{display:flex;margin-inline-start:-12px}
+.foot .social a{width:44px;height:44px;display:grid;place-items:center}
+.foot .social svg{width:20px;height:20px}
+
+/* פס דביק בנייד: מהפס ישר לקופה של הערב שנבחר */
+.sticky{position:fixed;inset-inline:0;bottom:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.55rem var(--edge) calc(.55rem + env(safe-area-inset-bottom));background:var(--wall);border-top:1px solid var(--line);transform:translateY(110%);visibility:hidden;transition:transform .3s,visibility .3s}
+.sticky.on{transform:none;visibility:visible}
+.sticky p{font-size:1.0625rem;line-height:1.2;font-weight:700}
+.sticky div{display:flex;gap:.5rem}
+.sticky .btn{min-height:48px;min-width:66px;padding:.3rem .8rem .45rem}
+@media(max-width:349px){.eve h2{font-size:2.7rem}.sticky .btn{min-width:54px;padding-inline:.4rem}}
+@media(min-width:600px) and (max-width:899px){:root{--edge:2.5rem}.hall img{aspect-ratio:2/1}.title .btn,.eve .btn{width:max-content;padding-inline:3rem}.info{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem}.poster{margin-top:0}}
+
+@media(min-width:900px){
+  :root{--edge:3rem}
+  body{font-size:1.1875rem}
+  .sticky{display:none}
+  .bar{padding-block:.7rem}
+  .lockup .mk{width:21px;height:48px}.lockup .nm{width:150px;height:12px}
+  .hall img{aspect-ratio:auto;height:clamp(340px,calc(100svh - 24.5rem),53vw);object-position:50% 78%}
+  .title{display:grid;grid-template-columns:7fr 5fr;column-gap:clamp(3rem,6vw,6.5rem);align-items:end;padding-block:1.1rem 4.6rem}
+  .sub{margin-top:0;font-size:1.3125rem}
+  .when{font-size:1.3125rem;margin-top:.7rem}.when strong{font-size:2.125rem}
+  .title .btn{width:max-content;padding-inline:3.2rem;margin-top:1.3rem}
+  .btn{min-height:58px;font-size:1.375rem}
+  .intro{display:grid;grid-template-columns:7fr 5fr;align-items:stretch;max-width:var(--max);margin-inline:auto;padding-inline:var(--edge);column-gap:clamp(3rem,6vw,6.5rem)}
+  .intro .text{padding:0 0 5rem}
+  .intro .text p{font-size:1.625rem;line-height:1.6}
+  .intro .text p+p{margin-top:1.4rem}
+  .rest{position:relative;z-index:1;align-self:end;margin-bottom:-11rem}
+  .eves{padding-block:4.2rem 5.5rem}
+  .rounds{font-size:1.5rem;min-height:6.8rem}
+  .cols{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto auto 1fr auto;column-gap:4.8rem;margin-top:4rem}
+  .eve{display:grid;grid-row:1/-1;grid-template-rows:subgrid;margin:0;padding:0;border:0;position:relative}
+  .eve+.eve::before{content:'';position:absolute;inset-block:0;inset-inline-start:-2.4rem;border-inline-start:1px solid var(--line-d)}
+  .eve .d{font-size:1.875rem}
+  .eve h2{font-size:clamp(3.4rem,5.9vw,5.4rem);line-height:.95;margin:.55rem 0 1.3rem}
+  .eve h2 span{display:block}
+  .eve .t{font-size:1.375rem;line-height:1.55}
+  .eve .btn,.sold{margin-top:2.2rem}
+  .info{display:grid;grid-template-columns:5fr 7fr;column-gap:clamp(3rem,6vw,6.5rem);align-items:center;padding-block:6rem}
+  .info li{font-size:1.3125rem;padding:1.5rem 0 1.6rem}
+  .info li b{font-size:1.75rem}
+  .poster{margin-top:0}
+  .foot{padding:4rem 0 2rem}
+  .foot .main{flex-direction:row;justify-content:space-between}
+  .foot .links{column-gap:4rem}
+  .foot .base{flex-direction:row;justify-content:space-between;align-items:center}
+  .foot .social{margin-inline:0 -12px}
+}
+@media(min-width:1700px){:root{--max:1500px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* בלי צילום ב': שתי הפסקאות זו לצד זו במחשב */
+@media(min-width:900px){.intro.solo{display:block}.intro.solo .text{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(3rem,6vw,6.5rem);padding-bottom:5rem}.intro.solo .text p+p{margin-top:0}.intro.solo+.eves .rounds{min-height:0}}
+</style>
+</head>
+<body>
+<a class="skip" href="#evenings">לרכישת כרטיסים</a>
+<header class="bar"><a class="lockup" href="/" aria-label="Sol Therapy"><i class="mk"></i><i class="nm"></i></a><button type="button" class="burger" id="mo" aria-label="תפריט" aria-expanded="false" aria-controls="menu"><span></span><span></span></button></header>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="תפריט ניווט"><div class="bar"><a class="lockup" href="/" aria-label="Sol Therapy"><i class="mk"></i><i class="nm"></i></a><button type="button" class="burger" id="mc" aria-label="סגור תפריט"><span></span><span></span></button></div><ul><li><a href="/#cloud-space"><span class="nw">אירועים</span></a></li><li><a href="/archive.html"><span class="nw">הקלטות</span></a></li><li><a href="/blog.html"><span class="nw">מרחיבי תודעה</span></a></li><li><a href="/sound-healing"><span class="nw">סאונד הילינג</span>/<wbr><span class="nw">מדיטציית סאונד</span></a></li><li><a href="/cloud"><span class="nw">קלאוד ספייס</span></a></li><li><a href="/private"><span class="nw">לארגונים</span></a></li><li><a href="/contact"><span class="nw">קשר</span></a></li></ul></div>
+<main>
+<div class="hall"><picture><source media="(min-width:900px)" srcset="assets/jerusalem/hero-desktop-s.webp 1440w, assets/jerusalem/hero-desktop.webp 2400w" sizes="100vw" width="2400" height="882"><img src="assets/jerusalem/hero-mobile.webp" width="1170" height="780" alt="משתתפים שוכבים במפגש מדיטציית סאונד בספרייה הלאומית בירושלים" fetchpriority="high"></picture><p class="credit wrap">צילום: חנה טייב</p></div>
+<section class="title wrap"><div class="lock-w"><h1 style="--ra:6.42;--rb:11.2"><span class="a">מדיטציית סאונד</span> <span class="b">בספרייה הלאומית בירושלים</span></h1></div>
+<div><p class="sub">חוויה <span class="nw">מוזיקלית-מדיטטיבית</span> בשכיבה, <span class="nw">עם מוזיקאים מובילים</span></p><p class="when"><strong><bdi>5-7</bdi> בינואר 2027</strong> במסגרת פסטיבל החורף "אורות גבוהים"</p><a class="btn" id="heroBtn" href="#evenings">לרכישת כרטיסים</a></div></section>
+<section class="intro solo"><div class="text wrap"><p>סול תרפי הוא מיזם שמחבר בין מוזיקה, מדיטציה, מדע ורוח. הפעילות נשענת על מסורת אנושית עתיקה של שימוש במוזיקה ככלי לשינוי ולהרחבה של מצבי תודעה, ועל עקרונות הנחיה שמקורם ב<span class="nw">זן-בודהיזם.</span></p><p>בשלושה ערבים בספרייה הלאומית נארח מוזיקאים ויוצרים למפגשים של מדיטציית סאונד בשכיבה, שבהם נפקיד בידיהם את ההובלה לסשן עמוק ומסקרן. כל מפגש נבנה בקפידה, מההנחיה והסאונד ועד לחלל שבו הוא מתקיים. אנו מזמינים אתכם להניח את הראש ולהתמסר לסאונד מדויק ועוטף.</p></div></section>
+<section class="eves" id="evenings" aria-label="שלושת הערבים"><div class="wrap"><p class="rounds"><b>בכל ערב שני סבבים:</b> <span>סבב ראשון <bdi>20:00-21:00</bdi></span> <span>סבב שני <bdi>21:30-22:30</bdi>.</span></p><div class="cols"><article class="eve" id="jerusalem-haleta" data-slug="jerusalem-haleta" data-artist="anna-haleta" data-event-iso="2027-01-05"><p class="d">שלישי, 5.1</p><h2><span>אנה</span> <span>הלטה</span></h2><p class="t">מהדמויות המרכזיות בסצנת הטכנו והאנדרגראונד בישראל וממייסדות קולקטיב פקוטק.</p><a class="btn" href="https://nli.smarticket.co.il/%D7%A1%D7%95%D7%9C_%D7%AA_%D7%A8%D7%A4%D7%99_x_%D7%90%D7%95%D7%A8%D7%95%D7%AA_%D7%92%D7%91%D7%95%D7%94%D7%99%D7%9D_%7C_%D7%90%D7%A0%D7%94_%D7%94%D7%9C%D7%98%D7%94/?utm_source=sol-therapy&amp;utm_medium=landing&amp;utm_campaign=jerusalem-jan27&amp;utm_content=jerusalem-haleta" target="_blank" rel="noopener" data-loc="evening" aria-label="לרכישת כרטיסים: אנה הלטה, שלישי, 5.1">לרכישת כרטיסים</a></article><article class="eve" id="jerusalem-zisling" data-slug="jerusalem-zisling" data-artist="sefi-zisling" data-event-iso="2027-01-06"><p class="d">רביעי, 6.1</p><h2><span>ספי</span> <span>ציזלינג</span></h2><p class="t">מהחצוצרנים, המלחינים והיוצרים המוערכים בסצנת הג'אז בישראל.</p><a class="btn" href="https://nli.smarticket.co.il/%D7%A1%D7%95%D7%9C_%D7%AA_%D7%A8%D7%A4%D7%99_x_%D7%90%D7%95%D7%A8%D7%95%D7%AA_%D7%92%D7%91%D7%95%D7%94%D7%99%D7%9D_%7C_%D7%A1%D7%A4%D7%99_%D7%A6%D7%99%D7%96%D7%9C%D7%99%D7%A0%D7%92/?utm_source=sol-therapy&amp;utm_medium=landing&amp;utm_campaign=jerusalem-jan27&amp;utm_content=jerusalem-zisling" target="_blank" rel="noopener" data-loc="evening" aria-label="לרכישת כרטיסים: ספי ציזלינג, רביעי, 6.1">לרכישת כרטיסים</a></article><article class="eve" id="jerusalem-raz" data-slug="jerusalem-raz" data-artist="yehezkel-raz" data-event-iso="2027-01-07"><p class="d">חמישי, 7.1</p><h2><span>יחזקאל</span> <span>רז</span></h2><p class="t">מוזיקאי, פסנתרן ומפיק שיצירותיו זכו להכרה בינלאומית.</p><a class="btn" href="https://nli.smarticket.co.il/%D7%A1%D7%95%D7%9C_%D7%AA_%D7%A8%D7%A4%D7%99_x_%D7%90%D7%95%D7%A8%D7%95%D7%AA_%D7%92%D7%91%D7%95%D7%94%D7%99%D7%9D_%7C_%D7%99%D7%97%D7%96%D7%A7%D7%90%D7%9C_%D7%A8%D7%96/?utm_source=sol-therapy&amp;utm_medium=landing&amp;utm_campaign=jerusalem-jan27&amp;utm_content=jerusalem-raz" target="_blank" rel="noopener" data-loc="evening" aria-label="לרכישת כרטיסים: יחזקאל רז, חמישי, 7.1">לרכישת כרטיסים</a></article></div></div></section>
+<section class="info wrap" aria-label="פרטים מעשיים"><ul><li><b>הספרייה הלאומית, <span class="nw">קפלן 1,</span> ירושלים.</b> מרכז חינוך על שם סטיבן <span class="nw">א' שוורצמן,</span> <span class="nw">קומה 0.</span></li><li><b>מחיר כרטיס: <span class="nw">125 ש"ח.</span></b> לחיילים, משרתים ואנשי כוחות הביטחון: <span class="nw">105 ש"ח.</span></li><li>כל מפגש ייפתח בשיחת הנחיה למדיטציית סאונד <span class="nw">עם ירון אמור.</span></li><li>כל הדרוש יחכה לכם בחלל, ואין צורך להביא ציוד.</li></ul><img class="poster" src="assets/jerusalem/festival-1080.webp" srcset="assets/jerusalem/festival-720.webp 720w, assets/jerusalem/festival-1080.webp 1080w" sizes="(min-width:900px) 46vw, 92vw" width="1080" height="1080" alt="פסטיבל חורף בספרייה הלאומית, אורות גבוהים. סול ת&#x27;רפי, מדיטציית סאונד: אנה הלטה, ספי ציזלינג, יחזקאל רז. ימי ג&#x27;-ה&#x27;, 5-7.1, 20:00 ו-21:30" loading="lazy"></section>
+</main>
+<footer class="foot"><div class="wrap"><div class="main"><div><a class="lockup" href="/" aria-label="Sol Therapy"><i class="mk"></i><i class="nm"></i></a><a class="mail" href="mailto:the.sol.therapy@gmail.com" aria-label="דברו איתנו - שליחת אימייל">דברו איתנו</a></div><div class="links"><ul><li><a href="/#cloud-space"><span class="nw">אירועים</span></a></li><li><a href="/archive.html"><span class="nw">הקלטות</span></a></li><li><a href="/blog.html"><span class="nw">מרחיבי תודעה</span></a></li><li><a href="/sound-healing"><span class="nw">סאונד הילינג</span>/<wbr><span class="nw">מדיטציית סאונד</span></a></li></ul><ul><li><a href="/artists"><span class="nw">האמנים</span></a></li><li><a href="/private"><span class="nw">לארגונים</span></a></li><li><a href="/cloud"><span class="nw">קלאוד ספייס</span></a></li><li><a href="/jobs"><span class="nw">משרות</span></a></li></ul></div></div>
+<div class="base"><span class="copy">Sol Therapy 2026</span><div class="social"><a href="https://www.instagram.com/sol.therapyy/" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"> <path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.17.054 1.97.24 2.43.403a4.088 4.088 0 0 1 1.518.987 4.088 4.088 0 0 1 .987 1.518c.163.46.349 1.26.403 2.43.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.054 1.17-.24 1.97-.403 2.43a4.088 4.088 0 0 1-.987 1.518 4.088 4.088 0 0 1-1.518.987c-.46.163-1.26.349-2.43.403-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.17-.054-1.97-.24-2.43-.403a4.088 4.088 0 0 1-1.518-.987 4.088 4.088 0 0 1-.987-1.518c-.163-.46-.349-1.26-.403-2.43C2.175 15.584 2.163 15.204 2.163 12s.012-3.584.07-4.85c.054-1.17.24-1.97.403-2.43a4.088 4.088 0 0 1 .987-1.518A4.088 4.088 0 0 1 5.14 2.636c.46-.163 1.26-.349 2.43-.403C8.836 2.175 9.216 2.163 12 2.163M12 0C8.741 0 8.333.014 7.053.072 5.775.131 4.902.333 4.14.63a6.21 6.21 0 0 0-2.246 1.463A6.21 6.21 0 0 0 .43 4.34C.133 5.102-.069 5.975.072 7.253.014 8.533 0 8.941 0 12.2s.014 3.668.072 4.948c.058 1.278.261 2.15.558 2.913a6.21 6.21 0 0 0 1.463 2.245 6.21 6.21 0 0 0 2.246 1.464c.762.296 1.636.499 2.913.558C8.533 23.986 8.941 24 12 24s3.468-.014 4.748-.072c1.278-.059 2.15-.262 2.913-.558a6.21 6.21 0 0 0 2.245-1.464 6.21 6.21 0 0 0 1.464-2.245c.296-.763.499-1.636.558-2.913.058-1.28.072-1.688.072-4.948s-.014-3.667-.072-4.947c-.059-1.278-.262-2.15-.558-2.913a6.21 6.21 0 0 0-1.464-2.246A6.21 6.21 0 0 0 19.66.63C18.898.333 18.025.131 16.748.072 15.468.014 15.06 0 12 0zm0 5.838a6.163 6.163 0 1 0 0 12.326 6.163 6.163 0 0 0 0-12.326zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/> </svg></a><a href="https://chat.whatsapp.com/BEVz83cZoMvDj9eRVw07br" target="_blank" rel="noopener" aria-label="WhatsApp"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"> <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/> <path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.832-1.438A9.955 9.955 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm.004 18c-1.61 0-3.19-.44-4.56-1.27l-.33-.19-3.4 1.01 0-.01.89-3.26-.22-.35A7.963 7.963 0 0 1 4 12c0-4.41 3.59-8 8-8s8 3.59 8 8-3.59 8-7.996 8z"/> </svg></a><a href="https://soundcloud.com/the-sol-therapy" target="_blank" rel="noopener" aria-label="SoundCloud"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x=".5" y="13" width="1.5" height="5" rx=".75"/><rect x="3.1" y="11" width="1.5" height="7" rx=".75"/><rect x="5.7" y="12" width="1.5" height="6" rx=".75"/><rect x="8.3" y="8.6" width="1.5" height="9.4" rx=".75"/><path d="M11 6.9c1-.8 2.2-1.3 3.6-1.3 2.9 0 5.2 2.2 5.5 5 .3-.1.6-.1.9-.1 1.6 0 2.8 1.6 2.8 3.7s-1.2 3.8-2.8 3.8H11V6.9z"/></svg></a><a href="https://www.youtube.com/channel/UCkragypDWLvf-kFo8K54V0A" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></div></div></div></footer>
+<div class="sticky" id="sticky"><p>לרכישת<br>כרטיסים</p><div><span data-slug="jerusalem-haleta" data-artist="anna-haleta" data-event-iso="2027-01-05"><a class="btn" href="https://nli.smarticket.co.il/%D7%A1%D7%95%D7%9C_%D7%AA_%D7%A8%D7%A4%D7%99_x_%D7%90%D7%95%D7%A8%D7%95%D7%AA_%D7%92%D7%91%D7%95%D7%94%D7%99%D7%9D_%7C_%D7%90%D7%A0%D7%94_%D7%94%D7%9C%D7%98%D7%94/?utm_source=sol-therapy&amp;utm_medium=landing&amp;utm_campaign=jerusalem-jan27&amp;utm_content=jerusalem-haleta" target="_blank" rel="noopener" data-loc="sticky" aria-label="לרכישת כרטיסים: אנה הלטה, שלישי, 5.1"><bdi>5.1</bdi></a></span><span data-slug="jerusalem-zisling" data-artist="sefi-zisling" data-event-iso="2027-01-06"><a class="btn" href="https://nli.smarticket.co.il/%D7%A1%D7%95%D7%9C_%D7%AA_%D7%A8%D7%A4%D7%99_x_%D7%90%D7%95%D7%A8%D7%95%D7%AA_%D7%92%D7%91%D7%95%D7%94%D7%99%D7%9D_%7C_%D7%A1%D7%A4%D7%99_%D7%A6%D7%99%D7%96%D7%9C%D7%99%D7%A0%D7%92/?utm_source=sol-therapy&amp;utm_medium=landing&amp;utm_campaign=jerusalem-jan27&amp;utm_content=jerusalem-zisling" target="_blank" rel="noopener" data-loc="sticky" aria-label="לרכישת כרטיסים: ספי ציזלינג, רביעי, 6.1"><bdi>6.1</bdi></a></span><span data-slug="jerusalem-raz" data-artist="yehezkel-raz" data-event-iso="2027-01-07"><a class="btn" href="https://nli.smarticket.co.il/%D7%A1%D7%95%D7%9C_%D7%AA_%D7%A8%D7%A4%D7%99_x_%D7%90%D7%95%D7%A8%D7%95%D7%AA_%D7%92%D7%91%D7%95%D7%94%D7%99%D7%9D_%7C_%D7%99%D7%97%D7%96%D7%A7%D7%90%D7%9C_%D7%A8%D7%96/?utm_source=sol-therapy&amp;utm_medium=landing&amp;utm_campaign=jerusalem-jan27&amp;utm_content=jerusalem-raz" target="_blank" rel="noopener" data-loc="sticky" aria-label="לרכישת כרטיסים: יחזקאל רז, חמישי, 7.1"><bdi>7.1</bdi></a></span></div></div>
+<script>
+(function(){
+var m=document.getElementById('menu'),o=document.getElementById('mo'),c=document.getElementById('mc');
+function set(on){m.classList.toggle('on',on);document.body.classList.toggle('lock',on);o.setAttribute('aria-expanded',on);(on?c:o).focus()}
+o.onclick=function(){set(true)};c.onclick=function(){set(false)};
+m.addEventListener('click',function(e){if(e.target.closest('li a'))set(false)});
+m.addEventListener('keydown',function(e){if(e.key==='Escape')return set(false);if(e.key!=='Tab')return;var f=m.querySelectorAll('a,button'),a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}});
+// הפס הדביק: אחרי כפתור הפתיח, ולא מעל הערבים עצמם או הפוטר
+var s=document.getElementById('sticky'),v={};
+function see(el,k,rm){new IntersectionObserver(function(es){v[k]=es[es.length-1].isIntersecting;s.classList.toggle('on',!v.h&&!v.e&&!v.f)},{rootMargin:rm}).observe(el)}
+if('IntersectionObserver' in window){v.h=v.e=v.f=true;see(document.getElementById('heroBtn'),'h','0px');see(document.getElementById('evenings'),'e','-12% 0px -12% 0px');see(document.querySelector('.foot'),'f','0px 0px -45% 0px')}
+})();
+</script>
+<script defer src="/assets/clean-url.js"></script>
+</body>
+</html>
