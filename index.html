@@ -2814,6 +2814,10 @@
 }
 html.sev-x0105 .sev [data-day="0105"],html.sev-x0106 .sev [data-day="0106"],html.sev-x0113 .sev [data-day="0113"],html.sev-x0107 .b-col--lib,html.sev-x0107 .b-hz--1,html.sev-x0127 #events{display:none}
 html.sev-x0107 .b-hz--2{display:block}
+/* הסדר מ-29.12.2026: קלאוד, אירועים, בלוג. האירועים נפתחים אחרי מקטע כהה, והבלוג ממשיך על אותו נייר עד שהם יורדים */
+.sev--2b.dissolve-from-dark{margin-top:max(-8vh,-72px);padding-top:var(--space-l)}
+html:not(.sev-x0127) .blog-feed.dissolve-from-dark::before{display:none}
+@media(max-width:767px){.sev--2b.dissolve-from-dark{margin-top:-5vh}}
 </style>
 </head>
 <body>
@@ -2903,26 +2907,6 @@ html.sev-x0107 .b-hz--2{display:block}
         </section>
 
         <!-- ========================================
-             SPECIAL EVENTS - אירועים מיוחדים בקרוב (29.12.2026)
-             A row goes down when the last round of its date starts (Israel time, fixed offset - not the device clock zone).
-             The classes are set before the section is parsed, so nothing jumps or flashes. Without JS everything stays visible.
-             0107 = library gone, second drawing. 0127 = the whole section gone, "אירועים" leads to the Cloud block again.
-        ======================================== -->
-        <script>
-        (function(){var d=document.documentElement,n=Date.now();
-        [['0105','2027-01-05T21:30:00+02:00'],['0106','2027-01-06T21:30:00+02:00'],['0107','2027-01-07T21:30:00+02:00'],['0113','2027-01-13T20:30:00+02:00'],['0127','2027-01-27T20:30:00+02:00']]
-        .forEach(function(x){if(n>=Date.parse(x[1]))d.classList.add('sev-x'+x[0]);});})();
-        </script>
-        <section data-ground="washi" class="sev sev--2b sev--paper" id="events" aria-labelledby="sev-t"><div class="sev-g">
-            <h2 class="sev-h" id="sev-t">אירועים מיוחדים בקרוב</h2>
-            <div class="b-band"><img class="b-hz b-hz--1" src="assets/special-events/horizon-1-2520.webp" srcset="assets/special-events/horizon-1-1680.webp 1680w, assets/special-events/horizon-1-2520.webp 2520w, assets/special-events/horizon-1-3360.webp 3360w" sizes="(min-width: 1248px) 1680px, 133vw" width="3360" height="560" style="aspect-ratio:3360/560" alt="" loading="lazy" decoding="async"><img class="b-hz b-hz--2" src="assets/special-events/horizon-2-2520.webp" srcset="assets/special-events/horizon-2-1680.webp 1680w, assets/special-events/horizon-2-2520.webp 2520w, assets/special-events/horizon-2-3360.webp 3360w" sizes="(min-width: 1248px) 1680px, 133vw" width="3360" height="690" style="aspect-ratio:3360/690" alt="" loading="lazy" decoding="async"></div>
-            <div class="b-cols">
-            <div class="b-col b-col--lib"><div class="b-seg"><img class="b-m" src="assets/special-events/library-820.webp" srcset="assets/special-events/library-640.webp 640w, assets/special-events/library-820.webp 820w, assets/special-events/library-1040.webp 1040w" sizes="104vw" width="1040" height="362" style="aspect-ratio:1040/362" alt="" loading="lazy" decoding="async"></div><div class="b-t"><div class="sev-p"><h3><a class="sev-pl" href="/jerusalem" data-ev="jerusalem"><span class="nw">הספרייה הלאומית,</span> ירושלים</a></h3><p><span class="nw">5-7 בינואר</span> · <span class="nw">20:00 ו-21:30</span><br>פסטיבל "אורות גבוהים"</p></div><ul class="sev-l"><li data-day="0105"><span class="sev-d">שלישי <bdi>5.1</bdi></span><span class="sev-n"><a href="https://www.nli.org.il/he/visit/events/soul-therapy-ana" data-ev="jerusalem-haleta" target="_blank" rel="noopener">אנה הלטה</a></span><span class="sev-c"></span></li><li data-day="0106"><span class="sev-d">רביעי <bdi>6.1</bdi></span><span class="sev-n"><a href="https://www.nli.org.il/he/visit/events/soul-therapy-sefi" data-ev="jerusalem-zisling" target="_blank" rel="noopener">ספי ציזלינג</a></span><span class="sev-c"></span></li><li data-day="0107"><span class="sev-d">חמישי <bdi>7.1</bdi></span><span class="sev-n"><a href="https://www.nli.org.il/he/visit/events/soul-therapy-raz" data-ev="jerusalem-raz" target="_blank" rel="noopener">יחזקאל רז</a></span><span class="sev-c"></span></li></ul></div></div>
-            <div class="b-col"><div class="b-seg b-seg--jaf"><img class="b-m" src="assets/special-events/jaffa-820.webp" srcset="assets/special-events/jaffa-640.webp 640w, assets/special-events/jaffa-820.webp 820w, assets/special-events/jaffa-1040.webp 1040w" sizes="104vw" width="1040" height="516" style="aspect-ratio:1040/516" alt="" loading="lazy" decoding="async"></div><div class="b-t"><div class="sev-p"><h3><a class="sev-pl" href="/jaffa-port" data-ev="jaffa-port"><span class="nw">בית המכולות,</span> <span class="nw">נמל יפו</span></a></h3><p><span class="nw"><span data-day="0113">13 ו-</span>27 בינואר</span> · <span class="nw">מחסן 3</span></p></div><ul class="sev-l"><li data-day="0113"><span class="sev-d">רביעי <bdi>13.1</bdi></span><span class="sev-n"><a href="/jaffa-port#jaffa-haleta" data-ev="jaffa-haleta">אנה הלטה</a></span><span class="sev-c"><bdi>18:30</bdi></span></li><li data-day="0113"><span class="sev-d"></span><span class="sev-n"><a href="/jaffa-port#jaffa-brain" data-ev="jaffa-brain"><span class="nw">איך המוח הופך</span> <span class="nw">צלילים לסיפור?</span><br><span class="nw">מיכל דוברובינסקי</span> <span class="nw">ואורי שיניצקי</span></a></span><span class="sev-c"><bdi>20:30</bdi></span></li><li data-day="0127"><span class="sev-d">רביעי <bdi>27.1</bdi></span><span class="sev-n"><a href="/jaffa-port#jaffa-zisling" data-ev="jaffa-zisling">ספי ציזלינג</a></span><span class="sev-c"><bdi>18:30</bdi></span></li><li data-day="0127"><span class="sev-d"></span><span class="sev-n"><a href="/jaffa-port#jaffa-echo" data-ev="jaffa-echo">אקו</a></span><span class="sev-c"><bdi>20:30</bdi></span></li></ul></div></div>
-            <div class="b-col"><div class="b-seg"><img class="b-m" src="assets/special-events/hills-820.webp" srcset="assets/special-events/hills-640.webp 640w, assets/special-events/hills-820.webp 820w, assets/special-events/hills-1040.webp 1040w" sizes="104vw" width="1040" height="436" style="aspect-ratio:1040/436" alt="" loading="lazy" decoding="async"></div><div class="b-t"><div class="sev-p"><h3>ריטריטים</h3><p>בקרוב</p></div><div class="sev-l"><a class="sev-sub" href="#updates">הרשמה לעדכונים</a></div></div></div></div></div>
-        </section>
-
-        <!-- ========================================
              CLOUD SPACE - feature block
         ======================================== -->
         <section data-ground="ink" class="cloud-feature dissolve-from-light" id="cloud-space" aria-label="קלאוד ספייס">
@@ -2939,6 +2923,26 @@ html.sev-x0107 .b-hz--2{display:block}
                 </a>
                 <a class="cloud-feature__btn" href="/cloud">לסשנים ולכרטיסים<span class="cloud-feature__btn-arrow" aria-hidden="true">←</span></a>
             </div>
+        </section>
+
+        <!-- ========================================
+             SPECIAL EVENTS - אירועים מיוחדים בקרוב (29.12.2026)
+             A row goes down when the last round of its date starts (Israel time, fixed offset - not the device clock zone).
+             The classes are set before the section is parsed, so nothing jumps or flashes. Without JS everything stays visible.
+             0107 = library gone, second drawing. 0127 = the whole section gone, "אירועים" leads to the Cloud block again.
+        ======================================== -->
+        <script>
+        (function(){var d=document.documentElement,n=Date.now();
+        [['0105','2027-01-05T21:30:00+02:00'],['0106','2027-01-06T21:30:00+02:00'],['0107','2027-01-07T21:30:00+02:00'],['0113','2027-01-13T20:30:00+02:00'],['0127','2027-01-27T20:30:00+02:00']]
+        .forEach(function(x){if(n>=Date.parse(x[1]))d.classList.add('sev-x'+x[0]);});})();
+        </script>
+        <section data-ground="washi" class="sev sev--2b sev--paper dissolve-from-dark" id="events" aria-labelledby="sev-t"><div class="sev-g">
+            <h2 class="sev-h" id="sev-t">אירועים מיוחדים בקרוב</h2>
+            <div class="b-band"><img class="b-hz b-hz--1" src="assets/special-events/horizon-1-2520.webp" srcset="assets/special-events/horizon-1-1680.webp 1680w, assets/special-events/horizon-1-2520.webp 2520w, assets/special-events/horizon-1-3360.webp 3360w" sizes="(min-width: 1248px) 1680px, 133vw" width="3360" height="560" style="aspect-ratio:3360/560" alt="" loading="lazy" decoding="async"><img class="b-hz b-hz--2" src="assets/special-events/horizon-2-2520.webp" srcset="assets/special-events/horizon-2-1680.webp 1680w, assets/special-events/horizon-2-2520.webp 2520w, assets/special-events/horizon-2-3360.webp 3360w" sizes="(min-width: 1248px) 1680px, 133vw" width="3360" height="690" style="aspect-ratio:3360/690" alt="" loading="lazy" decoding="async"></div>
+            <div class="b-cols">
+            <div class="b-col b-col--lib"><div class="b-seg"><img class="b-m" src="assets/special-events/library-820.webp" srcset="assets/special-events/library-640.webp 640w, assets/special-events/library-820.webp 820w, assets/special-events/library-1040.webp 1040w" sizes="104vw" width="1040" height="362" style="aspect-ratio:1040/362" alt="" loading="lazy" decoding="async"></div><div class="b-t"><div class="sev-p"><h3><a class="sev-pl" href="/jerusalem" data-ev="jerusalem"><span class="nw">הספרייה הלאומית,</span> ירושלים</a></h3><p><span class="nw">5-7 בינואר</span> · <span class="nw">20:00 ו-21:30</span><br>פסטיבל "אורות גבוהים"</p></div><ul class="sev-l"><li data-day="0105"><span class="sev-d">שלישי <bdi>5.1</bdi></span><span class="sev-n"><a href="https://www.nli.org.il/he/visit/events/soul-therapy-ana" data-ev="jerusalem-haleta" target="_blank" rel="noopener">אנה הלטה</a></span><span class="sev-c"></span></li><li data-day="0106"><span class="sev-d">רביעי <bdi>6.1</bdi></span><span class="sev-n"><a href="https://www.nli.org.il/he/visit/events/soul-therapy-sefi" data-ev="jerusalem-zisling" target="_blank" rel="noopener">ספי ציזלינג</a></span><span class="sev-c"></span></li><li data-day="0107"><span class="sev-d">חמישי <bdi>7.1</bdi></span><span class="sev-n"><a href="https://www.nli.org.il/he/visit/events/soul-therapy-raz" data-ev="jerusalem-raz" target="_blank" rel="noopener">יחזקאל רז</a></span><span class="sev-c"></span></li></ul></div></div>
+            <div class="b-col"><div class="b-seg b-seg--jaf"><img class="b-m" src="assets/special-events/jaffa-820.webp" srcset="assets/special-events/jaffa-640.webp 640w, assets/special-events/jaffa-820.webp 820w, assets/special-events/jaffa-1040.webp 1040w" sizes="104vw" width="1040" height="516" style="aspect-ratio:1040/516" alt="" loading="lazy" decoding="async"></div><div class="b-t"><div class="sev-p"><h3><a class="sev-pl" href="/jaffa-port" data-ev="jaffa-port"><span class="nw">בית המכולות,</span> <span class="nw">נמל יפו</span></a></h3><p><span class="nw"><span data-day="0113">13 ו-</span>27 בינואר</span> · <span class="nw">מחסן 3</span></p></div><ul class="sev-l"><li data-day="0113"><span class="sev-d">רביעי <bdi>13.1</bdi></span><span class="sev-n"><a href="/jaffa-port#jaffa-haleta" data-ev="jaffa-haleta">אנה הלטה</a></span><span class="sev-c"><bdi>18:30</bdi></span></li><li data-day="0113"><span class="sev-d"></span><span class="sev-n"><a href="/jaffa-port#jaffa-brain" data-ev="jaffa-brain"><span class="nw">איך המוח הופך</span> <span class="nw">צלילים לסיפור?</span><br><span class="nw">מיכל דוברובינסקי</span> <span class="nw">ואורי שיניצקי</span></a></span><span class="sev-c"><bdi>20:30</bdi></span></li><li data-day="0127"><span class="sev-d">רביעי <bdi>27.1</bdi></span><span class="sev-n"><a href="/jaffa-port#jaffa-zisling" data-ev="jaffa-zisling">ספי ציזלינג</a></span><span class="sev-c"><bdi>18:30</bdi></span></li><li data-day="0127"><span class="sev-d"></span><span class="sev-n"><a href="/jaffa-port#jaffa-echo" data-ev="jaffa-echo">אקו</a></span><span class="sev-c"><bdi>20:30</bdi></span></li></ul></div></div>
+            <div class="b-col"><div class="b-seg"><img class="b-m" src="assets/special-events/hills-820.webp" srcset="assets/special-events/hills-640.webp 640w, assets/special-events/hills-820.webp 820w, assets/special-events/hills-1040.webp 1040w" sizes="104vw" width="1040" height="436" style="aspect-ratio:1040/436" alt="" loading="lazy" decoding="async"></div><div class="b-t"><div class="sev-p"><h3>ריטריטים</h3><p>בקרוב</p></div><div class="sev-l"><a class="sev-sub" href="#updates">הרשמה לעדכונים</a></div></div></div></div></div>
         </section>
 
         <!-- ========================================
