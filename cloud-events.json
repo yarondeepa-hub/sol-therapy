@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-28 17:11",
- "source_asof": "2026-12-28 17:07",
+ "generated": "2026-12-29 08:00",
+ "source_asof": "2026-12-29 08:00",
  "events": {
   "amichai-matias": {
    "event_status": "past",
@@ -1191,8 +1191,8 @@
    "evening_sold": false
   },
   "brain-sister-dec-28": {
-   "event_status": "scheduled",
-   "sale_status": "sold",
+   "event_status": "past",
+   "sale_status": "ended",
    "visibility": "listed",
    "unlisted_reason": "",
    "name": "הבריין סיסטר 6.0",
@@ -1200,17 +1200,10 @@
    "dow": "שני",
    "time": "19:30",
    "iso": "2026-12-28 19:30",
-   "state": "sold",
+   "state": "past",
    "left": 0,
    "eventer": "mlm4f",
-   "evening_sold": true,
-   "wait": true,
-   "plain_title": true,
-   "alts": [
-    "eran-tzur-dec-early",
-    "nitai-hershkovits-dec-early"
-   ],
-   "name_en": "The Hitchhiker's Guide to Classical Music 6.0"
+   "evening_sold": false
   },
   "astral-dec": {
    "event_status": "past",
@@ -1441,8 +1434,7 @@
    "evening_sold": false,
    "evening_open_slug": "eran-tzur-dec",
    "sib_slug": "eran-tzur-dec-early",
-   "sib_time": "18:30",
-   "name_en": "Eran Tzur"
+   "sib_time": "18:30"
   },
   "nitai-hershkovits-dec": {
    "event_status": "scheduled",
@@ -1455,7 +1447,7 @@
    "time": "20:30",
    "iso": "2026-12-30 20:30",
    "state": "open",
-   "left": 3,
+   "left": 2,
    "eventer": "d9p4f",
    "round_slug": "nitai-hershkovits-dec-early",
    "round_state": "open",
@@ -1463,8 +1455,7 @@
    "evening_sold": false,
    "evening_open_slug": "nitai-hershkovits-dec",
    "sib_slug": "nitai-hershkovits-dec-early",
-   "sib_time": "18:30",
-   "name_en": "Nitai Hershkovits"
+   "sib_time": "18:30"
   },
   "cloud-finale-dec": {
    "event_status": "scheduled",
@@ -1744,8 +1735,7 @@
    "evening_sold": false,
    "evening_open_slug": "eran-tzur-dec-early",
    "sib_slug": "eran-tzur-dec",
-   "sib_time": "20:30",
-   "name_en": "Eran Tzur"
+   "sib_time": "20:30"
   },
   "rak-house-dec-19": {
    "event_status": "past",
@@ -1773,14 +1763,13 @@
    "time": "18:30",
    "iso": "2026-12-30 18:30",
    "state": "open",
-   "left": 55,
+   "left": 53,
    "eventer": "4m74f",
    "main_slug": "nitai-hershkovits-dec",
    "evening_sold": false,
    "evening_open_slug": "nitai-hershkovits-dec-early",
    "sib_slug": "nitai-hershkovits-dec",
-   "sib_time": "20:30",
-   "name_en": "Nitai Hershkovits"
+   "sib_time": "20:30"
   },
   "itay-tzur-jan": {
    "event_status": "scheduled",
@@ -1796,8 +1785,7 @@
    "left": 114,
    "eventer": "ylf4f",
    "evening_sold": false,
-   "evening_open_slug": "itay-tzur-jan",
-   "name_en": "Itay Tzur"
+   "evening_open_slug": "itay-tzur-jan"
   },
   "amichai-matias-jan": {
    "event_status": "scheduled",
@@ -1813,8 +1801,7 @@
    "left": 121,
    "eventer": "6lf4f",
    "evening_sold": false,
-   "evening_open_slug": "amichai-matias-jan",
-   "name_en": "Amichai Matias"
+   "evening_open_slug": "amichai-matias-jan"
   },
   "atar-miner-jan": {
    "event_status": "scheduled",
@@ -1827,11 +1814,10 @@
    "time": "20:30",
    "iso": "2027-01-07 20:30",
    "state": "open",
-   "left": 44,
+   "left": 31,
    "eventer": "hlf4f",
    "evening_sold": false,
-   "evening_open_slug": "atar-miner-jan",
-   "name_en": "Atar Mayner"
+   "evening_open_slug": "atar-miner-jan"
   },
   "symbolico-jan": {
    "event_status": "scheduled",
@@ -1844,11 +1830,10 @@
    "time": "20:30",
    "iso": "2027-01-12 20:30",
    "state": "open",
-   "left": 60,
+   "left": 52,
    "eventer": "1lf4f",
    "evening_sold": false,
-   "evening_open_slug": "symbolico-jan",
-   "name_en": "Symbolico"
+   "evening_open_slug": "symbolico-jan"
   },
   "ohad-fishof-jan": {
    "event_status": "scheduled",
@@ -1861,11 +1846,10 @@
    "time": "20:30",
    "iso": "2027-01-14 20:30",
    "state": "open",
-   "left": 114,
+   "left": 112,
    "eventer": "wlf4f",
    "evening_sold": false,
-   "evening_open_slug": "ohad-fishof-jan",
-   "name_en": "Ohad Fishof"
+   "evening_open_slug": "ohad-fishof-jan"
   },
   "raz-jan": {
    "event_status": "scheduled",
@@ -1878,11 +1862,10 @@
    "time": "10:30",
    "iso": "2027-01-16 10:30",
    "state": "open",
-   "left": 105,
+   "left": 103,
    "eventer": "xlf4f",
    "evening_sold": false,
-   "evening_open_slug": "raz-jan",
-   "name_en": "Yehezkel Raz"
+   "evening_open_slug": "raz-jan"
   },
   "eitan-reiter-jan": {
    "event_status": "scheduled",
@@ -1895,7 +1878,7 @@
    "time": "15:30",
    "iso": "2027-01-16 15:30",
    "state": "open",
-   "left": 66,
+   "left": 65,
    "eventer": "0pf4f",
    "round_slug": "eitan-reiter-jan-early",
    "round_state": "open",
@@ -1903,8 +1886,7 @@
    "evening_sold": false,
    "evening_open_slug": "eitan-reiter-jan",
    "sib_slug": "eitan-reiter-jan-early",
-   "sib_time": "13:30",
-   "name_en": "Eitan Reiter"
+   "sib_time": "13:30"
   },
   "eitan-reiter-jan-early": {
    "event_status": "scheduled",
@@ -1917,14 +1899,13 @@
    "time": "13:30",
    "iso": "2027-01-16 13:30",
    "state": "open",
-   "left": 61,
+   "left": 55,
    "eventer": "dlf4f",
    "main_slug": "eitan-reiter-jan",
    "evening_sold": false,
    "evening_open_slug": "eitan-reiter-jan-early",
    "sib_slug": "eitan-reiter-jan",
-   "sib_time": "15:30",
-   "name_en": "Eitan Reiter"
+   "sib_time": "15:30"
   },
   "amdursky-jan": {
    "event_status": "scheduled",
@@ -1937,7 +1918,7 @@
    "time": "20:30",
    "iso": "2027-01-16 20:30",
    "state": "open",
-   "left": 78,
+   "left": 76,
    "eventer": "qpf4f",
    "round_slug": "amdursky-jan-early",
    "round_state": "open",
@@ -1945,8 +1926,7 @@
    "evening_sold": false,
    "evening_open_slug": "amdursky-jan",
    "sib_slug": "amdursky-jan-early",
-   "sib_time": "18:30",
-   "name_en": "Assaf Amdursky"
+   "sib_time": "18:30"
   },
   "amdursky-jan-early": {
    "event_status": "scheduled",
@@ -1959,14 +1939,13 @@
    "time": "18:30",
    "iso": "2027-01-16 18:30",
    "state": "open",
-   "left": 25,
+   "left": 20,
    "eventer": "ppf4f",
    "main_slug": "amdursky-jan",
    "evening_sold": false,
    "evening_open_slug": "amdursky-jan-early",
    "sib_slug": "amdursky-jan",
-   "sib_time": "20:30",
-   "name_en": "Assaf Amdursky"
+   "sib_time": "20:30"
   },
   "yitzhak-ventura-jan": {
    "event_status": "scheduled",
@@ -1979,11 +1958,10 @@
    "time": "20:30",
    "iso": "2027-01-19 20:30",
    "state": "open",
-   "left": 119,
+   "left": 116,
    "eventer": "npf4f",
    "evening_sold": false,
-   "evening_open_slug": "yitzhak-ventura-jan",
-   "name_en": "Yitzhak Ventura"
+   "evening_open_slug": "yitzhak-ventura-jan"
   },
   "rejoicer-jan": {
    "event_status": "scheduled",
@@ -1999,8 +1977,7 @@
    "left": 126,
    "eventer": "rpf4f",
    "evening_sold": false,
-   "evening_open_slug": "rejoicer-jan",
-   "name_en": "Rejoicer"
+   "evening_open_slug": "rejoicer-jan"
   },
   "yotam-agam-jan": {
    "event_status": "scheduled",
@@ -2016,8 +1993,7 @@
    "left": 116,
    "eventer": "7pf4f",
    "evening_sold": false,
-   "evening_open_slug": "yotam-agam-jan",
-   "name_en": "Yotam Agam"
+   "evening_open_slug": "yotam-agam-jan"
   },
   "lava-dome-jan": {
    "event_status": "scheduled",
@@ -2033,8 +2009,7 @@
    "left": 125,
    "eventer": "2pf4f",
    "evening_sold": false,
-   "evening_open_slug": "lava-dome-jan",
-   "name_en": "Lava Dome"
+   "evening_open_slug": "lava-dome-jan"
   },
   "shuzin-jan": {
    "event_status": "scheduled",
@@ -2050,8 +2025,7 @@
    "left": 121,
    "eventer": "apf4f",
    "evening_sold": false,
-   "evening_open_slug": "shuzin-jan",
-   "name_en": "Shuzin"
+   "evening_open_slug": "shuzin-jan"
   },
   "kimel-jan": {
    "event_status": "scheduled",
@@ -2067,8 +2041,7 @@
    "left": 128,
    "eventer": "gaf4f",
    "evening_sold": false,
-   "evening_open_slug": "kimel-jan",
-   "name_en": "Karin Kimel"
+   "evening_open_slug": "kimel-jan"
   },
   "torok-jan": {
    "event_status": "scheduled",
@@ -2084,8 +2057,7 @@
    "left": 127,
    "eventer": "c1f4f",
    "evening_sold": false,
-   "evening_open_slug": "torok-jan",
-   "name_en": "Einat Torok"
+   "evening_open_slug": "torok-jan"
   }
  }
 }
