@@ -2946,6 +2946,68 @@ html:not(.sev-x0127) .blog-feed.dissolve-from-dark::before{display:none}
         </section>
 
         <!-- ========================================
+             NEWSLETTER HOME - כרטיס הצטרפות לרשימת התפוצה (אותו שלד של cloud-news בעמוד קלאוד)
+             יושב בין #events ל-#blog. הטופס הישן (#updates) נשאר במקומו.
+             אחרי 27.1.2027 מקטע האירועים יורד לבד (sev-x0127), ואז הכרטיס בא מיד אחרי המקטע הכהה של קלאוד ומקבל את ההצללה העליונה.
+        ======================================== -->
+        <style>
+        #newsletter-home{background:var(--color-washi);padding:48px var(--ad-page-x,var(--gutter)) 8vh;direction:rtl;scroll-margin-top:8vh}
+        html:not(.sev-x0127) #newsletter-home::before,html.sev-x0127 .blog-feed.dissolve-from-dark::before{display:none}
+        html.sev-x0127 #newsletter-home{padding-top:var(--space-l)}
+        .home-news__card{position:relative;display:grid;grid-template-columns:38% minmax(0,1fr);align-items:center;background:var(--ad-ink,#151D1D);border-radius:2px;overflow:hidden}
+        .home-news__card *{box-sizing:border-box}
+        .home-news__media{position:relative;align-self:stretch;min-width:0;min-height:172px;overflow:hidden;background:var(--color-washi)}
+        .home-news__media img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:18% 50%;mix-blend-mode:multiply}
+        .home-news__body{padding:16px}
+        .home-news__title{margin:0;font-family:var(--font-display);font-weight:600;font-size:1.5rem;line-height:1.2;color:var(--ad-on-ink,#F2EAD3)}
+        .home-news__sub{margin:10px 0 0;font-family:var(--font-body);font-weight:400;font-size:.9375rem;line-height:1.6;color:rgba(242,234,211,.82);text-wrap:pretty}
+        .home-news__nb{white-space:nowrap}
+        #newsletter-home form{grid-column:1/-1;grid-row:auto;display:flex;flex-direction:column;align-items:stretch;gap:12px;max-width:none;margin:0;padding:16px;background:none;border:0;border-top:1px solid var(--ad-line-ink,rgba(242,234,211,.14));border-radius:0;box-shadow:none;overflow:visible}
+        #newsletter-home input[type="email"]{flex:none;width:100%;height:54px;min-height:54px;margin:0;padding:0 16px;border:1px solid rgba(242,234,211,.5);border-radius:2px;background:rgba(242,234,211,.05);color:var(--ad-on-ink,#F2EAD3);font-family:var(--font-english);font-weight:400;font-size:1.0625rem;direction:ltr;text-align:left;box-shadow:none;outline:none;-webkit-appearance:none;appearance:none}
+        #newsletter-home input[type="email"]::placeholder{color:rgba(242,234,211,.66);opacity:1;font-style:normal}
+        #newsletter-home input[type="email"]:focus{border-color:#F2EAD3;box-shadow:0 0 0 1px #F2EAD3}
+        #newsletter-home button[type="submit"]{display:flex;align-items:center;justify-content:center;align-self:stretch;height:54px;min-height:54px;margin:0;padding:0 32px;border:0;border-radius:2px;background:#F2EAD3;color:#151D1D;font-family:var(--font-body);font-weight:500;font-size:1.0625rem;line-height:1.4;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+        #newsletter-home button[type="submit"]:hover{background:#fff}
+        #newsletter-home button[type="submit"]:focus-visible{outline:2px solid #F2EAD3;outline-offset:3px}
+        @media(max-width:767px){#newsletter-home{padding-top:40px;padding-bottom:5vh}}
+        @media(max-width:350px){.home-news__title{font-size:1.25rem}.home-news__sub{font-size:.875rem}}
+        @media(min-width:600px){
+          .home-news__card{grid-template-columns:232px minmax(0,1fr)}
+          .home-news__media{min-height:232px}
+          .home-news__body{padding:24px 32px}
+          .home-news__title{font-size:1.875rem}
+          .home-news__sub{font-size:1.0625rem;max-width:36ch}
+          #newsletter-home form{flex-direction:row;padding:20px}
+          #newsletter-home input[type="email"]{flex:1;min-width:0}
+        }
+        @media(min-width:1024px){
+          .home-news__card{grid-template-columns:calc((100% - 72px)/4) minmax(0,1fr) 384px}
+          .home-news__media{min-height:320px}
+          .home-news__body{padding:32px 48px}
+          .home-news__title{font-size:var(--ad-t-h3,2.25rem)}
+          #newsletter-home form{grid-column:auto;grid-row:auto;align-self:center;flex-direction:column;gap:14px;padding:32px 40px;border-top:0;border-inline-start:1px solid var(--ad-line-ink,rgba(242,234,211,.14))}
+          #newsletter-home input[type="email"]{flex:none}
+        }
+        </style>
+        <section data-ground="washi" class="home-news dissolve-from-dark" id="newsletter-home" aria-labelledby="home-news-t">
+            <div class="home-news__card">
+                <div class="home-news__media">
+                    <img src="assets/blog/sound-field.webp" alt="" width="1400" height="763" loading="lazy" decoding="async">
+                </div>
+                <div class="home-news__body">
+                    <h2 class="home-news__title" id="home-news-t">הצטרפו <span class="home-news__nb">לרשימת התפוצה</span></h2>
+                    <p class="home-news__sub">אירועים קרובים, מרחיבי תודעה והקלטות <span class="home-news__nb">מסול תרפי&nbsp;-</span> <span class="home-news__nb">ישירות אליכם.</span></p>
+                </div>
+                <form class="newsletter-cta__form" action="https://gmail.us10.list-manage.com/subscribe/post?u=e433f6c1a2c9ad09b483d8689&amp;id=e04026e07a&amp;f_id=003507e3f0" method="post" aria-label="הרשמה לעדכונים" target="_blank">
+                    <input type="email" name="EMAIL" class="newsletter-cta__input" placeholder="your@email.com" aria-label="כתובת אימייל" required>
+                    <div aria-hidden="true" style="position: absolute; left: -5000px;"><input type="text" name="b_e433f6c1a2c9ad09b483d8689_e04026e07a" tabindex="-1" value=""></div>
+                    <div hidden><input type="hidden" name="tags" value="10046210"></div>
+                    <button type="submit" class="newsletter-cta__btn">הרשמה לעדכונים</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ========================================
              BLOG FEED
         ======================================== -->
 
