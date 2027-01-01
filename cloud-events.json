@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-31 10:30",
- "source_asof": "2026-12-31 09:24",
+ "generated": "2027-01-01 10:19",
+ "source_asof": "2027-01-01 10:18",
  "events": {
   "amichai-matias": {
    "event_status": "past",
@@ -1456,8 +1456,8 @@
    "sib_time": "18:30"
   },
   "cloud-finale-dec": {
-   "event_status": "scheduled",
-   "sale_status": "open",
+   "event_status": "past",
+   "sale_status": "ended",
    "visibility": "unlisted",
    "unlisted_reason": "הוסר מהאתר 29.11 (ירון)",
    "name": "מסיבת הסיום של קלאוד ספייס",
@@ -1465,11 +1465,10 @@
    "dow": "חמישי",
    "time": "20:00",
    "iso": "2026-12-31 20:00",
-   "state": "open",
+   "state": "past",
    "left": 492,
    "eventer": "hzm4f",
-   "evening_sold": false,
-   "evening_open_slug": "cloud-finale-dec"
+   "evening_sold": false
   },
   "smadar-dec-early": {
    "event_status": "past",
@@ -1778,11 +1777,10 @@
    "time": "20:30",
    "iso": "2027-01-05 20:30",
    "state": "open",
-   "left": 110,
+   "left": 106,
    "eventer": "ylf4f",
    "evening_sold": false,
-   "evening_open_slug": "itay-tzur-jan",
-   "name_en": "Itay Tzur"
+   "evening_open_slug": "itay-tzur-jan"
   },
   "amichai-matias-jan": {
    "event_status": "scheduled",
@@ -1798,8 +1796,7 @@
    "left": 110,
    "eventer": "6lf4f",
    "evening_sold": false,
-   "evening_open_slug": "amichai-matias-jan",
-   "name_en": "Amichai Matias"
+   "evening_open_slug": "amichai-matias-jan"
   },
   "atar-miner-jan": {
    "event_status": "scheduled",
@@ -1814,13 +1811,13 @@
    "state": "sold",
    "left": 0,
    "eventer": "hlf4f",
-   "evening_sold": true,
-   "wait": true,
-   "alts": [
-    "itay-tzur-jan",
-    "amichai-matias-jan"
-   ],
-   "name_en": "Atar Mayner"
+   "round_slug": "atar-miner-jan-early",
+   "round_state": "open",
+   "round_time": "18:30",
+   "evening_sold": false,
+   "evening_open_slug": "atar-miner-jan-early",
+   "sib_slug": "atar-miner-jan-early",
+   "sib_time": "18:30"
   },
   "symbolico-jan": {
    "event_status": "scheduled",
@@ -1833,11 +1830,10 @@
    "time": "20:30",
    "iso": "2027-01-12 20:30",
    "state": "open",
-   "left": 39,
+   "left": 29,
    "eventer": "1lf4f",
    "evening_sold": false,
-   "evening_open_slug": "symbolico-jan",
-   "name_en": "Symbolico"
+   "evening_open_slug": "symbolico-jan"
   },
   "ohad-fishof-jan": {
    "event_status": "scheduled",
@@ -1853,8 +1849,7 @@
    "left": 111,
    "eventer": "wlf4f",
    "evening_sold": false,
-   "evening_open_slug": "ohad-fishof-jan",
-   "name_en": "Ohad Fishof"
+   "evening_open_slug": "ohad-fishof-jan"
   },
   "raz-jan": {
    "event_status": "scheduled",
@@ -1867,11 +1862,10 @@
    "time": "10:30",
    "iso": "2027-01-16 10:30",
    "state": "open",
-   "left": 92,
+   "left": 88,
    "eventer": "xlf4f",
    "evening_sold": false,
-   "evening_open_slug": "raz-jan",
-   "name_en": "Yehezkel Raz"
+   "evening_open_slug": "raz-jan"
   },
   "eitan-reiter-jan": {
    "event_status": "scheduled",
@@ -1892,8 +1886,7 @@
    "evening_sold": false,
    "evening_open_slug": "eitan-reiter-jan",
    "sib_slug": "eitan-reiter-jan-early",
-   "sib_time": "13:30",
-   "name_en": "Eitan Reiter"
+   "sib_time": "13:30"
   },
   "eitan-reiter-jan-early": {
    "event_status": "scheduled",
@@ -1906,14 +1899,13 @@
    "time": "13:30",
    "iso": "2027-01-16 13:30",
    "state": "open",
-   "left": 47,
+   "left": 43,
    "eventer": "dlf4f",
    "main_slug": "eitan-reiter-jan",
    "evening_sold": false,
    "evening_open_slug": "eitan-reiter-jan-early",
    "sib_slug": "eitan-reiter-jan",
-   "sib_time": "15:30",
-   "name_en": "Eitan Reiter"
+   "sib_time": "15:30"
   },
   "amdursky-jan": {
    "event_status": "scheduled",
@@ -1926,7 +1918,7 @@
    "time": "20:30",
    "iso": "2027-01-16 20:30",
    "state": "open",
-   "left": 68,
+   "left": 54,
    "eventer": "qpf4f",
    "round_slug": "amdursky-jan-early",
    "round_state": "sold",
@@ -1934,8 +1926,7 @@
    "evening_sold": false,
    "evening_open_slug": "amdursky-jan",
    "sib_slug": "amdursky-jan-early",
-   "sib_time": "18:30",
-   "name_en": "Assaf Amdursky"
+   "sib_time": "18:30"
   },
   "amdursky-jan-early": {
    "event_status": "scheduled",
@@ -1954,8 +1945,7 @@
    "evening_sold": false,
    "evening_open_slug": "amdursky-jan",
    "sib_slug": "amdursky-jan",
-   "sib_time": "20:30",
-   "name_en": "Assaf Amdursky"
+   "sib_time": "20:30"
   },
   "yitzhak-ventura-jan": {
    "event_status": "scheduled",
@@ -1971,8 +1961,7 @@
    "left": 112,
    "eventer": "npf4f",
    "evening_sold": false,
-   "evening_open_slug": "yitzhak-ventura-jan",
-   "name_en": "Yitzhak Ventura"
+   "evening_open_slug": "yitzhak-ventura-jan"
   },
   "rejoicer-jan": {
    "event_status": "scheduled",
@@ -1988,8 +1977,7 @@
    "left": 121,
    "eventer": "rpf4f",
    "evening_sold": false,
-   "evening_open_slug": "rejoicer-jan",
-   "name_en": "Rejoicer"
+   "evening_open_slug": "rejoicer-jan"
   },
   "yotam-agam-jan": {
    "event_status": "scheduled",
@@ -2005,8 +1993,7 @@
    "left": 113,
    "eventer": "7pf4f",
    "evening_sold": false,
-   "evening_open_slug": "yotam-agam-jan",
-   "name_en": "Yotam Agam"
+   "evening_open_slug": "yotam-agam-jan"
   },
   "lava-dome-jan": {
    "event_status": "scheduled",
@@ -2022,8 +2009,7 @@
    "left": 125,
    "eventer": "2pf4f",
    "evening_sold": false,
-   "evening_open_slug": "lava-dome-jan",
-   "name_en": "Lava Dome"
+   "evening_open_slug": "lava-dome-jan"
   },
   "shuzin-jan": {
    "event_status": "scheduled",
@@ -2039,8 +2025,7 @@
    "left": 121,
    "eventer": "apf4f",
    "evening_sold": false,
-   "evening_open_slug": "shuzin-jan",
-   "name_en": "Shuzin"
+   "evening_open_slug": "shuzin-jan"
   },
   "kimel-jan": {
    "event_status": "scheduled",
@@ -2056,8 +2041,7 @@
    "left": 128,
    "eventer": "gaf4f",
    "evening_sold": false,
-   "evening_open_slug": "kimel-jan",
-   "name_en": "Karin Kimel"
+   "evening_open_slug": "kimel-jan"
   },
   "torok-jan": {
    "event_status": "scheduled",
@@ -2070,11 +2054,29 @@
    "time": "10:00",
    "iso": "2027-01-22 10:00",
    "state": "open",
-   "left": 127,
+   "left": 125,
    "eventer": "c1f4f",
    "evening_sold": false,
-   "evening_open_slug": "torok-jan",
-   "name_en": "Einat Torok"
+   "evening_open_slug": "torok-jan"
+  },
+  "atar-miner-jan-early": {
+   "event_status": "scheduled",
+   "sale_status": "open",
+   "visibility": "listed",
+   "unlisted_reason": "",
+   "name": "עטר מיינר סבב מוקדם",
+   "date": "7.1",
+   "dow": "חמישי",
+   "time": "18:30",
+   "iso": "2027-01-07 18:30",
+   "state": "open",
+   "left": 130,
+   "eventer": "zj24f",
+   "main_slug": "atar-miner-jan",
+   "evening_sold": false,
+   "evening_open_slug": "atar-miner-jan-early",
+   "sib_slug": "atar-miner-jan",
+   "sib_time": "20:30"
   }
  }
 }
